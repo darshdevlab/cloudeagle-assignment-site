@@ -128,6 +128,8 @@ export default function IntroScreen() {
               </a>
             </li>
           ))}
+        </ul>
+        <ul className="intro-contacts">
           <li>
             <a className="intro-social" href="tel:+917676121429">
               <Phone size={16} strokeWidth={1.75} aria-hidden />
@@ -143,19 +145,21 @@ export default function IntroScreen() {
         </ul>
 
         <div className="intro-cta">
-          <button
-            type="button"
-            className={`intro-review${pulsing ? " is-pulsing" : ""}${showHand && hints ? " has-arrow" : ""}`}
-            data-intro-pulse={pulsing ? "true" : "false"}
-            onClick={openOverview}
-          >
-            Review Assignment
-          </button>
-          {showHand && hints && (
-            <span className="intro-arrow" data-intro-arrow="true" aria-hidden="true">
-              <MousePointer2 size={28} strokeWidth={1.75} />
-            </span>
-          )}
+          <div className="intro-cta-inner">
+            <button
+              type="button"
+              className={`intro-review${pulsing ? " is-pulsing" : ""}${showHand && hints ? " has-arrow" : ""}`}
+              data-intro-pulse={pulsing ? "true" : "false"}
+              onClick={openOverview}
+            >
+              Review Assignment
+            </button>
+            {showHand && hints && (
+              <span className="intro-arrow" data-intro-arrow="true" aria-hidden="true">
+                <MousePointer2 size={28} strokeWidth={1.75} />
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </section>

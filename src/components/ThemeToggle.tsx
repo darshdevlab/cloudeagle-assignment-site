@@ -5,7 +5,7 @@ import { useLayoutEffect } from "react";
 import { THEME_STORAGE_KEY } from "@/lib/theme-script";
 
 function syncToggle(btn: HTMLElement, dark: boolean) {
-  btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  btn.setAttribute("aria-label", dark ? "Switch to Light theme" : "Switch to Dark theme");
 }
 
 function applyTheme(next: "light" | "dark") {
@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       type="button"
       className="theme-toggle"
       data-theme-toggle
-      aria-label="Switch to dark theme"
+      aria-label="Switch to Dark theme"
       onClick={() => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(next);
