@@ -9,7 +9,7 @@ export default async function Adjacent() {
   const toc = parts.map((p) => ({ id: p.name.toLowerCase(), title: p.name, depth: 2 }));
   return (
     <PageFrame href="/competitors/adjacent" toc={toc}
-      header={<PageHeader eyebrow="Section 02 · Short teardowns" title="Adjacent tools" lede="A unified API and two SaaS-management incumbents. None generates a connector from docs; they set the bar for data depth, governance and the CloudEagle buyer." />}>
+      header={<PageHeader eyebrow="Short teardowns" title="Adjacent tools" lede="A unified API and two SaaS-management incumbents. None generates a connector from docs; they set the bar for data depth, governance and the CloudEagle buyer." />}>
       {parts.map((p) => (
         <section key={p.name} id={p.name.toLowerCase()} aria-labelledby={`${p.name}-h`} className="scroll-mt-24 border-t border-ink pt-6 first:border-t-0 first:pt-0 [&+section]:mt-16">
           <p className="eyebrow">{p.cat}</p>

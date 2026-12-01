@@ -16,7 +16,7 @@ export default async function SectionStub({ params }: { params: Promise<{ sectio
   if (!s) notFound();
   return (
     <PageFrame href={s.href}
-      header={<PageHeader eyebrow={`Section ${s.n}`} title={s.title} lede={s.blurb} />}>
+      header={<PageHeader title={s.title} lede={s.blurb} />}>
       {s.children && (
         <ol className="max-w-[68ch] divide-y divide-rule border-y border-rule">
           {s.children.map((c, i) => (

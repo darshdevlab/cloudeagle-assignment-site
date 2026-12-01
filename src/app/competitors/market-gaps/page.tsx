@@ -8,7 +8,7 @@ export default async function Gaps() {
   const opp = await render("### Opportunity for CloudEagle\n\n" + chunk("15. Opportunity").body);
   return (
     <PageFrame href="/competitors/market-gaps" toc={[...problems.toc, ...opp.toc]}
-      header={<PageHeader dataTour="market-gaps" eyebrow="Section 02 · Closing" title="Market problems and gaps" lede="Gaps that no player in this set solves well, including the closest AI builders and the SMAT incumbents, and where CloudEagle can win." />}>
+      header={<PageHeader dataTour="market-gaps" title="Market problems and gaps" lede="Gaps that no player in this set solves well, including the closest AI builders and the SMAT incumbents, and where CloudEagle can win." />}>
       <article className="prose [&>h2:first-child]:mt-0 [&>h2:first-child]:border-0 [&>h2:first-child]:pt-0 [&_ol>li]:pl-1 [&_ol>li+li]:mt-4" dangerouslySetInnerHTML={{ __html: problems.html }} />
       <article className="prose" dangerouslySetInnerHTML={{ __html: opp.html }} />
     </PageFrame>

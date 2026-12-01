@@ -17,12 +17,12 @@ export function PageFrame({ href, toc, children, header, showMobileToc = true, s
   );
 }
 
-export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow: React.ReactNode; title: string; lede?: React.ReactNode; meta?: React.ReactNode; dataTour?: string }) {
+export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow?: React.ReactNode; title: string; lede?: React.ReactNode; meta?: React.ReactNode; dataTour?: string }) {
   return (
     <header className="max-w-[880px] pb-8">
       <div {...(dataTour ? { "data-tour": dataTour } : {})}>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink">{title}</h1>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        <h1 className={`display text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink ${eyebrow ? "mt-3" : ""}`}>{title}</h1>
         {lede && <p className="mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
       </div>
       {meta && <div className="mt-6">{meta}</div>}
@@ -39,13 +39,13 @@ export function PrevNext({ href }: { href: string }) {
         {prev ? (
           <Link href={prev.href} rel="prev" className="group flex min-h-[76px] flex-col justify-center rounded-lg border border-rule bg-surface px-5 py-4 hover:border-ink-3">
             <span className="flex items-center gap-1.5 text-[13px] text-ink-3"><ArrowLeft size={14} aria-hidden />Previous</span>
-            <span className="mt-1 font-semibold text-ink group-hover:text-link"><span className="num mr-2 text-[12px] font-normal text-ink-3">{prev.n}</span>{prev.title}</span>
+            <span className="mt-1 font-semibold text-ink group-hover:text-link">{prev.title}</span>
           </Link>
         ) : <span className="hidden sm:block" />}
         {next && (
           <Link href={next.href} rel="next" className="group flex min-h-[76px] flex-col justify-center rounded-lg border border-primary bg-primary px-5 py-4 text-right text-on-primary hover:bg-primary-hover hover:border-primary-hover sm:items-end">
             <span className="flex items-center justify-end gap-1.5 text-[13px] text-on-primary/80">Next<ArrowRight size={14} aria-hidden /></span>
-            <span className="mt-1 font-semibold"><span className="num mr-2 text-[12px] font-normal text-on-primary/80">{next.n}</span>{next.title}</span>
+            <span className="mt-1 font-semibold">{next.title}</span>
           </Link>
         )}
       </div>

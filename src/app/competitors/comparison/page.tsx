@@ -8,7 +8,7 @@ export default function ComparisonPage() {
   const { intro, head, rows } = comparison();
   return (
     <PageFrame href="/competitors/comparison"
-      header={<PageHeader eyebrow="Section 02 · Comparison table" title="Nine products, side by side"
+      header={<PageHeader eyebrow="Comparison table" title="Nine products, side by side"
         lede="Five docs-to-connector builders and four adjacent tools, compared on what goes in, what comes out, who can use it, and how safely it reaches production." />}>
       <Comparison head={head} rows={rows} />
       <p className="mt-4 max-w-[68ch] text-[13.5px] text-ink-3">{intro}</p>

@@ -53,7 +53,7 @@ export default function AboutMe() {
           </div>
           <div className="min-w-0 lg:col-span-10">
             <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
-              Section 01 · About me
+              About me
             </p>
             <h1 className="mt-3 font-serif text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
               AI Product Manager

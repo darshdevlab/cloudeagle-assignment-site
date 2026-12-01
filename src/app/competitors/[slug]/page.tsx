@@ -50,7 +50,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
     <PageFrame href={`/competitors/${slug}`} toc={fullToc}
       header={
         <PageHeader
-          eyebrow={<>02 Competitor analysis · Hands-on teardown</>}
+          eyebrow="Hands-on teardown"
           title={c.name}
           lede={<><span className="font-semibold text-ink">{snap.product ?? c.product}.</span> {snap.pitch ?? ""}</>}
           meta={
