@@ -1188,8 +1188,7 @@ aside .sidebar-col {
 .overview-brief {
   max-width: 46rem;
   margin: 0 0 1rem;
-  padding: 0 0 0 0.85rem;
-  border-left: 2px solid var(--primary);
+  padding: 0;
 }
 .overview-brief-body {
   font-size: 16px;
@@ -1660,3 +1659,11 @@ aside .sidebar-col {
   .ca-tile-us .ca-tile { display: flex; }
   .ca-tile-us .ca-tile .ca-tile-stat { text-align: left; margin-top: 0.4rem; }
 }
+
+/* Captures are never upscaled and stay short: ZoomShot sets max-width from the image's own ratio (about 480px tall, 420px for public-site captures). */
+.ca-card-fig .ca-zoom { margin-inline: auto; }
+/* Touch targets of at least 44px without changing what you see. */
+.tree-toggle { position: relative; }
+.tree-toggle::after { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; right: 0; }
+.sidebar-assignment-link { position: relative; }
+.sidebar-assignment-link::after { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; }

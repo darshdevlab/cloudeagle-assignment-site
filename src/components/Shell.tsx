@@ -9,6 +9,26 @@ import HiddenRouteGuard from "./HiddenRouteGuard";
 import { isHiddenRoute } from "@/lib/site-flags";
 import { useTourOptional } from "./Tour";
 
+/** After a navigation from the drawer, put focus on the target heading (or the hash target) once the new view has rendered. */
+function focusArrival(href: string) {
+  const u = new URL(href, window.location.origin);
+  const id = u.hash.slice(1);
+  let tries = 0;
+  const step = () => {
+    tries += 1;
+    const arrived = window.location.pathname === u.pathname && (!id || window.location.hash === u.hash);
+    const target = arrived ? (id ? document.getElementById(id) : document.querySelector<HTMLElement>("#main h1")) : null;
+    if (target) {
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      return;
+    }
+    if (tries < 60) window.setTimeout(step, 50);
+    else (document.querySelector<HTMLElement>("#main h1") ?? document.getElementById("main"))?.focus({ preventScroll: true });
+  };
+  window.setTimeout(step, 30);
+}
+
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -29,15 +49,28 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!open) return;
     const el = drawerRef.current!;
-    const focusables = () => [...el.querySelectorAll<HTMLElement>("a,button")].filter((x) => !x.hasAttribute("disabled"));
+    // Real tab stops only: skips disabled, hidden, display:none, inert and tabindex="-1" (the roving tree has one stop).
+    const focusables = () =>
+      [...el.querySelectorAll<HTMLElement>("a[href],button,[tabindex]")].filter(
+        (x) =>
+          !x.hasAttribute("disabled") &&
+          x.tabIndex >= 0 &&
+          !x.closest("[hidden],[inert]") &&
+          x.getClientRects().length > 0 &&
+          getComputedStyle(x).visibility !== "hidden",
+      );
     if (!tourActive) focusables()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (tourActive) return;
       if (e.key === "Escape") { setOpen(false); btnRef.current?.focus(); }
       if (e.key === "Tab") {
-        const f = focusables(); const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1], cur = document.activeElement as HTMLElement | null;
+        const inside = !!cur && el.contains(cur);
+        if (!inside) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+        else if (!f.includes(cur!)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
       }
     };
     document.addEventListener("keydown", onKey);
@@ -82,11 +115,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-scrim" onClick={() => setOpen(false)} />
+          <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-scrim" onClick={() => { setOpen(false); btnRef.current?.focus(); }} />
           <div ref={drawerRef} id="drawer" role="dialog" aria-modal="true" aria-label="Contents"
             className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] max-w-full min-w-0 flex-col overflow-x-hidden bg-surface shadow-2xl"
             onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a")) setOpen(false);
+              const a = (e.target as HTMLElement).closest("a");
+              if (!a) return;
+              setOpen(false);
+              const href = a.getAttribute("href") || "";
+              if (a.target !== "_blank" && href.startsWith("/")) focusArrival(href);
+              else btnRef.current?.focus();
             }}>
             <div className="flex items-center justify-end border-b border-rule px-2 py-1.5">
               <button type="button" onClick={() => { setOpen(false); btnRef.current?.focus(); }}

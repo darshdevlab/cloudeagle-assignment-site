@@ -26,10 +26,12 @@ export default function ZoomShot({ k, alt, caption, w, h, fw, fh, sizes, classNa
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollY = useRef(0);
 
   useEffect(() => {
     const d = dialogRef.current;
     if (open && d && !d.open) {
+      scrollY.current = window.scrollY;
       d.showModal();
       closeRef.current?.focus();
     }
@@ -44,6 +46,7 @@ export default function ZoomShot({ k, alt, caption, w, h, fw, fh, sizes, classNa
         type="button"
         className={`ca-zoom${className ? ` ${className}` : ""}`}
         aria-haspopup="dialog"
+        style={{ maxWidth: Math.min(w, Math.round((w >= 1400 ? 420 : 480) * (w / h))) }}
         onClick={() => setOpen(true)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,10 +74,23 @@ export default function ZoomShot({ k, alt, caption, w, h, fw, fh, sizes, classNa
           aria-label="Full screenshot"
           onClose={() => {
             setOpen(false);
-            triggerRef.current?.focus();
+            triggerRef.current?.focus({ preventScroll: true });
+            // Closing must not move the page: put the scroll position back (the browser's own focus return can nudge it).
+            const y = scrollY.current;
+            window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+            requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior }));
           }}
           onClick={(e) => {
             if (e.target === dialogRef.current) close();
+          }}
+          onKeyDown={(e) => {
+            // Keep Tab inside the dialog: wrap at either end.
+            if (e.key !== "Tab") return;
+            const f = [...e.currentTarget.querySelectorAll<HTMLElement>("button,[tabindex]")].filter((x) => x.tabIndex >= 0);
+            if (!f.length) return;
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
           }}
         >
           <div className="ca-lightbox-bar">
