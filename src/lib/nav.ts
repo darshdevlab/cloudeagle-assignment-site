@@ -1,4 +1,4 @@
-import { SHOW_FULL_SITE } from "@/lib/site-flags";
+import { COMPETITOR_ANALYSIS_HREF, SHOW_FULL_SITE } from "@/lib/site-flags";
 
 export type Status = "ready" | "draft" | "pending";
 export type NavItem = { title: string; href: string; status?: Status };
@@ -67,10 +67,17 @@ export const SCORE_DIMS = [
   "Self-serve to try",
 ];
 
+/** New second page: shown while SHOW_FULL_SITE is false. The full-site tree keeps its own /competitors section. */
+export const competitorAnalysisSection: NavSection = {
+  n: "02", title: "Competitor analysis", short: "Competitor analysis", href: COMPETITOR_ANALYSIS_HREF, status: "ready",
+  blurb: "A hands-on walkthrough, a card for each product, and the gap none of them fills.",
+};
+
 /** Sections shown in the sidebar. Hidden items are not deleted. */
 export function visibleSections(): NavSection[] {
   if (SHOW_FULL_SITE) return sections;
-  return sections
-    .filter((s) => s.href === "/start")
-    .map((s) => ({ ...s, n: "01", children: undefined }));
+  return [
+    ...sections.filter((s) => s.href === "/start").map((s) => ({ ...s, n: "01", children: undefined })),
+    competitorAnalysisSection,
+  ];
 }

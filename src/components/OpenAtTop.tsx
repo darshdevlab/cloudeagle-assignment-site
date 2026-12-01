@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { SHOW_FULL_SITE } from "@/lib/site-flags";
+import { SHOW_FULL_SITE, VISIBLE_ROUTES } from "@/lib/site-flags";
 
 /**
  * On any document open or refresh, land on the first page at the top.
@@ -78,13 +78,15 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   try { sessionStorage.removeItem('ce-guide-tour'); } catch (e) {}
   var path = location.pathname;
   var redirectHidden = ${SHOW_FULL_SITE ? "false" : "true"};
+  var visible = ${JSON.stringify(VISIBLE_ROUTES)};
   if (redirectHidden && path !== '/' && path !== '') {
-    if (path !== '/start') {
+    if (visible.indexOf(path) === -1) {
       // Hidden section route: go straight to the Overview and stay there.
       try { sessionStorage.setItem('ce-redirected', '1'); } catch (e) {}
       location.replace('/start');
       return;
     }
+    if (path !== '/start') { location.replace('/'); return; }
     var came = false;
     try { came = sessionStorage.getItem('ce-redirected') === '1'; sessionStorage.removeItem('ce-redirected'); } catch (e) {}
     if (came) { window.__ceRedirected = true; return; }

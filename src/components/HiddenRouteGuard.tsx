@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SHOW_FULL_SITE, isHiddenRoute, OVERVIEW_HREF } from "@/lib/site-flags";
+import { SHOW_FULL_SITE, VISIBLE_ROUTES, isHiddenRoute, OVERVIEW_HREF } from "@/lib/site-flags";
 
 /**
  * When SHOW_FULL_SITE is false, send hidden section routes to /start.
@@ -19,7 +19,7 @@ export default function HiddenRouteGuard() {
 
   if (SHOW_FULL_SITE) return null;
 
-  const script = `(() => { try { var p = location.pathname; if (p !== "/" && p !== "${OVERVIEW_HREF}") location.replace("${OVERVIEW_HREF}"); } catch (e) {} })();`;
+  const script = `(() => { try { var p = location.pathname; if (${JSON.stringify(VISIBLE_ROUTES)}.indexOf(p) === -1) location.replace("${OVERVIEW_HREF}"); } catch (e) {} })();`;
 
   return (
     <>

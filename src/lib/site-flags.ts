@@ -19,8 +19,14 @@ export const SHOW_EXTRA_POINTS = false;
 
 export const OVERVIEW_HREF = "/start";
 
+/** Second page of the trimmed site. Not under /competitors, which stays hidden and 308-redirected. */
+export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
+
+/** Routes that stay open while SHOW_FULL_SITE is false. Everything else redirects to /start. */
+export const VISIBLE_ROUTES: readonly string[] = ["/", OVERVIEW_HREF, COMPETITOR_ANALYSIS_HREF];
+
 export function isHiddenRoute(pathname: string): boolean {
   if (SHOW_FULL_SITE) return false;
   const path = pathname.split("#")[0] || "/";
-  return path !== "/" && path !== OVERVIEW_HREF;
+  return !VISIBLE_ROUTES.includes(path);
 }
