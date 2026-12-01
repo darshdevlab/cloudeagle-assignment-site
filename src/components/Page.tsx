@@ -19,10 +19,12 @@ export function PageFrame({ href, toc, children, header, showMobileToc = true, s
 
 export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow: React.ReactNode; title: string; lede?: React.ReactNode; meta?: React.ReactNode; dataTour?: string }) {
   return (
-    <header className="max-w-[880px] pb-8" {...(dataTour ? { "data-tour": dataTour } : {})}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink">{title}</h1>
-      {lede && <p className="mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
+    <header className="max-w-[880px] pb-8">
+      <div {...(dataTour ? { "data-tour": dataTour } : {})}>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink">{title}</h1>
+        {lede && <p className="mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
+      </div>
       {meta && <div className="mt-6">{meta}</div>}
     </header>
   );

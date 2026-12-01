@@ -167,3 +167,12 @@ video:focus, video:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: -3px;
 }
+
+/* While the tour is open, sidebar links must not keep a stuck hover/focus butter fill. */
+html[data-tour-active] [data-tour="sidebar"] a {
+  pointer-events: none;
+}
+html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):hover,
+html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus {
+  background-color: transparent;
+}

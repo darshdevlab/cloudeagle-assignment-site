@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, Mail, Link as LinkIcon } from "lucide-react";
+import { Phone, Mail, Link as LinkIcon, ArrowRight } from "lucide-react";
 import TourStartButton from "@/components/TourStartButton";
 
 export const metadata: Metadata = { title: "About me" };
@@ -10,15 +10,15 @@ const summary =
 
 const tiles = [
   {
-    n: "01",
+    n: "02",
     href: "/start",
     title: "Start here",
     line: "The answer in one page, and how this site is organised.",
   },
   {
-    n: "02",
+    n: "03",
     href: "/competitors",
-    title: "Competitor teardowns",
+    title: "Competitor analysis",
     line: "Six hands-on trials, with walkthrough videos and screenshots.",
   },
   {
@@ -28,7 +28,7 @@ const tiles = [
     line: "Nine products, side by side.",
   },
   {
-    n: "04",
+    n: "03",
     href: "/competitors/market-gaps",
     title: "Market problems and gaps",
     line: "Gaps no one in this set solves well, and where CloudEagle can win.",
@@ -128,10 +128,13 @@ export default function AboutMe() {
               <li key={t.href}>
                 <Link
                   href={t.href}
-                  className="flex h-full min-h-11 flex-col rounded-[10px] border border-transparent bg-tint p-4 no-underline hover:border-primary lg:min-h-[120px] lg:p-5"
+                  className="flex h-full min-h-11 flex-col rounded-lg border border-rule bg-surface p-4 no-underline hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[120px] lg:p-5"
                 >
                   <span className="font-mono text-[12px] font-medium leading-none text-link">{t.n}</span>
-                  <span className="mt-3 font-serif text-[18px] font-medium leading-[24px] text-ink lg:text-[20px] lg:leading-[26px]">{t.title}</span>
+                  <span className="mt-3 flex items-start justify-between gap-2">
+                    <span className="font-serif text-[18px] font-medium leading-[24px] text-ink lg:text-[20px] lg:leading-[26px]">{t.title}</span>
+                    <ArrowRight size={16} strokeWidth={2} className="mt-1 shrink-0 text-link" aria-hidden />
+                  </span>
                   <span className="mt-2 hidden font-sans text-[14px] leading-5 text-muted lg:block">{t.line}</span>
                 </Link>
               </li>

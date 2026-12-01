@@ -14,6 +14,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { TOUR_COUNT, TOUR_STEPS, readTourState, writeTourState } from "@/lib/tour";
+import { placePopover, type PlaceResult } from "@/lib/tour-place";
 
 type TourApi = {
   active: boolean;
@@ -53,15 +54,29 @@ function findTarget(selector: string): HTMLElement | null {
   return nodes.find(isVisible) ?? null;
 }
 
-function ensureInView(el: HTMLElement, sheetHeight: number) {
-  const header = 88;
-  const bottomGap = sheetHeight > 0 ? sheetHeight + 16 : 24;
-  const visibleTop = header;
-  const visibleBottom = window.innerHeight - bottomGap;
+function findScrollParent(el: HTMLElement): HTMLElement | null {
+  let p = el.parentElement;
+  while (p && p !== document.body) {
+    const oy = getComputedStyle(p).overflowY;
+    if (oy === "auto" || oy === "scroll") return p;
+    p = p.parentElement;
+  }
+  return null;
+}
+
+/** Scroll the target fully into the band between topBound and bottomBound, if it fits. */
+function ensureInBand(el: HTMLElement, topBound: number, bottomBound: number) {
   const r = el.getBoundingClientRect();
-  if (r.top >= visibleTop - 4 && Math.min(r.bottom, r.top + 80) <= visibleBottom + 4) return;
-  const dest = window.scrollY + r.top - visibleTop - 12;
-  window.scrollTo({ top: Math.max(0, dest), behavior: "auto" });
+  const scroller = findScrollParent(el);
+  if (r.top >= topBound - 2 && r.bottom <= bottomBound + 2) return;
+  const delta = r.height <= bottomBound - topBound
+    ? r.top - topBound
+    : r.top - topBound; // too tall: pin the top (justified fallback)
+  if (scroller) {
+    scroller.scrollTo({ top: scroller.scrollTop + delta, behavior: "auto" });
+  } else {
+    window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
+  }
 }
 
 function waitForTarget(selector: string, timeout = 2500): Promise<HTMLElement | null> {
@@ -77,7 +92,14 @@ function waitForTarget(selector: string, timeout = 2500): Promise<HTMLElement | 
   });
 }
 
+function clearSidebarHover() {
+  document.querySelectorAll<HTMLElement>('[data-tour="sidebar"] a').forEach((a) => a.blur());
+  const ae = document.activeElement;
+  if (ae instanceof HTMLElement && ae.closest('[data-tour="sidebar"]')) ae.blur();
+}
+
 const PAD = 8;
+const HEADER = 56;
 
 export function TourProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -86,6 +108,8 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [sheet, setSheet] = useState(false);
+  const [deskStyle, setDeskStyle] = useState<CSSProperties | undefined>(undefined);
+  const [placement, setPlacement] = useState("pending");
   const triggerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -93,6 +117,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const countId = useId();
 
   const step = TOUR_STEPS[index];
+  const sheetAtTop = !!(sheet && step?.drawer);
   const needsDrawer = active && !!step?.drawer && sheet;
 
   const persist = useCallback((nextActive: boolean, nextIndex: number) => {
@@ -103,6 +128,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
     setActive(false);
     setRect(null);
     persist(false, 0);
+    document.documentElement.removeAttribute("data-tour-active");
     const trigger = triggerRef.current;
     triggerRef.current = null;
     requestAnimationFrame(() => {
@@ -113,6 +139,8 @@ export function TourProvider({ children }: { children: ReactNode }) {
 
   const start = useCallback((trigger?: HTMLElement | null) => {
     triggerRef.current = trigger ?? null;
+    document.documentElement.setAttribute("data-tour-active", "true");
+    clearSidebarHover();
     setIndex(0);
     setActive(true);
     persist(true, 0);
@@ -151,6 +179,15 @@ export function TourProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", on);
   }, []);
 
+  useEffect(() => {
+    if (active) {
+      document.documentElement.setAttribute("data-tour-active", "true");
+      clearSidebarHover();
+    } else {
+      document.documentElement.removeAttribute("data-tour-active");
+    }
+  }, [active]);
+
   // Navigate if the current step lives on another route.
   useEffect(() => {
     if (!active || !step) return;
@@ -171,14 +208,32 @@ export function TourProvider({ children }: { children: ReactNode }) {
     (async () => {
       const el = await waitForTarget(step.selector);
       if (cancelled || !el) return;
-      const margin = sheet ? (dialogRef.current?.offsetHeight ?? 280) + 24 : 96;
-      el.style.scrollMarginTop = "96px";
-      el.style.scrollMarginBottom = sheet ? `${margin}px` : "24px";
-      const sheetH = () => (sheet ? (dialogRef.current?.offsetHeight ?? margin) : 0);
-      ensureInView(el, sheetH());
+
+      const scrollForSheet = () => {
+        const pop = dialogRef.current;
+        const sheetH = pop ? pop.offsetHeight : 280;
+        if (sheetAtTop) {
+          const topBound = sheetH + 24;
+          const bottomBound = window.innerHeight - 12;
+          ensureInBand(el, topBound, bottomBound);
+        } else if (sheet) {
+          const topBound = HEADER + 8;
+          const bottomBound = window.innerHeight - sheetH - 16;
+          ensureInBand(el, topBound, bottomBound);
+        } else {
+          const topBound = HEADER + 8;
+          const bottomBound = window.innerHeight - 24;
+          const r = el.getBoundingClientRect();
+          if (r.top < topBound || r.bottom > bottomBound) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + r.top - topBound - 8), behavior: "auto" });
+          }
+        }
+      };
+
+      scrollForSheet();
       const retries = [150, 350, 700, 1100];
       const timers = retries.map((ms) =>
-        setTimeout(() => { if (!cancelled) { ensureInView(el, sheetH()); update(); } }, ms),
+        setTimeout(() => { if (!cancelled) { scrollForSheet(); update(); } }, ms),
       );
       const update = () => {
         if (cancelled) return;
@@ -204,30 +259,34 @@ export function TourProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       teardown?.();
     };
-  }, [active, step, pathname, needsDrawer, sheet]);
+  }, [active, step, pathname, needsDrawer, sheet, sheetAtTop]);
 
-  // Keep the popover fully inside the viewport (desktop).
+  // Desktop: place the popover so it never covers the highlight.
   useEffect(() => {
-    if (!active || sheet) return;
+    if (!active || sheet || !rect) {
+      if (sheet) setPlacement(sheetAtTop ? "sheet-top" : "sheet-bottom");
+      return;
+    }
     const el = dialogRef.current;
     if (!el) return;
-    const pad = 12;
-    const clamp = () => {
-      const r = el.getBoundingClientRect();
-      let top = r.top;
-      let left = r.left;
-      if (r.bottom > window.innerHeight - pad) top -= r.bottom - (window.innerHeight - pad);
-      if (top < pad) top = pad;
-      if (r.right > window.innerWidth - pad) left -= r.right - (window.innerWidth - pad);
-      if (left < pad) left = pad;
-      el.style.top = `${Math.round(top)}px`;
-      el.style.left = `${Math.round(left)}px`;
+    const apply = () => {
+      const popH = el.offsetHeight || 280;
+      const result: PlaceResult = placePopover(rect, popH, window.innerWidth, window.innerHeight);
+      setPlacement(result.placement);
+      el.dataset.tourPlacement = result.placement;
+      const next: CSSProperties = {
+        top: Math.round(result.top),
+        left: Math.round(result.left),
+        width: result.width,
+        maxHeight: result.maxHeight,
+      };
+      setDeskStyle(next);
     };
-    clamp();
-    requestAnimationFrame(clamp);
-    const t = setTimeout(clamp, 50);
+    apply();
+    requestAnimationFrame(apply);
+    const t = setTimeout(apply, 50);
     return () => clearTimeout(t);
-  }, [active, index, rect, sheet, step]);
+  }, [active, index, rect, sheet, sheetAtTop, step]);
 
   // Focus trap + Esc
   useEffect(() => {
@@ -257,7 +316,6 @@ export function TourProvider({ children }: { children: ReactNode }) {
     };
     document.addEventListener("keydown", onKey, true);
     const prevOverflow = document.body.style.overflow;
-    // Don't lock body scroll so the target can be scrolled into view.
     return () => {
       document.removeEventListener("keydown", onKey, true);
       document.body.style.overflow = prevOverflow;
@@ -274,7 +332,6 @@ export function TourProvider({ children }: { children: ReactNode }) {
       {children}
       {active && step && (
         <div className="pointer-events-none fixed inset-0 z-[70]">
-          {/* Dimmed backdrop with a cut-out around the target */}
           {rect && (
             <>
               <div className={`pointer-events-auto absolute left-0 right-0 top-0 bg-ink/50 ${motion}`} style={{ height: Math.max(0, rect.top) }} />
@@ -285,6 +342,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
                 className={`pointer-events-none absolute rounded-lg ring-2 ring-ink ring-offset-2 ring-offset-white ${motion}`}
                 style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }}
                 aria-hidden
+                data-tour-highlight="true"
               />
             </>
           )}
@@ -297,16 +355,13 @@ export function TourProvider({ children }: { children: ReactNode }) {
             aria-describedby={`${countId} ${bodyId}`}
             tabIndex={-1}
             data-tour-dialog="true"
+            data-tour-placement={sheet ? (sheetAtTop ? "sheet-top" : "sheet-bottom") : placement}
             className={`pointer-events-auto absolute flex flex-col bg-surface text-ink shadow-xl outline-none ${
               sheet
-                ? "inset-x-3 bottom-3 max-h-[48vh] rounded-xl border border-rule p-5"
-                : "w-[min(360px,calc(100vw-24px))] max-h-[calc(100vh-24px)] rounded-lg border border-rule p-5"
+                ? `${sheetAtTop ? "inset-x-3 top-3" : "inset-x-3 bottom-3"} max-h-[48vh] rounded-xl border border-rule p-5`
+                : "rounded-lg border border-rule p-5"
             }`}
-            style={
-              sheet
-                ? undefined
-                : placePopover(rect)
-            }
+            style={sheet ? undefined : deskStyle ?? { top: 80, left: 24, width: 360 }}
           >
             <div className="flex items-start justify-between gap-3">
               <p id={countId} className="eyebrow">
@@ -357,26 +412,4 @@ export function TourProvider({ children }: { children: ReactNode }) {
       )}
     </TourContext.Provider>
   );
-}
-
-function placePopover(rect: DOMRect | null): CSSProperties {
-  const width = Math.min(360, (typeof window !== "undefined" ? window.innerWidth : 360) - 24);
-  const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
-  const vh = typeof window !== "undefined" ? window.innerHeight : 900;
-  if (!rect) return { top: 80, left: 24, width };
-  const gap = 16;
-  let top = rect.bottom + gap;
-  let left = Math.min(Math.max(12, rect.left), vw - width - 12);
-  // Prefer below; if not enough room, place above.
-  const estHeight = 260;
-  if (top + estHeight > vh - 12 && rect.top - gap - estHeight > 12) {
-    top = Math.max(12, rect.top - gap - estHeight);
-  }
-  if (top + estHeight > vh - 12) top = Math.max(12, vh - estHeight - 12);
-  // If the target is on the left (sidebar), try to the right of it.
-  if (rect.right + gap + width < vw - 12 && rect.left < 360) {
-    left = rect.right + gap;
-    top = Math.min(Math.max(12, rect.top), vh - estHeight - 12);
-  }
-  return { top, left, width };
 }

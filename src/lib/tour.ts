@@ -19,7 +19,7 @@ export const TOUR_STEPS: TourStep[] = [
     selector: '[data-tour="sidebar"]',
     drawer: true,
     title: "Ten sections",
-    body: "The sidebar lists ten sections. About me and the competitor analysis are marked ready. I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST).",
+    body: "The sidebar lists ten sections, from About me and Start here through competitor analysis to metrics and the roadmap. I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST).",
   },
   {
     id: "start-answer",
