@@ -1059,6 +1059,8 @@ aside .sidebar-col {
 }
 .overview-rail-node {
   flex: none;
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1072,8 +1074,11 @@ aside .sidebar-col {
   color: var(--text);
 }
 .overview-rail-node .num {
-  font-size: 9px;
-  letter-spacing: 0.04em;
+  /* 9px slashed-zero "03" reads as "01" in the 40px badge. */
+  font-size: 12px;
+  font-weight: 600;
+  font-feature-settings: "tnum" 1, "zero" 0;
+  letter-spacing: 0;
   line-height: 1;
   color: var(--link);
 }
@@ -1081,7 +1086,8 @@ aside .sidebar-col {
   flex: 1 1 auto;
   width: 2px;
   min-height: 16px;
-  margin: 6px 0;
+  /* Meet the next node so the rail does not stop short of 03. */
+  margin: 0;
   background: var(--border);
   border-radius: 2px;
 }
