@@ -780,3 +780,28 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
     margin-right: auto;
   }
 }
+
+
+/* responsive: tables-and-tour */
+#main .prose .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) 0 0 / 24px 100% local,
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0 / 24px 100% local,
+    linear-gradient(to right, color-mix(in srgb, var(--text) 16%, transparent), transparent) 0 0 / 16px 100% scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--text) 16%, transparent), transparent) 100% 0 / 16px 100% scroll;
+  background-color: var(--surface);
+  background-repeat: no-repeat;
+}
+#main .prose svg,
+#main .prose img,
+#main svg.diagram,
+#main [data-diagram] {
+  max-width: 100%;
+  height: auto;
+}
+[data-tour-dialog="true"] {
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+}

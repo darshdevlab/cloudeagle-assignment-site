@@ -33,6 +33,8 @@ function Cell({ v }: { v: string }) {
 export default function Comparison({ head, rows }: { head: string[]; rows: Row[] }) {
   const [g, setG] = useState<(typeof GROUPS)[number]["id"]>("builders");
   const [more, setMore] = useState(0);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const group = GROUPS.find((x) => x.id === g)!;
   const cols = "cols" in group ? [...group.cols] : head.map((_, i) => i);
@@ -48,6 +50,8 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
         return r.right > cr.right - 8;
       }).length;
       setMore(hidden);
+      setCanLeft(el.scrollLeft > 2);
+      setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -67,7 +71,7 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
 
       <div className="hidden md:block">
         <div className="relative">
-          <div ref={scroller} className="max-h-[78vh] overflow-auto rounded-lg border border-rule bg-surface" tabIndex={0} role="region" aria-label="Comparison table, scrolls in both directions">
+          <div ref={scroller} className="table-scroll-pane max-h-[78vh] overflow-auto rounded-lg border border-rule bg-surface" tabIndex={0} role="region" aria-label="Comparison table, scrolls in both directions">
             <table className={`border-separate border-spacing-0 text-[13.5px] leading-[1.5] ${g === "builders" ? "w-full table-fixed" : "w-max min-w-full"}`}>
               <caption className="sr-only">Nine products compared across {rows.length} dimensions</caption>
               <thead>
@@ -95,9 +99,14 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
               </tbody>
             </table>
           </div>
-          {g === "all" && more > 0 && (
+          {canLeft && (
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 rounded-l-lg bg-gradient-to-r from-surface to-transparent" aria-hidden />
+          )}
+          {canRight && (
             <div className="pointer-events-none absolute inset-y-0 right-0 flex w-28 items-center justify-end rounded-r-lg bg-gradient-to-l from-surface via-surface/85 to-transparent pr-3">
-              <span className="pointer-events-none num rounded-full bg-ink px-2.5 py-1 text-[12px] font-medium text-inverse shadow-sm">→ {more} more</span>
+              {more > 0
+                ? <span className="pointer-events-none num rounded-full bg-ink px-2.5 py-1 text-[12px] font-medium text-inverse shadow-sm">→ {more} more</span>
+                : null}
             </div>
           )}
         </div>

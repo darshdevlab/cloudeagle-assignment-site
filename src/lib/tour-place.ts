@@ -12,7 +12,7 @@ export type PlaceResult = {
 };
 
 export const PLACE_GAP = 16;
-export const PLACE_PAD = 12;
+export const PLACE_PAD = 16;
 export const PREFERRED_WIDTH = 360;
 export const MIN_WIDTH = 240;
 
@@ -29,6 +29,15 @@ function clamp(n: number, lo: number, hi: number) {
 
 function box(left: number, top: number, width: number, height: number): Rect {
   return { left, top, right: left + width, bottom: top + height, width, height };
+}
+
+export function clampPlace(r: PlaceResult, vw: number, vh: number): PlaceResult {
+  const maxW = Math.max(0, vw - 2 * PLACE_PAD);
+  const width = Math.min(r.width, maxW);
+  const maxHeight = Math.min(r.maxHeight, Math.max(0, vh - 2 * PLACE_PAD));
+  const left = clamp(r.left, PLACE_PAD, Math.max(PLACE_PAD, vw - width - PLACE_PAD));
+  const top = clamp(r.top, PLACE_PAD, Math.max(PLACE_PAD, vh - Math.min(maxHeight, vh - 2 * PLACE_PAD) - PLACE_PAD));
+  return { ...r, left, top, width, maxHeight };
 }
 
 export function placePopover(
@@ -71,7 +80,7 @@ export function placePopover(
   };
 
   const fitted = trySide("right") ?? trySide("left") ?? tryVert("below") ?? tryVert("above");
-  if (fitted) return fitted;
+  if (fitted) return clampPlace(fitted, vw, vh);
 
   const width = Math.min(preferredW, vw - 2 * PLACE_PAD);
   const height = Math.min(popH, vh - 2 * PLACE_PAD);
@@ -89,5 +98,5 @@ export function placePopover(
     if (!best || overlap < best.overlap) best = cand;
     if (overlap <= 1) break;
   }
-  return best ?? { top: PLACE_PAD, left: PLACE_PAD, width, maxHeight: height, placement: "corner", overlap: 0 };
+  return clampPlace(best ?? { top: PLACE_PAD, left: PLACE_PAD, width, maxHeight: height, placement: "corner", overlap: 0 }, vw, vh);
 }
