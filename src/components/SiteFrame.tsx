@@ -26,7 +26,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
 
     if (pathname === "/start") {
       const fromIntro = focusAssignmentOverview();
-      if (fromIntro || isIntroDismissed()) window.scrollTo(0, 0);
+      if ((fromIntro || isIntroDismissed()) && !window.location.hash) window.scrollTo(0, 0);
       return;
     }
 

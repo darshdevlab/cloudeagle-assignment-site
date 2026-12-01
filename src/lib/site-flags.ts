@@ -22,8 +22,23 @@ export const OVERVIEW_HREF = "/start";
 /** Second page of the trimmed site. Not under /competitors, which stays hidden and 308-redirected. */
 export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
 
+/** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */
+export const CA_WALKTHROUGH_HREF = `${COMPETITOR_ANALYSIS_HREF}/walkthrough`;
+export const CA_COMPETITORS_HREF = `${COMPETITOR_ANALYSIS_HREF}/competitors`;
+export const CA_GAP_HREF = `${COMPETITOR_ANALYSIS_HREF}/gap`;
+export const CA_PRODUCT_SLUGS = ["airbyte", "fivetran", "dlthub", "ampersand", "zylo", "zluri", "cloudeagle"] as const;
+export const caProductHref = (slug: string) => `${CA_COMPETITORS_HREF}/${slug}`;
+
 /** Routes that stay open while SHOW_FULL_SITE is false. Everything else redirects to /start. */
-export const VISIBLE_ROUTES: readonly string[] = ["/", OVERVIEW_HREF, COMPETITOR_ANALYSIS_HREF];
+export const VISIBLE_ROUTES: readonly string[] = [
+  "/",
+  OVERVIEW_HREF,
+  COMPETITOR_ANALYSIS_HREF,
+  CA_WALKTHROUGH_HREF,
+  CA_COMPETITORS_HREF,
+  CA_GAP_HREF,
+  ...CA_PRODUCT_SLUGS.map(caProductHref),
+];
 
 export function isHiddenRoute(pathname: string): boolean {
   if (SHOW_FULL_SITE) return false;

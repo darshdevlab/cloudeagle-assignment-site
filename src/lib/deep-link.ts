@@ -1,4 +1,4 @@
-import { VISIBLE_ROUTES } from "./site-flags";
+import { CA_COMPETITORS_HREF, CA_GAP_HREF, CA_PRODUCT_SLUGS, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, VISIBLE_ROUTES, caProductHref } from "./site-flags";
 
 /**
  * Deep links. A direct load or refresh of a visible page (for example
@@ -14,9 +14,21 @@ export const DEEP_LINK_KEY = "ce-next";
 export const DEEP_LINK_FRESH_KEY = "ce-next-fresh";
 const HASH_RE = /^#[A-Za-z0-9_-]{1,64}$/;
 
+/** Older links to the single-page version (/competitor-analysis#zluri) open the matching view. */
+function legacyTarget(path: string, hash: string): string | null {
+  if (path !== COMPETITOR_ANALYSIS_HREF || !hash) return null;
+  const id = hash.slice(1);
+  if ((CA_PRODUCT_SLUGS as readonly string[]).includes(id)) return caProductHref(id);
+  if (id === "walkthrough") return CA_WALKTHROUGH_HREF;
+  if (id === "competitor-by-competitor") return CA_COMPETITORS_HREF;
+  if (id === "the-gap") return CA_GAP_HREF;
+  return null;
+}
+
 export function sanitizeDeepLink(path: string, hash: string): string | null {
   if (path === "/" || path === "" || !VISIBLE_ROUTES.includes(path)) return null;
-  return path + (HASH_RE.test(hash) ? hash : "");
+  const okHash = HASH_RE.test(hash) ? hash : "";
+  return legacyTarget(path, okHash) ?? path + okHash;
 }
 
 /** Read and clear the pending deep link. Re-validated, so a tampered value is ignored. */
