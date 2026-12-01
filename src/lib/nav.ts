@@ -72,5 +72,5 @@ export function visibleSections(): NavSection[] {
   if (SHOW_FULL_SITE) return sections;
   return sections
     .filter((s) => s.href === "/start")
-    .map((s) => ({ ...s, children: undefined }));
+    .map((s) => ({ ...s, n: "01", children: undefined }));
 }

@@ -5,7 +5,7 @@ import SidebarProfile from "./SidebarProfile";
 export default function Sidebar({ pathname }: { pathname: string }) {
   const items = visibleSections();
   return (
-    <div className="flex min-h-full flex-col border-r border-rule bg-surface px-5 pb-6 pt-6 text-ink">
+    <div className="sidebar-col flex min-h-full flex-col bg-surface px-5 pb-6 pt-6 text-ink">
       <SidebarProfile />
 
       <nav aria-label="Sections" data-tour="sidebar" className="mt-8 flex-1">

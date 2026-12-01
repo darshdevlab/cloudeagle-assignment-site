@@ -26,6 +26,7 @@ export default function SidebarProfile() {
               className="sidebar-social"
             >
               <BrandIcon name={l.icon} />
+              <span className="sidebar-tip">{l.label}</span>
             </a>
           </li>
         ))}

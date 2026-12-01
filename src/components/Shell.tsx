@@ -55,7 +55,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
       <div className="min-w-0 flex-1">
         {/* Top bar: height kept as breathing space. Title removed; menu + theme toggle stay. */}
-        <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+        <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
           <div className="flex h-[var(--topbar-h)] items-center px-3 sm:px-5 lg:px-10">
             <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="drawer"
               className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk lg:hidden">
