@@ -4,7 +4,11 @@ import { PageFrame, PageHeader } from "@/components/Page";
 export const metadata = { title: "Market problems and gaps" };
 
 export default async function Gaps() {
-  const problems = await render("### Problems no one solves well\n\n" + chunk("14. Problems").body);
+  const problemsBody = chunk("14. Problems").body.replace(
+    /^\s*These are gaps that \*\*no player in this set solves well\*\*, including the closest AI builders and the SMAT incumbents\.\s*/,
+    "",
+  );
+  const problems = await render("### Problems no one solves well\n\n" + problemsBody);
   const opp = await render("### Opportunity for CloudEagle\n\n" + chunk("15. Opportunity").body);
   return (
     <PageFrame href="/competitors/market-gaps" toc={[...problems.toc, ...opp.toc]}

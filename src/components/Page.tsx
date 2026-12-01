@@ -21,8 +21,10 @@ export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow?:
   return (
     <header className="max-w-[880px] pb-8">
       <div {...(dataTour ? { "data-tour": dataTour } : {})}>
-        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-        <h1 className={`display text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink ${eyebrow ? "mt-3" : ""}`}>{title}</h1>
+        <p className={`eyebrow ${eyebrow ? "" : "invisible select-none"}`} aria-hidden={!eyebrow || undefined}>
+          {eyebrow ?? " "}
+        </p>
+        <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink">{title}</h1>
         {lede && <p className="mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
       </div>
       {meta && <div className="mt-6">{meta}</div>}
