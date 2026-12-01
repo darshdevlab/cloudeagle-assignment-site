@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { sections } from "@/lib/nav";
 import { PageFrame, PageHeader } from "@/components/Page";
 
-const later = sections.filter((s) => Number(s.n) >= 3);
+const later = sections.filter((s) => Number(s.n) >= 4);
 export const dynamicParams = false;
 export function generateStaticParams() { return later.map((s) => ({ section: s.href.slice(1) })); }
 export async function generateMetadata({ params }: { params: Promise<{ section: string }> }) {

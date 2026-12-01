@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Shell from "@/components/Shell";
+import OpenAtTop, { OPEN_AT_TOP_SCRIPT } from "@/components/OpenAtTop";
 
 const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-hanken", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains", display: "swap" });
@@ -16,7 +17,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
-      <body><Shell>{children}</Shell></body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP_SCRIPT }} />
+      </head>
+      <body>
+        <OpenAtTop />
+        <Shell>{children}</Shell>
+      </body>
     </html>
   );
 }

@@ -6,38 +6,8 @@ import { Menu, X } from "lucide-react";
 import { sections, readingOrder } from "@/lib/nav";
 import Sidebar from "./Sidebar";
 
-function useScrollProgress() {
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      setP(max > 0 ? Math.min(1, h.scrollTop / max) : 1);
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
-  }, []);
-  return p;
-}
-
-export function useVisited(pathname: string) {
-  const [visited, setVisited] = useState<string[]>([]);
-  useEffect(() => {
-    const key = "ce-visited";
-    const cur = new Set<string>(JSON.parse(localStorage.getItem(key) ?? "[]"));
-    cur.add(pathname);
-    localStorage.setItem(key, JSON.stringify([...cur]));
-    setVisited([...cur]);
-  }, [pathname]);
-  return visited;
-}
-
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
-  const progress = useScrollProgress();
-  const visited = useVisited(pathname);
   const [open, setOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -70,7 +40,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       {/* Desktop sidebar */}
       <aside className="hidden lg:block lg:w-[var(--sidebar-w)] lg:shrink-0" aria-label="Site">
         <div className="sticky top-0 h-dvh overflow-y-auto bg-tobacco">
-          <Sidebar pathname={pathname} visited={visited} />
+          <Sidebar pathname={pathname} />
         </div>
       </aside>
 
@@ -99,10 +69,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 {(!page || page.href === section.href) && <li className="truncate font-medium text-ink sm:hidden">{section.short}</li>}
               </ol>
             </nav>
-            <p className="num hidden shrink-0 text-[12px] text-ink-3 sm:block">this page {Math.round(progress * 100)}%</p>
-          </div>
-          <div className="h-[2px] w-full bg-transparent" aria-hidden>
-            <div className="h-full origin-left bg-brass" style={{ transform: `scaleX(${progress})` }} />
           </div>
         </header>
 
@@ -121,7 +87,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 <X size={18} aria-hidden />Close
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto"><Sidebar pathname={pathname} visited={visited} /></div>
+            <div className="min-h-0 flex-1 overflow-y-auto"><Sidebar pathname={pathname} /></div>
           </div>
         </div>
       )}

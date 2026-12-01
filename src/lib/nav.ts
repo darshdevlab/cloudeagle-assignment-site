@@ -19,9 +19,10 @@ export const competitors: Competitor[] = [
 export const statusLabel: Record<Status, string> = { ready: "Ready", draft: "Draft", pending: "Outline" };
 
 export const sections: NavSection[] = [
-  { n: "01", title: "Start here", short: "Start here", href: "/", status: "draft", blurb: "Executive summary: the problem, the answer, and how to read this site.",
-    children: [ { title: "The answer in one page", href: "/#answer" }, { title: "How this site is organised", href: "/#map" } ] },
-  { n: "02", title: "Competitor analysis and teardown", short: "Competitors", href: "/competitors", status: "ready", blurb: "Six hands-on teardowns, three adjacent tools, a comparison table and the gaps no one fills.",
+  { n: "01", title: "About me", short: "About me", href: "/", status: "ready", blurb: "Who I am, what I have done, and how to reach me." },
+  { n: "02", title: "Start here", short: "Start here", href: "/start", status: "draft", blurb: "Executive summary: the problem, the answer, and how to read this site.",
+    children: [ { title: "The answer in one page", href: "/start#answer" }, { title: "How this site is organised", href: "/start#map" } ] },
+  { n: "03", title: "Competitor analysis and teardown", short: "Competitors", href: "/competitors", status: "ready", blurb: "Six hands-on teardowns, three adjacent tools, a comparison table and the gaps no one fills.",
     children: [
       { title: "Competitor index", href: "/competitors" },
       ...competitors.map((c) => ({ title: c.name, href: `/competitors/${c.slug}` })),
@@ -29,20 +30,20 @@ export const sections: NavSection[] = [
       { title: "Comparison table", href: "/competitors/comparison" },
       { title: "Market problems and gaps", href: "/competitors/market-gaps" },
     ] },
-  { n: "03", title: "Problem teardown", short: "Problem", href: "/problem", status: "pending", blurb: "Personas, journey mapping and pain points.",
+  { n: "04", title: "Problem teardown", short: "Problem", href: "/problem", status: "pending", blurb: "Personas, journey mapping and pain points.",
     children: [ { title: "Personas", href: "/problem#personas" }, { title: "Journey map", href: "/problem#journey" }, { title: "Pain points", href: "/problem#pain-points" } ] },
-  { n: "04", title: "Solution brainstorming", short: "Solution", href: "/solution", status: "pending", blurb: "Flows and options for the AI integration builder.",
+  { n: "05", title: "Solution brainstorming", short: "Solution", href: "/solution", status: "pending", blurb: "Flows and options for the AI integration builder.",
     children: [ { title: "Options considered", href: "/solution#options" }, { title: "The seven-screen flow", href: "/solution#flow" } ] },
-  { n: "05", title: "Safeguards and trust", short: "Safeguards", href: "/safeguards", status: "pending", blurb: "Sandbox first, human gates, secrets, audit and kill switch." },
-  { n: "06", title: "AI model choice and architecture", short: "Model + architecture", href: "/architecture", status: "pending", blurb: "Which model does what, and how the pipeline fits together." },
-  { n: "07", title: "Design system and build", short: "Design system", href: "/design-system", status: "pending", blurb: "Screens, components and the prototype build." },
-  { n: "08", title: "Simulation", short: "Simulation", href: "/simulation", status: "pending", blurb: "Placeholder. The format of this section is still open." },
-  { n: "09", title: "Metrics, rollout and roadmap", short: "Metrics + roadmap", href: "/roadmap", status: "pending", blurb: "Success metrics, rollout plan, and the path to an AI-native CMDB." },
+  { n: "06", title: "Safeguards and trust", short: "Safeguards", href: "/safeguards", status: "pending", blurb: "Sandbox first, human gates, secrets, audit and kill switch." },
+  { n: "07", title: "AI model choice and architecture", short: "Model + architecture", href: "/architecture", status: "pending", blurb: "Which model does what, and how the pipeline fits together." },
+  { n: "08", title: "Design system and build", short: "Design system", href: "/design-system", status: "pending", blurb: "Screens, components and the prototype build." },
+  { n: "09", title: "Simulation", short: "Simulation", href: "/simulation", status: "pending", blurb: "Placeholder. The format of this section is still open." },
+  { n: "10", title: "Metrics, rollout and roadmap", short: "Metrics + roadmap", href: "/roadmap", status: "pending", blurb: "Success metrics, rollout plan, and the path to an AI-native CMDB." },
 ];
 
-/** Flat reading order used for prev/next and progress. */
+/** Flat reading order used for prev/next. */
 export const readingOrder: { title: string; href: string; n: string }[] = sections.flatMap((s) =>
-  s.n === "02" ? (s.children ?? []).map((c) => ({ title: c.title === "Competitor index" ? "Competitor index" : c.title, href: c.href, n: s.n })) : [{ title: s.title, href: s.href, n: s.n }],
+  s.n === "03" ? (s.children ?? []).map((c) => ({ title: c.title === "Competitor index" ? "Competitor index" : c.title, href: c.href, n: s.n })) : [{ title: s.title, href: s.href, n: s.n }],
 );
 
 export function neighbours(href: string) {
