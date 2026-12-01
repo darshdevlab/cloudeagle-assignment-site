@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-brand-mark": "node scripts/sync-brand-mark.mjs",
+    "prebuild": "node scripts/sync-brand-mark.mjs",
+    "predev": "node scripts/sync-brand-mark.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

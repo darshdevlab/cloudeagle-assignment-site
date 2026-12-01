@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { sections, readingOrder } from "@/lib/nav";
 import Sidebar from "./Sidebar";
+import { brandMark } from "@/lib/brand-mark";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -53,9 +54,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <Menu size={20} aria-hidden /><span className="sr-only">Open contents</span>
             </button>
             <Link href="/" className="ml-1.5 mr-1.5 inline-flex shrink-0 items-center gap-2 lg:hidden" aria-label="Home">
-              {/* 24–32px: monogram only. Never shrink the full signature. */}
+              {/* 24–32px: monogram only. Never shrink the full wordmark. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/favicon-32.png" alt="" width={32} height={32} className="h-8 w-8" style={{ width: 32, height: 32 }} />
+              <img src={brandMark.monogram.src} alt="" width={brandMark.monogram.width} height={brandMark.monogram.height} className="h-8 w-8" style={{ width: brandMark.monogram.width, height: brandMark.monogram.height }} />
             </Link>
             <nav aria-label="Breadcrumb" className="min-w-0 flex-1 lg:ml-0">
               <ol className="flex min-w-0 items-center gap-2 text-[14px]">

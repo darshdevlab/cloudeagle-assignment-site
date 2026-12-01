@@ -1,20 +1,20 @@
 import Link from "next/link";
+import { brandMark } from "@/lib/brand-mark";
 
 /**
- * Official v2 stacked lockup, composed (not redrawn):
- * real signature PNG master + 2px border-colour rule + live type.
- * The lockup/ PNGs bake "AI PRODUCT MANAGER" at an unreadable size;
- * README has no tagline-free variant, so the tagline is live text.
+ * Stacked lockup: mark from brandMark (PNG master, never a redraw),
+ * 2px border-colour rule, then live name and tagline.
  */
 export default function Lockup() {
+  const { src, width, height, displayMaxWidth } = brandMark.sidebar;
   return (
-    <Link href="/" className="group block max-w-[232px] rounded-sm text-center">
+    <Link href="/" className="group block rounded-sm text-center" style={{ maxWidth: displayMaxWidth }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/brand/signature-ink.png"
+        src={src}
         alt=""
-        width={800}
-        height={343}
+        width={width}
+        height={height}
         className="mx-auto h-auto w-full"
       />
       <span className="mx-auto mt-5 block h-[2px] w-full bg-rule" aria-hidden />

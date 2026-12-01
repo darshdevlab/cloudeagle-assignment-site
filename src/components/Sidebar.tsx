@@ -44,7 +44,7 @@ export default function Sidebar({ pathname }: { pathname: string }) {
       </nav>
 
       <p className="mt-8 border-t border-rule pt-4 text-[12.5px] leading-relaxed text-muted">
-        I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST). Private review copy.
+        I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST).
       </p>
     </div>
   );
