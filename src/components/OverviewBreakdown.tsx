@@ -2,10 +2,15 @@ import type { ReactNode } from "react";
 import {
   AppWindow,
   Check,
+  ChevronRight,
   Code,
+  Database,
   FlaskConical,
+  Gauge,
+  Key,
   Layers,
   Lock,
+  Plug,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -20,6 +25,7 @@ import {
   EXISTING_FLOW,
   EXISTING_LEDE,
   EXISTING_SAFEGUARDS_BLURB,
+  OVERVIEW_LEDE,
   EXISTING_SOLUTION_FLOW,
   EXISTING_TITLE,
   OVERVIEW_POINTS,
@@ -71,14 +77,23 @@ function BriefMore({ children }: { children: ReactNode }) {
   );
 }
 
+const TODAY_PARTS = [
+  { t: "APIs", Icon: Plug },
+  { t: "authentication model", Icon: Key },
+  { t: "rate limits", Icon: Gauge },
+  { t: "data structures", Icon: Database },
+] as const;
+
 function IntroVisual() {
-  const parts = ["APIs", "authentication model", "rate limits", "data structures"] as const;
   return (
     <div className="overview-visual overview-today">
       <p className="overview-kicker">each application has its own</p>
       <ul>
-        {parts.map((p) => (
-          <li key={p}>{p}</li>
+        {TODAY_PARTS.map(({ t, Icon }) => (
+          <li key={t}>
+            <Icon size={16} strokeWidth={STROKE} aria-hidden />
+            <span>{t}</span>
+          </li>
         ))}
       </ul>
     </div>
@@ -87,17 +102,27 @@ function IntroVisual() {
 
 function GenerateVisual() {
   return (
-    <ol className="overview-visual overview-chips" aria-label="Docs to production flow">
-      {GEN_CHIPS.map((c, i) => (
-        <li key={c.t} className={c.gate ? "is-gate" : undefined}>
-          {i > 0 && <span className="overview-chip-arrow" aria-hidden>→</span>}
-          <span className="overview-chip">
-            <span className="overview-chip-label">{c.t}</span>
-            {c.gate && <span className="overview-gate">Human gate</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="overview-visual overview-flow">
+      <ol className="overview-chips" aria-label="Docs to production flow" aria-describedby="overview-gate-legend">
+        {GEN_CHIPS.map((c, i) => (
+          <li key={c.t} className={c.gate ? "is-gate" : undefined}>
+            {i > 0 && (
+              <span className="overview-chip-arrow" aria-hidden>
+                <ChevronRight size={16} strokeWidth={2.25} />
+              </span>
+            )}
+            <span className="overview-chip">
+              {c.gate && <Lock size={13} strokeWidth={STROKE} className="overview-chip-lock" aria-hidden />}
+              <span className="overview-chip-label">{c.t}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p id="overview-gate-legend" className="overview-chip-legend">
+        <Lock size={13} strokeWidth={STROKE} aria-hidden />
+        human gate
+      </p>
+    </div>
   );
 }
 
@@ -292,7 +317,7 @@ export function OverviewHeader() {
       <p className="eyebrow">{BRIEF_TITLE}</p>
       <h1 className="display">Assignment Overview</h1>
       <p className="overview-lede">
-        {EXISTING_TITLE}. Paste any app’s API docs, with Calendly as the prototype.
+        {OVERVIEW_LEDE}
       </p>
     </header>
   );
