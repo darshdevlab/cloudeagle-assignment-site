@@ -22,7 +22,7 @@ export default function Home() {
         lede="Paste any app’s API docs, with Calendly as the prototype. AI maps users and usage, a human reviews the mapping and the code, it runs in a sandbox, then it is promoted to production and monitored for doc drift, with a kill switch." />}>
 
       <section id="answer" aria-labelledby="answer-h" className="scroll-mt-24">
-        <div className="flex items-end justify-between gap-4 border-b border-ink pb-3">
+        <div data-tour="start-answer" className="flex items-end justify-between gap-4 border-b border-ink pb-3">
           <h2 id="answer-h" className="display text-[1.62rem]">The answer in one page</h2>
           <p className="num text-[12px] text-ink-3"><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warning align-middle" aria-hidden />Human gate</p>
         </div>

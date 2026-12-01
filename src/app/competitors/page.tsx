@@ -27,7 +27,7 @@ export default async function CompetitorIndex() {
 
   return (
     <PageFrame href="/competitors" toc={toc}
-      header={<PageHeader eyebrow="Section 02 · Competitor analysis and teardown" title="Who already turns API docs into connectors, and what none of them do"
+      header={<PageHeader dataTour="competitor-index" eyebrow="Section 02 · Competitor analysis and teardown" title="Who already turns API docs into connectors, and what none of them do"
         lede="Six products tried hands-on on a free tier on 1 December 2026, plus three adjacent tools — Merge, Zylo and Zluri — for market context. Every claim has a source URL or a dated observation."
         meta={<ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-2">
           <li><span className="num mr-1.5 text-ink">6</span>hands-on trials</li>

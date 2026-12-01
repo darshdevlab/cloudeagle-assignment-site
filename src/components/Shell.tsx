@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { sections, readingOrder } from "@/lib/nav";
 import Sidebar from "./Sidebar";
 import { brandMark } from "@/lib/brand-mark";
+import { useTourOptional } from "./Tour";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -14,14 +15,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const btnRef = useRef<HTMLButtonElement>(null);
   const section = sections.find((s) => (s.href === "/" ? pathname === "/" : pathname.startsWith(s.href))) ?? sections[0];
   const page = readingOrder.find((r) => r.href === pathname);
+  const tour = useTourOptional();
+  const needsDrawer = tour?.needsDrawer ?? false;
+  const tourActive = tour?.active ?? false;
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if (!needsDrawer) setOpen(false); }, [pathname, needsDrawer]);
+  useEffect(() => { if (needsDrawer) setOpen(true); }, [needsDrawer]);
   useEffect(() => {
     if (!open) return;
     const el = drawerRef.current!;
     const focusables = () => [...el.querySelectorAll<HTMLElement>("a,button")].filter((x) => !x.hasAttribute("disabled"));
-    focusables()[0]?.focus();
+    if (!tourActive) focusables()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (tourActive) return;
       if (e.key === "Escape") { setOpen(false); btnRef.current?.focus(); }
       if (e.key === "Tab") {
         const f = focusables(); const first = f[0], last = f[f.length - 1];
@@ -30,9 +36,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       }
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    if (!tourActive) document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [open]);
+  }, [open, tourActive]);
 
   return (
     <div className="mx-auto max-w-[1760px] lg:flex">

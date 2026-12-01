@@ -57,8 +57,8 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
   }, [g, cols.length]);
 
   return (
-    <div>
-      <div role="group" aria-label="Filter products" className="mb-5 flex flex-wrap gap-2">
+    <div id="comparison">
+      <div data-tour="comparison" role="group" aria-label="Filter products" className="mb-5 flex flex-wrap gap-2">
         {GROUPS.map((x) => (
           <button key={x.id} type="button" aria-pressed={g === x.id} onClick={() => setG(x.id)}
             className={`min-h-[44px] rounded-full border px-4 text-[14px] font-medium ${g === x.id ? "border-primary bg-primary text-on-primary" : "border-ink-3 bg-surface text-ink hover:border-ink"}`}>{x.label}</button>

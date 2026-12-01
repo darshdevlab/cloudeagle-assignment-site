@@ -1,66 +1,143 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Phone, Mail, Link as LinkIcon } from "lucide-react";
+import TourStartButton from "@/components/TourStartButton";
 
 export const metadata: Metadata = { title: "About me" };
 
-const contactRow1 = [
-  { href: "tel:+917676121429", label: "+91-7676121429" },
-  { href: "mailto:darsh.dave1999@gmail.com", label: "darsh.dave1999@gmail.com" },
-];
-const contactRow2 = [
-  { href: "https://darshdave.com", label: "darshdave.com", ext: true },
-  { href: "https://www.linkedin.com/in/darshdave/", label: "LinkedIn", ext: true },
-  { href: "https://github.com/DarshDave-Refyne", label: "GitHub", ext: true },
+const summary =
+  "I am a product manager building scalable AI products that solve real user problems. At Refyne I own the roadmap for internal AI products, taking them from discovery to launch with engineering, risk, finance and growth teams. I am pursuing a PhD in AI at IIIT Allahabad (for working professionals).";
+
+const tiles = [
+  {
+    n: "01",
+    href: "/start",
+    title: "Start here",
+    line: "The answer in one page, and how this site is organised.",
+  },
+  {
+    n: "02",
+    href: "/competitors",
+    title: "Competitor teardowns",
+    line: "Six hands-on trials, with walkthrough videos and screenshots.",
+  },
+  {
+    n: "03",
+    href: "/competitors/comparison",
+    title: "Comparison table",
+    line: "Nine products, side by side.",
+  },
+  {
+    n: "04",
+    href: "/competitors/market-gaps",
+    title: "Market problems and gaps",
+    line: "Gaps no one in this set solves well, and where CloudEagle can win.",
+  },
 ];
 
 export default function AboutMe() {
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100dvh-var(--topbar-h))] lg:justify-center lg:px-12 lg:pb-20 lg:pt-8">
-      <div className="grid max-w-[52rem] items-start gap-8 lg:grid-cols-[120px_minmax(0,36rem)] lg:gap-x-12 lg:gap-y-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/about/darsh-dave.png"
-          alt="Photograph of Darsh Dave"
-          width={254}
-          height={256}
-          className="h-24 w-24 shrink-0 rounded-full object-cover ring-1 ring-rule lg:h-[120px] lg:w-[120px]"
-        />
-        <div className="min-w-0">
-          <p className="eyebrow">Section 01 · About me</p>
-          <h1 className="mt-3 font-serif text-[2.375rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink whitespace-nowrap [text-wrap:nowrap] lg:text-[3.75rem] lg:tracking-[-0.015em]">AI Product Manager</h1>
-          <p className="mt-3 text-[1.2rem] font-semibold leading-tight text-ink">Darsh Dave</p>
+    <div className="px-6 pb-12 pt-8 lg:px-0 lg:pb-14 lg:pl-16 lg:pr-8 lg:pt-[72px]">
+      <div className="w-full max-w-[960px]">
+        {/* Row 1: photo + identity */}
+        <div className="flex items-start gap-5 lg:grid lg:grid-cols-12 lg:gap-8 lg:gap-y-0">
+          <div className="shrink-0 lg:col-span-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/about/darsh-dave.png"
+              alt="Photograph of Darsh Dave"
+              width={254}
+              height={256}
+              className="h-24 w-24 rounded-full bg-white object-cover p-1 ring-1 ring-primary lg:h-[112px] lg:w-[112px]"
+            />
+          </div>
+          <div className="min-w-0 lg:col-span-10">
+            <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
+              Section 01 · About me
+            </p>
+            <h1 className="mt-3 font-serif text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
+              AI Product Manager
+            </h1>
+            <p className="mt-2 font-sans text-[18px] font-semibold leading-7 text-ink lg:mt-2 lg:text-[20px] lg:leading-7">
+              Darsh Dave
+            </p>
+          </div>
+        </div>
 
-          <div className="mt-6">
-            <p className="eyebrow">Contact</p>
-            <ul className="mt-2 flex flex-col gap-0 lg:flex-row lg:flex-wrap lg:items-center">
-              {contactRow1.map((c, i) => (
-                <li key={c.href} className="flex items-center">
-                  {i > 0 && <span className="hidden px-2 text-muted lg:inline" aria-hidden>·</span>}
-                  <a href={c.href} className="inline-flex min-h-11 items-center text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link">{c.label}</a>
-                </li>
-              ))}
-            </ul>
-            <ul className="flex flex-row flex-wrap items-center gap-0">
-              {contactRow2.map((c, i) => (
-                <li key={c.href} className="flex items-center">
-                  {i > 0 && <span className="px-2 text-muted" aria-hidden>·</span>}
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link">{c.label}</a>
-                </li>
-              ))}
-            </ul>
+        {/* Row 2: summary + tour + contact */}
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="max-w-[56ch] font-sans text-[17px] leading-7 text-ink lg:text-[18px] lg:leading-[30px]">
+              {summary}
+            </p>
+            <div className="mt-6 lg:mt-7">
+              <TourStartButton />
+            </div>
           </div>
 
-          <p className="mt-6 max-w-[48ch] text-[1.05rem] leading-[1.6] text-ink">
-            I am a product manager building scalable AI products that solve real user problems. At Refyne I own the roadmap for internal AI products, taking them from discovery to launch with engineering, risk, finance and growth teams. I am pursuing a PhD in AI at IIIT Allahabad (for working professionals).
-          </p>
-
-          <Link
-            href="/start"
-            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-on-primary hover:bg-primary-hover"
-          >
-            Take the tour of the assignment
-          </Link>
+          <aside className="rounded-xl bg-tint p-6 lg:col-span-5" aria-labelledby="contact-label">
+            <p id="contact-label" className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
+              Contact
+            </p>
+            <ul className="mt-4 flex flex-col gap-3">
+              <li>
+                <a href="tel:+917676121429" className="flex min-h-11 items-center gap-3 text-link">
+                  <Phone size={18} className="shrink-0 text-muted" aria-hidden />
+                  <span className="font-sans text-[15px] underline decoration-link/40 underline-offset-[3px]">+91-7676121429</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:darsh.dave1999@gmail.com" className="flex min-h-11 items-center gap-3 text-link">
+                  <Mail size={18} className="shrink-0 text-muted" aria-hidden />
+                  <span className="font-sans text-[15px] underline decoration-link/40 underline-offset-[3px]">darsh.dave1999@gmail.com</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <LinkIcon size={18} className="mt-[13px] shrink-0 text-muted" aria-hidden />
+                <ul className="flex min-w-0 flex-wrap items-center">
+                  {[
+                    { href: "https://darshdave.com", label: "darshdave.com" },
+                    { href: "https://www.linkedin.com/in/darshdave/", label: "LinkedIn" },
+                    { href: "https://github.com/DarshDave-Refyne", label: "GitHub" },
+                  ].map((c, i) => (
+                    <li key={c.href} className="flex items-center">
+                      {i > 0 && <span className="px-2 text-muted" aria-hidden>·</span>}
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center font-sans text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link"
+                      >
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+          </aside>
         </div>
+
+        {/* Row 3: tour tiles. Meta line omitted — a duration for the tour would be a guess. */}
+        <section className="mt-8 lg:mt-12" aria-labelledby="tour-tiles-label">
+          <p id="tour-tiles-label" className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
+            What’s inside the tour
+          </p>
+          <ol className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {tiles.map((t) => (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  className="flex h-full min-h-11 flex-col rounded-[10px] border border-transparent bg-tint p-4 no-underline hover:border-primary lg:min-h-[120px] lg:p-5"
+                >
+                  <span className="font-mono text-[12px] font-medium leading-none text-link">{t.n}</span>
+                  <span className="mt-3 font-serif text-[18px] font-medium leading-[24px] text-ink lg:text-[20px] lg:leading-[26px]">{t.title}</span>
+                  <span className="mt-2 hidden font-sans text-[14px] leading-5 text-muted lg:block">{t.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   );

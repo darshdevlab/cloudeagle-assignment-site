@@ -36,6 +36,9 @@ export default function OpenAtTop() {
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (nav?.type === "back_forward") return;
 
+    // A full open or refresh always ends the guided tour (refresh-to-top wins).
+    try { sessionStorage.removeItem("ce-guide-tour"); } catch { /* ignore */ }
+
     const path = window.location.pathname;
     const offHome = path !== "/" && path !== "";
     if (offHome) {
@@ -68,6 +71,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 (function () {
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if (nav && nav.type === 'back_forward') return;
+  try { sessionStorage.removeItem('ce-guide-tour'); } catch (e) {}
   var path = location.pathname;
   if (path !== '/' && path !== '') { location.replace('/'); return; }
   if (location.hash || location.search) { history.replaceState(null, '', '/'); }

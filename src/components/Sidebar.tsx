@@ -9,7 +9,7 @@ export default function Sidebar({ pathname }: { pathname: string }) {
       <p className="mt-4 whitespace-nowrap font-mono text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-muted">CloudEagle · Senior PM assignment</p>
       <p className="mt-2 whitespace-nowrap text-[14px] leading-5 text-ink">AI-Generated Integration Builder</p>
 
-      <nav aria-label="Sections" className="mt-8 flex-1">
+      <nav aria-label="Sections" data-tour="sidebar" className="mt-8 flex-1">
         <ol className="space-y-0.5">
           {sections.map((s) => {
             const inSection = s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);

@@ -1,22 +1,20 @@
 /**
  * Single source for the site mark and favicon set.
  *
- * To swap the logo (Creative's new graphical mark, expected ~5 PM IST
- * 1 Dec 2026): replace the files in public/brand/mark/ listed below,
- * update the width/height on `sidebar` if the aspect ratio changes,
- * then run `npm run build` (prebuild syncs app/icon, apple-icon, and
- * public/favicon.ico from this folder). Do not edit Lockup, Shell, or
- * src/app/icon.png by hand.
+ * Swap the mark by replacing files in public/brand/mark/, then update
+ * sidebar.width/height if the aspect ratio changes, and run `npm run build`
+ * (prebuild syncs app/icon, apple-icon, and public/favicon.ico). Do not edit
+ * Lockup, Shell, or src/app/icon.png by hand.
  *
- * Current files are the signature proposal (in review / rejected as the
- * raw mark). Visuals are unchanged until those files are replaced.
+ * Current mark: graphical direction B (Darsh, 1 Dec 2026, 3:40 PM IST).
+ * Light / ink only — never gold or yellow on white.
  */
 export const brandMark = {
   /** Desktop sidebar mark. Displayed at up to 232 CSS px, never below 120. */
   sidebar: {
     src: "/brand/mark/sidebar.png",
-    width: 800,
-    height: 343,
+    width: 1200,
+    height: 584,
     displayMaxWidth: 232,
   },
   /** Mobile header monogram, 32 CSS px. Never a shrunken full wordmark. */
