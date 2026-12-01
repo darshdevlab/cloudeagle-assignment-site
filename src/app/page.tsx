@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, Mail, Link as LinkIcon, ArrowRight } from "lucide-react";
 import TourStartButton from "@/components/TourStartButton";
+import { SHOW_FULL_SITE } from "@/lib/site-flags";
 
 export const metadata: Metadata = { title: "About me" };
 
@@ -30,6 +31,8 @@ const tiles = [
     line: "Gaps no one in this set solves well, and where CloudEagle can win.",
   },
 ];
+
+const visibleTiles = SHOW_FULL_SITE ? tiles : tiles.filter((t) => t.href === "/start");
 
 export default function AboutMe() {
   return (
@@ -108,7 +111,7 @@ export default function AboutMe() {
             What’s inside the tour
           </p>
           <ol className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            {tiles.map((t) => (
+            {visibleTiles.map((t) => (
               <li key={t.href} className="min-w-0">
                 <Link
                   href={t.href}

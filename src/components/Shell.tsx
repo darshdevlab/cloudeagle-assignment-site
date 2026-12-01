@@ -76,7 +76,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-scrim" onClick={() => setOpen(false)} />
           <div ref={drawerRef} id="drawer" role="dialog" aria-modal="true" aria-label="Contents"
-            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] max-w-full min-w-0 flex-col overflow-x-hidden bg-surface shadow-2xl">
+            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] max-w-full min-w-0 flex-col overflow-x-hidden bg-surface shadow-2xl"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a")) setOpen(false);
+            }}>
             <div className="flex items-center justify-end border-b border-rule px-2 py-1.5">
               <button type="button" onClick={() => { setOpen(false); btnRef.current?.focus(); }}
                 className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-[14px] text-ink hover:bg-tint">

@@ -1,5 +1,7 @@
 /** Guided tour steps. Copy is taken from the live pages; do not invent claims. */
 
+import { SHOW_FULL_SITE } from "@/lib/site-flags";
+
 export const TOUR_STORAGE_KEY = "ce-guide-tour";
 
 export type TourStep = {
@@ -13,7 +15,7 @@ export type TourStep = {
   body: string;
 };
 
-export const TOUR_STEPS: TourStep[] = [
+export const FULL_TOUR_STEPS: TourStep[] = [
   {
     id: "sidebar",
     selector: '[data-tour="sidebar"]',
@@ -72,6 +74,53 @@ export const TOUR_STEPS: TourStep[] = [
   },
 ];
 
+/** Overview-only tour: intro/start routes only, no hidden-section navigation. */
+export const OVERVIEW_TOUR_STEPS: TourStep[] = [
+  {
+    id: "step-rail",
+    route: "/start",
+    selector: '[data-tour="step-rail"]',
+    title: "The step rail",
+    body: "Five points from the brief, numbered 01 to 05. Each one has what CloudEagle asked, what we understood, and how it would work.",
+  },
+  {
+    id: "introduction",
+    route: "/start",
+    selector: "#introduction",
+    title: "01 Introduction",
+    body: "An AI builder for users, usage and licences, safe enough for an IT admin.",
+  },
+  {
+    id: "details",
+    route: "/start",
+    selector: "#details",
+    title: "02 Generate the integration code",
+    body: "Paste any app’s API docs, with Calendly as the prototype.",
+  },
+  {
+    id: "figma",
+    route: "/start",
+    selector: "#figma",
+    title: "03 How this will look",
+    body: "The seven-screen flow. Screens, components and the prototype build.",
+  },
+  {
+    id: "safeguards",
+    route: "/start",
+    selector: "#safeguards",
+    title: "04 Safeguards",
+    body: "Sandbox first, human gates, secrets, audit and kill switch.",
+  },
+  {
+    id: "prototype",
+    route: "/start",
+    selector: "#prototype",
+    title: "05 Prototype and model",
+    body: "Paste any app’s API docs, with Calendly as the prototype. Which model does what, and how the pipeline fits together.",
+  },
+];
+
+export const TOUR_STEPS: TourStep[] = SHOW_FULL_SITE ? FULL_TOUR_STEPS : OVERVIEW_TOUR_STEPS;
 export const TOUR_COUNT = TOUR_STEPS.length;
 
 export type TourState = { active: boolean; index: number };

@@ -290,7 +290,7 @@ export default function OverviewBreakdown() {
         const last = i === OVERVIEW_POINTS.length - 1;
         return (
           <li key={point.id} id={point.id} className="overview-point scroll-mt-24">
-            <div className="overview-rail" aria-hidden="true">
+            <div className="overview-rail" aria-hidden="true" {...(i === 0 ? { "data-tour": "step-rail" } : {})}>
               <span className="overview-rail-node">
                 <span className="num">{point.n}</span>
                 <Icon size={16} strokeWidth={STROKE} />

@@ -681,6 +681,35 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   .intro-socials { gap: 0 10px; }
   .intro-social { font-size: 13px; gap: 6px; }
 }
+/* Keep the intro title clear of the absolute theme toggle on narrow phones. */
+@media (max-width: 400px) {
+  .intro-theme { top: 10px; right: 10px; }
+  .intro-screen { justify-content: flex-start; }
+  .intro-screen-inner { padding-top: 64px; }
+  .intro-title {
+    padding-left: 52px;
+    padding-right: 52px;
+    text-wrap: balance;
+  }
+}
+/* 320x568 / 360x640: pull Review Assignment above the fold by tightening vertical rhythm. */
+@media (max-width: 400px) and (max-height: 640px) {
+  .intro-screen-inner { padding: 60px 12px 12px; }
+  .intro-by { margin-top: 4px; }
+  .intro-photo {
+    width: 88px;
+    height: 88px;
+    max-width: 88px;
+    margin-top: 12px;
+  }
+  .intro-name { margin-top: 8px; }
+  .intro-portfolio { margin-top: 8px; min-height: 36px; }
+  .intro-socials,
+  .intro-contacts { margin-top: 10px; }
+  .intro-social { min-height: 36px; }
+  .intro-cta { margin-top: 14px; }
+  .intro-review { min-height: 44px; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .intro-theme { top: 8px; right: 8px; }
   .intro-screen { justify-content: flex-start; overflow-y: auto; }
