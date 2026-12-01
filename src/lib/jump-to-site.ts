@@ -9,31 +9,41 @@ export function jumpToSite(e?: { preventDefault(): void }) {
   el.focus({ preventScroll: true });
 }
 
-/** Fade and rise the intro, then land on the Assignment Overview. Instant under reduced motion. */
-export function revealAssignmentOverview(intro: HTMLElement | null, duration = 500) {
-  const el = document.getElementById("site");
-  if (!el) return;
+export const OVERVIEW_HREF = "/start";
+export const OVERVIEW_FLAG = "ce-open-overview";
+
+/** Fade and rise the intro, then open the Assignment Overview (Start here). Instant under reduced motion. */
+export function revealAssignmentOverview(
+  intro: HTMLElement | null,
+  go: (href: string) => void,
+  duration = 500,
+) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finish = () => {
+    try { sessionStorage.setItem(OVERVIEW_FLAG, "1"); } catch { /* ignore */ }
+    go(OVERVIEW_HREF);
+  };
   if (reduce || duration <= 0) {
-    jumpToSite();
+    finish();
     return;
   }
   intro?.classList.add("is-leaving");
-  if (location.hash !== "#site") history.replaceState(null, "", "#site");
-  const start = window.scrollY;
-  const end = Math.round(el.getBoundingClientRect().top + window.scrollY);
-  const t0 = performance.now();
-  const ease = (t: number) => 1 - (1 - t) ** 3;
-  const step = (now: number) => {
-    const p = Math.min(1, (now - t0) / duration);
-    window.scrollTo(0, start + (end - start) * ease(p));
-    if (p < 1) {
-      requestAnimationFrame(step);
-      return;
-    }
-    if (location.hash !== "#site") history.replaceState(null, "", "#site");
-    el.focus({ preventScroll: true });
-    intro?.classList.remove("is-leaving");
-  };
-  requestAnimationFrame(step);
+  window.setTimeout(finish, duration);
+}
+
+/** After navigating to Start here from the intro, land at the top and focus the section heading. */
+export function focusAssignmentOverview() {
+  try {
+    if (sessionStorage.getItem(OVERVIEW_FLAG) !== "1") return false;
+    sessionStorage.removeItem(OVERVIEW_FLAG);
+  } catch {
+    return false;
+  }
+  window.scrollTo(0, 0);
+  const heading = document.querySelector<HTMLElement>("#main h1");
+  if (heading) {
+    if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  return true;
 }

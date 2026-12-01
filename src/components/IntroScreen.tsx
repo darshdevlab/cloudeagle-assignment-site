@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Globe, Mail, Phone, Pointer } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Globe, Mail, MousePointer2, Phone } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { revealAssignmentOverview } from "@/lib/jump-to-site";
 
@@ -56,6 +57,7 @@ function BrandIcon({ name }: { name: (typeof SOCIALS)[number]["icon"] }) {
 }
 
 export default function IntroScreen() {
+  const router = useRouter();
   const rootRef = useRef<HTMLElement>(null);
   const [hints, setHints] = useState(true);
   const [pulsing, setPulsing] = useState(false);
@@ -83,7 +85,7 @@ export default function IntroScreen() {
     setHints(false);
     setPulsing(false);
     setShowHand(false);
-    revealAssignmentOverview(rootRef.current, 500);
+    revealAssignmentOverview(rootRef.current, (href) => router.push(href), 500);
   };
 
   return (
@@ -143,15 +145,15 @@ export default function IntroScreen() {
         <div className="intro-cta">
           <button
             type="button"
-            className={`intro-review${pulsing ? " is-pulsing" : ""}`}
+            className={`intro-review${pulsing ? " is-pulsing" : ""}${showHand && hints ? " has-arrow" : ""}`}
             data-intro-pulse={pulsing ? "true" : "false"}
             onClick={openOverview}
           >
             Review Assignment
           </button>
           {showHand && hints && (
-            <span className="intro-hand" data-intro-hand="true" aria-hidden="true">
-              <Pointer size={36} strokeWidth={1.75} />
+            <span className="intro-arrow" data-intro-arrow="true" aria-hidden="true">
+              <MousePointer2 size={28} strokeWidth={1.75} />
             </span>
           )}
         </div>

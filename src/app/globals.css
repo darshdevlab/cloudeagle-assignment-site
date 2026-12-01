@@ -321,6 +321,7 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   50% { transform: translateY(6px); }
 }
 
+
 /* responsive: shell */
 #site,
 .intro-screen,
@@ -504,19 +505,33 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
 }
 .intro-review:hover { background: var(--primary-hover, var(--primary)); }
 .intro-review.is-pulsing { transform: scale(0.97); }
-.intro-hand {
+.intro-review { position: relative; overflow: visible; }
+.intro-review.has-arrow::after {
+  content: "";
   position: absolute;
-  left: calc(50% + 36px);
-  top: 18px;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-primary, #1A140B) 22%, transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+.intro-arrow {
+  position: absolute;
+  left: calc(50% + 42px);
+  top: 22px;
   z-index: 4;
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   color: var(--text);
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--bg) 70%, transparent));
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--bg) 75%, transparent));
 }
-.intro-hand svg { display: block; }
+.intro-arrow svg { display: block; }
 @media (min-width: 1024px) {
   .intro-photo {
     width: 200px;
@@ -536,8 +551,14 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   .intro-review {
     transition: transform 180ms ease, background 180ms ease;
   }
-  .intro-hand {
-    animation: intro-hand-click 2.8s ease-in-out infinite;
+  .intro-arrow {
+    animation: intro-arrow-in 0.85s ease-out forwards, intro-arrow-press 1.5s ease-in-out 0.85s infinite;
+  }
+  .intro-review.has-arrow::after {
+    animation: intro-arrow-ripple 1.5s ease-out 0.85s infinite;
+  }
+  .intro-review.has-arrow {
+    animation: intro-btn-press 1.5s ease-in-out 0.85s infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -549,17 +570,132 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   .intro-portfolio { animation: none; }
   .intro-review { transition: none; transform: none; }
   .intro-review.is-pulsing { transform: none; }
-  .intro-hand { display: none; animation: none; }
+  .intro-arrow { display: none; animation: none; }
+  .intro-review.has-arrow, .intro-review.has-arrow::after { animation: none; }
 }
 @keyframes intro-portfolio-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes intro-hand-click {
-  0% { opacity: 0; transform: translate(42vw, 38vh) rotate(-18deg); }
-  26% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
-  36% { transform: translate(2px, 8px) scale(0.88) rotate(0deg); }
-  46% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  72% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
-  100% { opacity: 0; transform: translate(42vw, 38vh) rotate(-18deg); }
+@keyframes intro-arrow-in {
+  from { opacity: 0; transform: translate(46vw, 42vh); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes intro-arrow-press {
+  0%, 68%, 100% { transform: translate(0, 0) scale(1); }
+  80% { transform: translate(2px, 7px) scale(0.88); }
+}
+@keyframes intro-btn-press {
+  0%, 68%, 100% { transform: scale(1); }
+  80% { transform: scale(0.97); }
+}
+@keyframes intro-arrow-ripple {
+  0%, 68% { opacity: 0; transform: scale(0.4); }
+  80% { opacity: 0.4; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* intro: viewports */
+/* Short laptop heights (768 / 864): keep the Review button in the first screen. */
+@media (max-height: 900px) {
+  .intro-screen-inner { padding: 56px 20px 16px; }
+  .intro-title { font-size: clamp(1.45rem, 4.8vw, 2.25rem); }
+  .intro-by { margin-top: 6px; }
+  .intro-photo {
+    width: clamp(96px, 16vh, 132px);
+    height: auto;
+    max-width: clamp(96px, 16vh, 132px);
+    margin-top: 8px;
+  }
+  .intro-name { margin-top: 8px; font-size: 1.15rem; }
+  .intro-portfolio { margin-top: 4px; }
+  .intro-socials { margin-top: 8px; gap: 2px 14px; }
+  .intro-cta { margin-top: 12px; }
+  .intro-review { min-height: 48px; }
+}
+@media (min-width: 1024px) and (max-height: 900px) {
+  .intro-photo {
+    width: clamp(112px, 18vh, 152px);
+    max-width: clamp(112px, 18vh, 152px);
+  }
+}
+/* Large / 4K-class monitors: scale the intro up so it is not a tiny island. */
+@media (min-width: 1920px) and (min-height: 1000px) {
+  .intro-screen-inner { max-width: 48rem; padding: 80px 24px 32px; }
+  .intro-title { font-size: clamp(3rem, 3.2vw, 3.75rem); }
+  .intro-photo {
+    width: 260px;
+    height: 260px;
+    max-width: 260px;
+    margin-top: 24px;
+  }
+  .intro-name { margin-top: 20px; font-size: 1.75rem; }
+  .intro-social { font-size: 16px; }
+  .intro-review { min-height: 56px; padding: 0 40px; font-size: 18px; }
+}
+@media (min-width: 2400px) and (min-height: 1200px) {
+  .intro-screen-inner { max-width: 56rem; }
+  .intro-title { font-size: 4rem; }
+  .intro-photo {
+    width: 300px;
+    height: 300px;
+    max-width: 300px;
+  }
+}
+
+/* responsive: shell — large monitors */
+@media (min-width: 2400px) {
+  #site { max-width: 2200px; }
+}
+
+/* intro: narrow and landscape */
+@media (max-width: 360px) {
+  .intro-theme { top: 10px; right: 10px; }
+  .intro-screen-inner { padding: 56px 12px 16px; }
+  .intro-title { font-size: clamp(1.35rem, 7vw, 1.7rem); }
+  .intro-socials { gap: 0 10px; }
+  .intro-social { font-size: 13px; gap: 6px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro-theme { top: 8px; right: 8px; }
+  .intro-screen-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "photo by"
+      "photo name"
+      "photo port"
+      "photo socials"
+      "cta cta";
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    column-gap: 16px;
+    row-gap: 2px;
+    padding: 12px 72px 12px 20px;
+    max-width: 100%;
+  }
+  .intro-title { grid-area: title; font-size: clamp(1.2rem, 4vh, 1.7rem); }
+  .intro-by { grid-area: by; margin-top: 0; }
+  .intro-photo {
+    grid-area: photo;
+    width: 88px;
+    height: 88px;
+    max-width: 88px;
+    margin-top: 0;
+  }
+  .intro-name { grid-area: name; margin-top: 0; font-size: 1.05rem; }
+  .intro-portfolio { grid-area: port; margin-top: 0; min-height: 36px; }
+  .intro-socials { grid-area: socials; margin-top: 0; justify-content: flex-start; gap: 0 12px; }
+  .intro-social { min-height: 36px; }
+  .intro-cta { grid-area: cta; margin-top: 8px; justify-content: flex-start; }
+  .intro-review { min-height: 44px; }
+  .intro-arrow { left: 220px; }
+}
+
+/* responsive: shell - narrow */
+@media (max-width: 360px) {
+  .about-page { padding-left: 16px; padding-right: 16px; }
+  header .theme-toggle { min-width: 44px; }
 }

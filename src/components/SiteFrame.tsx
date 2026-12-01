@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { jumpToSite } from "@/lib/jump-to-site";
+import { focusAssignmentOverview, jumpToSite } from "@/lib/jump-to-site";
 import IntroScreen from "./IntroScreen";
 import Shell from "./Shell";
 import { useTourOptional } from "./Tour";
@@ -19,6 +19,11 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     // Only when arriving at home — do not jump back to the intro when a tour ends.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHome]);
+
+  useEffect(() => {
+    if (pathname !== "/start") return;
+    focusAssignmentOverview();
+  }, [pathname]);
 
   return (
     <>
