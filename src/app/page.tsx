@@ -10,25 +10,25 @@ const summary =
 
 const tiles = [
   {
-    n: "02",
+    n: "Step 2 · Start here",
     href: "/start",
     title: "Start here",
     line: "The answer in one page, and how this site is organised.",
   },
   {
-    n: "03",
+    n: "Step 3 · Competitor analysis",
     href: "/competitors",
     title: "Competitor analysis",
     line: "Six hands-on trials, with walkthrough videos and screenshots.",
   },
   {
-    n: "03",
+    n: "Step 7 · Comparison table",
     href: "/competitors/comparison",
     title: "Comparison table",
     line: "Nine products, side by side.",
   },
   {
-    n: "03",
+    n: "Step 8 · Market problems and gaps",
     href: "/competitors/market-gaps",
     title: "Market problems and gaps",
     line: "Gaps no one in this set solves well, and where CloudEagle can win.",
@@ -130,11 +130,11 @@ export default function AboutMe() {
                   href={t.href}
                   className="flex h-full min-h-11 flex-col rounded-lg border border-rule bg-surface p-4 no-underline hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[120px] lg:p-5"
                 >
-                  <span className="font-mono text-[12px] font-medium leading-none text-link">{t.n}</span>
-                  <span className="mt-3 flex items-start justify-between gap-2">
-                    <span className="font-serif text-[18px] font-medium leading-[24px] text-ink lg:text-[20px] lg:leading-[26px]">{t.title}</span>
-                    <ArrowRight size={16} strokeWidth={2} className="mt-1 shrink-0 text-link" aria-hidden />
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="font-mono text-[12px] font-medium leading-snug text-link">{t.n}</span>
+                    <ArrowRight size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-link" aria-hidden />
                   </span>
+                  <span className="mt-3 hidden font-serif text-[20px] font-medium leading-[26px] text-ink lg:block">{t.title}</span>
                   <span className="mt-2 hidden font-sans text-[14px] leading-5 text-muted lg:block">{t.line}</span>
                 </Link>
               </li>
