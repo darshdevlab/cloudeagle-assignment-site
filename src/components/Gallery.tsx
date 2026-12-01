@@ -45,11 +45,11 @@ export default function Gallery({ shots, label, initial = 4 }: { shots: Shot[]; 
                 aria-label={`Open step ${shot.step}: ${shot.caption}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={shot.thumb} width={shot.tw} height={shot.th} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
-                <span className="absolute right-2 top-2 hidden rounded bg-tobacco/80 p-1.5 text-khadi group-hover:block group-focus-visible:block"><Maximize2 size={14} aria-hidden /></span>
+                <span className="absolute right-2 top-2 hidden rounded bg-ink/80 p-1.5 text-inverse group-hover:block group-focus-visible:block"><Maximize2 size={14} aria-hidden /></span>
               </button>
               <figcaption className="mt-2 grid grid-cols-[30px_1fr] text-[13.5px] leading-snug text-ink-2">
                 <span className="num pt-px text-[12px] text-ink-3">{shot.step}</span>
-                <span className="min-w-0">{shot.caption}{shot.key && <span className="num ml-1.5 inline-block rounded-sm bg-accent-soft px-1.5 py-px text-[12px] text-accent-ink">Key frame</span>}</span>
+                <span className="min-w-0">{shot.caption}{shot.key && <span className="num ml-1.5 inline-block rounded-sm bg-tint px-1.5 py-px text-[12px] text-ink">Key frame</span>}</span>
               </figcaption>
             </figure>
           </li>
@@ -63,18 +63,18 @@ export default function Gallery({ shots, label, initial = 4 }: { shots: Shot[]; 
       )}
 
       {s && open !== null && (
-        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${label}, step ${s.step} of ${shots.length}`} className="fixed inset-0 z-[60] flex flex-col bg-tobacco text-khadi">
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${label}, step ${s.step} of ${shots.length}`} className="fixed inset-0 z-[60] flex flex-col bg-ink text-inverse">
           <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5">
-            <p className="num text-[13px] text-khadi/80">{label} · step {s.step} / {String(shots.length).padStart(2, "0")}</p>
-            <button data-autofocus type="button" onClick={close} className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-[14px] hover:bg-khadi/10"><X size={18} aria-hidden />Close</button>
+            <p className="num text-[13px] text-inverse/80">{label} · step {s.step} / {String(shots.length).padStart(2, "0")}</p>
+            <button data-autofocus type="button" onClick={close} className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-[14px] hover:bg-inverse/10"><X size={18} aria-hidden />Close</button>
           </div>
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.src} width={s.w} height={s.h} alt={`${label} step ${s.step}: ${s.caption}`} className="max-h-full max-w-full rounded object-contain" />
-            <button type="button" onClick={() => go(-1)} className="absolute left-1 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-khadi/10 hover:bg-khadi/20 sm:left-3"><ChevronLeft aria-hidden /><span className="sr-only">Previous step</span></button>
-            <button type="button" onClick={() => go(1)} className="absolute right-1 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-khadi/10 hover:bg-khadi/20 sm:right-3"><ChevronRight aria-hidden /><span className="sr-only">Next step</span></button>
+            <button type="button" onClick={() => go(-1)} className="absolute left-1 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-inverse/10 hover:bg-inverse/20 sm:left-3"><ChevronLeft aria-hidden /><span className="sr-only">Previous step</span></button>
+            <button type="button" onClick={() => go(1)} className="absolute right-1 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-inverse/10 hover:bg-inverse/20 sm:right-3"><ChevronRight aria-hidden /><span className="sr-only">Next step</span></button>
           </div>
-          <p className="mx-auto max-w-[70ch] px-5 py-4 text-center text-[15px] text-khadi" aria-live="polite">{s.caption}</p>
+          <p className="mx-auto max-w-[70ch] px-5 py-4 text-center text-[15px] text-inverse" aria-live="polite">{s.caption}</p>
         </div>
       )}
     </div>

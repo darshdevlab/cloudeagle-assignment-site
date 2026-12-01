@@ -1,31 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  /* Seal brand v1.0 */
-  --tobacco: #4A2C1A;    /* primary ink, headings, dark chrome. 11.2:1 on paper, 9.3:1 on khadi */
-  --terracotta: #7B3B22; /* accent, links, active, lead data. 7.5:1 on paper, 6.2:1 on khadi */
-  --brass: #A9823A;      /* rules, checks, marks on tobacco. Not body text on light grounds */
-  --khadi: #E9DCC4;      /* brand ground, panels, reversed seal. 9.3:1 with tobacco */
-  --paper: #F7F1E6;      /* page and reading surface */
-  --muted: #6B5242;      /* secondary text. 6.4:1 on paper, 5.3:1 on khadi */
-  --line: #D6C6AA;       /* hairlines, table rules */
-  --surface: #F7F1E6;
-  --sunk: #E9DCC4;
-  --ink: #4A2C1A;
-  --ink-2: #6B5242;
-  --ink-3: #6B5242;
-  --rule: #D6C6AA;
-  --rule-strong: #C4B089;
-  --accent: #7B3B22;
-  --accent-ink: #4A2C1A;
-  --accent-soft: #E8D3C0; /* terracotta washed into khadi; tobacco text still AA */
-  --caution: #7B3B22;
-  --caution-soft: #EFE0C8;
-  --focus: #7B3B22;
+/* Brand v2.0 — palette C Marigold Butter. Large surfaces are white; butter is small panels only. Never yellow text on light grounds. */
+:root, [data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-tint: #FFF8E4;
+  --text: #2A2015;
+  --muted: #635546;
+  --border: #EEE2C4;
+  --primary: #F3B53F;
+  --primary-hover: #E29F23;
+  --on-primary: #2A2015;
+  --link: #93540A;
+  --accent: #FDE9A9;
+  --success: #2E7A47;
+  --warning: #A84A12;
+  --danger: #B3261E;
+  --sig: #2A2015;
+  --inverse: #F8F1E2;
+  --focus: #F3B53F;
   --sidebar-w: 296px;
   --toc-w: 232px;
   --measure: 68ch;
   --topbar-h: 56px;
+  color-scheme: light;
+
+  /* compat aliases used by existing utility classes */
+  --paper: var(--bg);
+  --sunk: var(--surface-tint);
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted);
+  --rule: var(--border);
+  --rule-strong: var(--border);
+  --line: var(--border);
+  --tobacco: var(--text);
+  --khadi: var(--inverse);
+  --terracotta: var(--link);
+  --brass: var(--border);
+  --accent-ink: var(--text);
+  --accent-soft: var(--surface-tint);
+  --caution: var(--warning);
+  --caution-soft: var(--surface-tint);
+}
+
+[data-theme="dark"] {
+  --bg: #19150F;
+  --surface: #231D15;
+  --surface-tint: #2A2318;
+  --text: #F8F1E2;
+  --muted: #C3B59D;
+  --border: #3E3425;
+  --primary: #F2BA55;
+  --primary-hover: #F7CA77;
+  --on-primary: #1F180F;
+  --link: #F4C066;
+  --accent: #3B2F17;
+  --success: #70C28D;
+  --warning: #F2A464;
+  --danger: #F28C82;
+  --sig: #F8F1E2;
+  --sig-gold: #F2BA55;
+  --inverse: #F8F1E2;
+  --focus: #F2BA55;
+  --paper: var(--bg);
+  --sunk: var(--surface-tint);
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted);
+  --rule: var(--border);
+  --rule-strong: var(--border);
+  --line: var(--border);
+  --tobacco: var(--surface);
+  --khadi: var(--text);
+  --terracotta: var(--link);
+  --brass: var(--border);
+  --accent-ink: var(--text);
+  --accent-soft: var(--surface-tint);
+  --caution: var(--warning);
+  --caution-soft: var(--surface-tint);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -37,7 +91,7 @@
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
-  --color-accent: var(--accent);
+  --color-accent: var(--link);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-caution: var(--caution);
@@ -48,16 +102,26 @@
   --color-khadi: var(--khadi);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-bg: var(--bg);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-inverse: var(--inverse);
+  --color-tint: var(--surface-tint);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
   --font-sans: var(--font-hanken);
   --font-serif: var(--font-fraunces);
   --font-mono: var(--font-jetbrains);
 }
 
-html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
-body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16.5px; line-height: 1.6; color: var(--ink); text-rendering: optimizeLegibility; }
-@media (min-width: 1920px) { body { font-size: 18px; } :root { --sidebar-w: 320px; --toc-w: 260px; } }
-::selection { background: color-mix(in srgb, var(--terracotta) 22%, var(--khadi)); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16px; line-height: 24px; color: var(--text); text-rendering: optimizeLegibility; }
+@media (min-width: 1920px) { body { font-size: 18px; line-height: 28px; } :root { --sidebar-w: 320px; --toc-w: 260px; } }
+::selection { background: var(--accent); color: var(--text); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
 
 .num { font-family: var(--font-jetbrains), ui-monospace, monospace; font-feature-settings: "zero" 1; letter-spacing: 0; }
 .eyebrow { font-family: var(--font-jetbrains), monospace; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -70,8 +134,8 @@ body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16.5px
 .prose h3 { font-weight: 600; font-size: 1.08rem; margin-top: 1.8em; scroll-margin-top: 88px; }
 .prose p, .prose li { color: var(--ink); }
 .prose strong { font-weight: 600; }
-.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.prose a:hover { text-decoration-color: var(--accent); }
+.prose a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+.prose a:hover { text-decoration-color: var(--link); }
 .prose ul { list-style: none; padding-left: 0; }
 .prose ul > li { position: relative; padding-left: 1.2em; }
 .prose ul > li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .42em; height: 1px; background: var(--ink-3); }
@@ -79,29 +143,27 @@ body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16.5px
 .prose ol > li::marker { font-family: var(--font-jetbrains), monospace; font-size: .82em; color: var(--ink-3); }
 .prose li + li { margin-top: .45em; }
 .prose code { font-family: var(--font-jetbrains), monospace; font-size: .84em; background: var(--sunk); padding: .1em .35em; border-radius: 3px; overflow-wrap: anywhere; }
-.prose .table-wrap { overflow-x: auto; max-width: 100%; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+.prose .table-wrap { overflow-x: auto; max-width: 100%; width: 100%; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
 .prose table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-bottom: 1px solid var(--rule); }
 .prose thead th { background: var(--sunk); font-weight: 600; font-size: .8rem; }
-.prose thead th:empty { display: none; }
 .prose thead:has(th:empty) { display: none; }
+.prose thead th:empty { display: none; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose td:first-child { color: var(--ink-2); min-width: 9rem; }
 .prose td { min-width: 8rem; }
-.prose .hnum { font-family: var(--font-jetbrains), monospace; font-size: .5em; font-weight: 500; letter-spacing: .02em; color: var(--accent); display: block; margin-bottom: .55em; }
-.prose p:has(> strong:first-child) { }
+.prose .hnum { font-family: var(--font-jetbrains), monospace; font-size: .5em; font-weight: 500; letter-spacing: .02em; color: var(--link); display: block; margin-bottom: .55em; }
 
 .prose-part .prose { margin-top: 0; }
 .prose-part .prose h2 { margin-top: 1.4em; padding-top: 0; border-top: 0; font-size: 1.08rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* Visible focus ring on walkthrough videos (figure outline is not clipped by overflow). */
 figure:has(video:focus-visible) {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 video:focus, video:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--primary);
   outline-offset: -3px;
 }

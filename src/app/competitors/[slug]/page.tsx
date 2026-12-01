@@ -86,9 +86,9 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
           }
         />
       }>
-      <section id="verdict" aria-labelledby="verdict-h" className="scroll-mt-24 rounded-[4px] bg-tobacco px-6 py-5">
-        <h2 id="verdict-h" className="eyebrow !text-paper after:mt-2 after:block after:h-px after:w-8 after:bg-brass after:content-['']">Lesson for CloudEagle</h2>
-        <p className="display mt-2 text-[1.5rem] leading-8 text-paper lg:text-[1.875rem] lg:!leading-[2.375rem]">{verdict}</p>
+      <section id="verdict" aria-labelledby="verdict-h" className="scroll-mt-24 rounded-lg bg-ink px-6 py-5">
+        <h2 id="verdict-h" className="eyebrow !text-inverse after:mt-2 after:block after:h-px after:w-8 after:bg-primary after:content-['']">Lesson for CloudEagle</h2>
+        <p className="display mt-2 text-[1.5rem] leading-8 text-inverse lg:text-[1.875rem] lg:!leading-[2.375rem]">{verdict}</p>
       </section>
 
       <section id="walkthrough" aria-labelledby="walkthrough-h" className="mt-14 scroll-mt-24">

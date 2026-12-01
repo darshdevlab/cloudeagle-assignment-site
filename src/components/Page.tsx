@@ -4,13 +4,13 @@ import { neighbours } from "@/lib/nav";
 import type { TocEntry } from "@/lib/teardown";
 import Toc, { MobileToc } from "./Toc";
 
-export function PageFrame({ href, toc, children, header, showMobileToc = true }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode; showMobileToc?: boolean }) {
+export function PageFrame({ href, toc, children, header, showMobileToc = true, showPrevNext = true }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode; showMobileToc?: boolean; showPrevNext?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
       {header}
       {showMobileToc && toc && toc.length > 0 && <MobileToc toc={toc} />}
       <div className={toc && toc.length ? "xl:grid xl:grid-cols-[minmax(0,1fr)_var(--toc-w)] xl:gap-14" : ""}>
-        <div className="min-w-0">{children}<PrevNext href={href} /></div>
+        <div className="min-w-0">{children}{showPrevNext && <PrevNext href={href} />}</div>
         {toc && toc.length > 0 && <Toc toc={toc} />}
       </div>
     </div>
@@ -37,13 +37,13 @@ export function PrevNext({ href }: { href: string }) {
         {prev ? (
           <Link href={prev.href} rel="prev" className="group flex min-h-[76px] flex-col justify-center rounded-lg border border-rule bg-surface px-5 py-4 hover:border-ink-3">
             <span className="flex items-center gap-1.5 text-[13px] text-ink-3"><ArrowLeft size={14} aria-hidden />Previous</span>
-            <span className="mt-1 font-semibold text-ink group-hover:text-accent-ink"><span className="num mr-2 text-[12px] font-normal text-ink-3">{prev.n}</span>{prev.title}</span>
+            <span className="mt-1 font-semibold text-ink group-hover:text-link"><span className="num mr-2 text-[12px] font-normal text-ink-3">{prev.n}</span>{prev.title}</span>
           </Link>
         ) : <span className="hidden sm:block" />}
         {next && (
-          <Link href={next.href} rel="next" className="group flex min-h-[76px] flex-col justify-center rounded-lg border border-ink bg-ink px-5 py-4 text-right text-khadi hover:bg-terracotta hover:border-terracotta sm:items-end">
-            <span className="flex items-center justify-end gap-1.5 text-[13px] text-khadi/80">Next<ArrowRight size={14} aria-hidden /></span>
-            <span className="mt-1 font-semibold"><span className="num mr-2 text-[12px] font-normal text-khadi/75">{next.n}</span>{next.title}</span>
+          <Link href={next.href} rel="next" className="group flex min-h-[76px] flex-col justify-center rounded-lg border border-primary bg-primary px-5 py-4 text-right text-on-primary hover:bg-primary-hover hover:border-primary-hover sm:items-end">
+            <span className="flex items-center justify-end gap-1.5 text-[13px] text-on-primary/80">Next<ArrowRight size={14} aria-hidden /></span>
+            <span className="mt-1 font-semibold"><span className="num mr-2 text-[12px] font-normal text-on-primary/80">{next.n}</span>{next.title}</span>
           </Link>
         )}
       </div>

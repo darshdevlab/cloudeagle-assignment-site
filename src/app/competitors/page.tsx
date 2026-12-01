@@ -67,13 +67,13 @@ export default async function CompetitorIndex() {
                 <img src={cover.thumb} alt="" width={cover.tw} height={cover.th} loading="lazy" className="aspect-[16/10] w-full rounded border border-rule object-cover object-top" />
                 <div className="min-w-0">
                   <p className="num text-[12px] text-ink-3">{String(i + 1).padStart(2, "0")} · {c.category}</p>
-                  <h3 className="mt-1 text-[1.25rem] font-semibold text-ink group-hover:text-accent-ink">{c.name} <span className="font-normal text-ink-2">— {c.product}</span></h3>
+                  <h3 className="mt-1 text-[1.25rem] font-semibold text-ink group-hover:text-link">{c.name} <span className="font-normal text-ink-2">— {c.product}</span></h3>
                   <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-ink-2"><span className="font-medium text-ink">Lesson: </span>{verdict}</p>
                   <p className="num mt-3 text-[12px] text-ink-3 md:hidden">{c.video.duration}{c.video.partial ? " partial" : ""} recording · {count} screens</p>
                 </div>
                 <div className="hidden flex-col items-end justify-between md:flex">
                   <p className="num text-right text-[12px] leading-relaxed text-ink-3">{c.video.duration}{c.video.partial ? " partial" : ""}<br />{count} screens</p>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rule-strong text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-khadi"><ArrowRight size={18} aria-hidden /></span>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rule-strong text-ink transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary"><ArrowRight size={18} aria-hidden /></span>
                 </div>
               </Link>
             </li>
@@ -91,8 +91,8 @@ export default async function CompetitorIndex() {
           ].map((x) => (
             <li key={x.href} className="bg-surface">
               <Link href={x.href} className="group flex h-full min-h-[132px] flex-col justify-between gap-4 p-5 hover:bg-paper">
-                <span><span className="block font-semibold text-ink group-hover:text-accent-ink">{x.t}</span><span className="mt-1 block text-[14.5px] text-ink-2">{x.d}</span></span>
-                <ArrowRight size={18} className="text-ink-3 group-hover:text-accent" aria-hidden />
+                <span><span className="block font-semibold text-ink group-hover:text-link">{x.t}</span><span className="mt-1 block text-[14.5px] text-ink-2">{x.d}</span></span>
+                <ArrowRight size={18} className="text-ink-3 group-hover:text-link" aria-hidden />
               </Link>
             </li>
           ))}

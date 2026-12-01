@@ -61,7 +61,7 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
       <div role="group" aria-label="Filter products" className="mb-5 flex flex-wrap gap-2">
         {GROUPS.map((x) => (
           <button key={x.id} type="button" aria-pressed={g === x.id} onClick={() => setG(x.id)}
-            className={`min-h-[44px] rounded-full border px-4 text-[14px] font-medium ${g === x.id ? "border-tobacco bg-tobacco text-khadi" : "border-ink-3 bg-surface text-ink hover:border-ink"}`}>{x.label}</button>
+            className={`min-h-[44px] rounded-full border px-4 text-[14px] font-medium ${g === x.id ? "border-primary bg-primary text-on-primary" : "border-ink-3 bg-surface text-ink hover:border-ink"}`}>{x.label}</button>
         ))}
       </div>
 
@@ -97,7 +97,7 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
           </div>
           {g === "all" && more > 0 && (
             <div className="pointer-events-none absolute inset-y-0 right-0 flex w-28 items-center justify-end rounded-r-lg bg-gradient-to-l from-surface via-surface/85 to-transparent pr-3">
-              <span className="pointer-events-none num rounded-full bg-tobacco px-2.5 py-1 text-[12px] font-medium text-khadi shadow-sm">→ {more} more</span>
+              <span className="pointer-events-none num rounded-full bg-ink px-2.5 py-1 text-[12px] font-medium text-inverse shadow-sm">→ {more} more</span>
             </div>
           )}
         </div>

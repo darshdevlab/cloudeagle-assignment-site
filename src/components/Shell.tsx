@@ -39,22 +39,23 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Desktop sidebar */}
       <aside className="hidden lg:block lg:w-[var(--sidebar-w)] lg:shrink-0" aria-label="Site">
-        <div className="sticky top-0 h-dvh overflow-y-auto bg-tobacco">
+        <div className="sticky top-0 h-dvh overflow-y-auto bg-surface">
           <Sidebar pathname={pathname} />
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
         {/* Top bar: mobile = menu + title; desktop = breadcrumb */}
-        <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+        <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
           <div className="flex h-[var(--topbar-h)] items-center px-3 sm:px-5 lg:px-10">
             <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="drawer"
               className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk lg:hidden">
               <Menu size={20} aria-hidden /><span className="sr-only">Open contents</span>
             </button>
-            <Link href="/" className="ml-1.5 mr-1.5 inline-flex shrink-0 lg:hidden" aria-label="Home">
+            <Link href="/" className="ml-1.5 mr-1.5 inline-flex shrink-0 items-center gap-2 lg:hidden" aria-label="Home">
+              {/* 24–32px: monogram only. Never shrink the full signature. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/seal-tobacco-48.png" alt="" width={24} height={24} className="h-6 w-6" style={{ width: 24, height: 24 }} />
+              <img src="/brand/favicon-32.png" alt="" width={32} height={32} className="h-8 w-8" style={{ width: 32, height: 32 }} />
             </Link>
             <nav aria-label="Breadcrumb" className="min-w-0 flex-1 lg:ml-0">
               <ol className="flex min-w-0 items-center gap-2 text-[14px]">
@@ -80,10 +81,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
           <div ref={drawerRef} id="drawer" role="dialog" aria-modal="true" aria-label="Contents"
-            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col bg-tobacco shadow-2xl">
-            <div className="flex items-center justify-end border-b border-brass/35 px-2 py-1.5">
+            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col bg-surface shadow-2xl">
+            <div className="flex items-center justify-end border-b border-rule px-2 py-1.5">
               <button type="button" onClick={() => { setOpen(false); btnRef.current?.focus(); }}
-                className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-[14px] text-khadi hover:bg-khadi/10">
+                className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-[14px] text-ink hover:bg-tint">
                 <X size={18} aria-hidden />Close
               </button>
             </div>

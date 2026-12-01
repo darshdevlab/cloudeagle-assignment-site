@@ -24,13 +24,13 @@ export default function Home() {
       <section id="answer" aria-labelledby="answer-h" className="scroll-mt-24">
         <div className="flex items-end justify-between gap-4 border-b border-ink pb-3">
           <h2 id="answer-h" className="display text-[1.62rem]">The answer in one page</h2>
-          <p className="num text-[12px] text-ink-3"><span className="mr-1 inline-block h-2 w-2 rounded-full bg-accent align-middle" aria-hidden />Human gate</p>
+          <p className="num text-[12px] text-ink-3"><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warning align-middle" aria-hidden />Human gate</p>
         </div>
         <ol className="relative mt-2">
           {flow.map((s, i) => (
             <li key={s.t} className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-3 border-b border-rule py-5 md:grid-cols-[64px_220px_minmax(0,1fr)] md:gap-x-6">
               <span className="num pt-0.5 text-[13px] text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-semibold text-ink">{s.t}{s.gate && <span className="num ml-2 inline-flex items-center gap-1 rounded-sm bg-accent-soft px-1.5 py-px align-[2px] text-[12px] font-medium text-accent-ink"><span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Human gate</span>}</h3>
+              <h3 className="font-semibold text-ink">{s.t}{s.gate && <span className="num ml-2 inline-flex items-center gap-1 rounded-sm bg-tint px-1.5 py-px align-[2px] text-[12px] font-medium text-ink"><span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden />Human gate</span>}</h3>
               <p className="col-start-2 mt-1 text-[15px] text-ink-2 md:col-start-3 md:mt-0">{s.d}</p>
             </li>
           ))}
@@ -45,11 +45,11 @@ export default function Home() {
               <Link href={s.href} className="group flex h-full min-h-[150px] flex-col justify-between gap-4 p-5 hover:bg-paper">
                 <span>
                   <span className="flex items-baseline justify-between"><span className="num text-[13px] text-accent">{s.n}</span>
-                    {s.status === "ready" ? <span className="num text-[12px] text-accent-ink">Ready</span> : <span />}</span>
-                  <span className="mt-2 block font-semibold text-ink group-hover:text-accent-ink">{s.title}</span>
+                    {s.status === "ready" ? <span className="num text-[12px] text-success">Ready</span> : <span />}</span>
+                  <span className="mt-2 block font-semibold text-ink group-hover:text-link">{s.title}</span>
                   <span className="mt-1 block text-[14.5px] text-ink-2">{s.blurb}</span>
                 </span>
-                <ArrowRight size={18} aria-hidden className="text-ink-3 group-hover:text-accent" />
+                <ArrowRight size={18} aria-hidden className="text-ink-3 group-hover:text-link" />
               </Link>
             </li>
           ))}
