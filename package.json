@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "sync-brand-mark": "node scripts/sync-brand-mark.mjs",
-    "prebuild": "node scripts/sync-brand-mark.mjs",
-    "predev": "node scripts/sync-brand-mark.mjs"
+    "prebuild": "node scripts/sync-brand-mark.mjs && node scripts/check-hidden-redirects.mjs",
+    "predev": "node scripts/sync-brand-mark.mjs",
+    "check-hidden-redirects": "node scripts/check-hidden-redirects.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

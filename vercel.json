@@ -3,5 +3,137 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "out",
   "installCommand": "pnpm install",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/competitors",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/competitors.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/competitors.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/problem",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/problem.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/problem.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/solution",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/solution.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/solution.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/safeguards",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/safeguards.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/safeguards.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/architecture",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/architecture.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/architecture.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/design-system",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/design-system.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/design-system.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/simulation",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/simulation.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/simulation.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/roadmap.txt",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/roadmap.html",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/competitors/:path*",
+      "destination": "/start",
+      "statusCode": 308
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "/start",
+      "statusCode": 308
+    }
+  ]
 }

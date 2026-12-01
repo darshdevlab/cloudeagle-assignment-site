@@ -910,7 +910,7 @@ aside .sidebar-col {
   background-size: 1px 340px;
 }
 .sidebar-profile { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.sidebar-profile .sidebar-assignment { align-self: stretch; text-align: left; }
+.sidebar-profile .sidebar-assignment { align-self: stretch; text-align: center; }
 .sidebar-photo {
   display: block;
   width: 72px;

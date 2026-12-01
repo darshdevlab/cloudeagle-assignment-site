@@ -4,6 +4,9 @@
  * every other section route is hidden (not deleted) and redirects to /start.
  * / stays reachable so the opening screen and intro-to-Overview click still work.
  * Flip to true to restore every section, route and nav item.
+ * When this is false, vercel.json must 308 the hidden routes, their
+ * .txt/.html exports and /media to /start. When true, remove those redirects.
+ * scripts/check-hidden-redirects.mjs checks the two stay in sync.
  */
 export const SHOW_FULL_SITE = false;
 
