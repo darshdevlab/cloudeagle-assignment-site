@@ -699,3 +699,84 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   .about-page { padding-left: 16px; padding-right: 16px; }
   header .theme-toggle { min-width: 44px; }
 }
+
+/* responsive: sections */
+/* Section routes only. Do not change intro, about-me, sidebar or theme-toggle rules. */
+#main {
+  min-width: 0;
+  max-width: 100%;
+}
+#main img,
+#main svg,
+#main canvas {
+  max-width: 100%;
+  height: auto;
+}
+#main video,
+#main iframe,
+#main figure {
+  max-width: 100%;
+}
+#main .prose img,
+#main .prose svg,
+#main .prose figure,
+#main .prose pre,
+#main .prose .table-wrap {
+  max-width: 100%;
+}
+#main .prose pre {
+  overflow-x: auto;
+}
+#main a,
+#main p,
+#main li,
+#main td,
+#main th,
+#main dd,
+#main dt {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Body copy stays at least 16px on small screens; grids collapse to one column. */
+@media (max-width: 767px) {
+  #main .prose,
+  #main .prose p,
+  #main .prose li,
+  #main .prose td,
+  #main .prose th {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  #main .section-body,
+  #main .section-body p,
+  #main .section-lede {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  /* Force card / finding / map grids to a single column on phones. */
+  #main .section-cards,
+  #main .section-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main button,
+  #main a.section-hit,
+  #main [data-tour-dialog] button,
+  #main summary {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 359px) {
+  #main .prose .table-wrap,
+  #main .prose pre { max-width: 100%; }
+}
+@media (min-width: 1920px) {
+  /* Keep section content from stretching on large monitors. */
+  #main > div {
+    width: 100%;
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

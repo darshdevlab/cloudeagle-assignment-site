@@ -59,7 +59,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
                 {facts.map(([k, v], i) => (
                   <div key={k} className={`border-rule py-3.5 ${i >= 2 ? "border-t lg:border-t-0" : ""} lg:px-4 ${i ? "lg:border-l" : "lg:pl-0"}`}>
                     <dt className="eyebrow">{k}</dt>
-                    <dd className="mt-1 text-[14.5px] leading-snug text-ink">{v}</dd>
+                    <dd className="section-body mt-1 text-base leading-snug text-ink">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -96,12 +96,12 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
           <h2 id="walkthrough-h" className="display text-[1.62rem]">Walkthrough video</h2>
         </div>
         <Video slug={slug} title={c.name} duration={c.video.duration} partial={c.video.partial} />
-        <p className="mt-3 max-w-[68ch] text-[14px] text-ink-2">Text alternative: the hands-on write-up under <a className="text-accent underline underline-offset-2" href={`#${workflowId}`}>User workflow</a> describes every step shown.</p>
+        <p className="section-body mt-3 max-w-[68ch] text-base text-ink-2">Text alternative: the hands-on write-up under <a className="text-accent underline underline-offset-2" href={`#${workflowId}`}>User workflow</a> describes every step shown.</p>
       </section>
 
       <section id="flow" aria-labelledby="flow-h" className="mt-14 scroll-mt-24">
         <h2 id="flow-h" className="display text-[1.62rem]">Step-by-step flow</h2>
-        <p className="mb-6 mt-2 max-w-[68ch] text-ink-2">Real screenshots from the 1 Dec 2026 free-tier trial. Three or four key frames are shown first; use Show all to open the rest. Select any step to enlarge it; use the arrow keys to move through the flow.</p>
+        <p className="section-body mb-6 mt-2 max-w-[68ch] text-base text-ink-2">Real screenshots from the 1 Dec 2026 free-tier trial. Three or four key frames are shown first; use Show all to open the rest. Select any step to enlarge it; use the arrow keys to move through the flow.</p>
         <Gallery shots={shots} label={c.name} />
       </section>
 
@@ -118,7 +118,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
                 <span className="num text-[12px] font-normal text-ink-3 group-open:hidden">Show</span>
                 <span className="num hidden text-[12px] font-normal text-ink-3 group-open:inline">Hide</span>
               </summary>
-              <div className="border-t border-rule px-4 py-3 text-[14px] text-ink-2">
+              <div className="section-body border-t border-rule px-4 py-3 text-base text-ink-2">
                 {p.evidenceHtml && <div className="prose mb-3" dangerouslySetInnerHTML={{ __html: p.evidenceHtml }} />}
                 {p.evidence.notes.map((n) => <p key={n} className="mb-2 last:mb-0">{n}</p>)}
                 {p.evidence.sources.length > 0 && (

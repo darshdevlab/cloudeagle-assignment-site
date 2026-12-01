@@ -117,7 +117,7 @@ export default function Comparison({ head, rows }: { head: string[]; rows: Row[]
             <h3 className="border-b border-rule px-4 py-3 text-[15px] font-semibold">{r.label}</h3>
             <dl className="divide-y divide-rule">
               {cols.map((i) => (
-                <div key={i} className="grid grid-cols-[112px_minmax(0,1fr)] gap-3 px-4 py-2.5 text-[14px] leading-snug">
+                <div key={i} className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 px-4 py-2.5 text-base leading-snug">
                   <dt className="font-medium text-ink-2">{head[i]}</dt>
                   <dd className="min-w-0 text-ink [&_code]:rounded [&_code]:bg-sunk [&_code]:px-1 [&_code]:text-[12.5px] [overflow-wrap:anywhere]"><Cell v={r.values[i] ?? ""} /></dd>
                 </div>

@@ -6,7 +6,7 @@ import Toc, { MobileToc } from "./Toc";
 
 export function PageFrame({ href, toc, children, header, showMobileToc = true, showPrevNext = true }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode; showMobileToc?: boolean; showPrevNext?: boolean }) {
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
+    <div className="mx-auto w-full min-w-0 max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
       {header}
       {showMobileToc && toc && toc.length > 0 && <MobileToc toc={toc} />}
       <div className={toc && toc.length ? "xl:grid xl:grid-cols-[minmax(0,1fr)_var(--toc-w)] xl:gap-14" : ""}>
@@ -25,7 +25,7 @@ export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow?:
           {eyebrow ?? " "}
         </p>
         <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.6rem)] text-ink">{title}</h1>
-        {lede && <p className="mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
+        {lede && <p className="section-lede mt-5 max-w-[62ch] text-[1.13rem] leading-relaxed text-ink-2 text-pretty">{lede}</p>}
       </div>
       {meta && <div className="mt-6">{meta}</div>}
     </header>

@@ -36,7 +36,7 @@ export default function Gallery({ shots, label, initial = 4 }: { shots: Shot[]; 
   const s = open !== null ? shots[open] : null;
   return (
     <div>
-      <ol className={`grid grid-cols-1 min-[390px]:grid-cols-2 gap-x-5 gap-y-6 ${all && visible.length > 4 ? "md:grid-cols-2" : ""}`}>
+      <ol className={`section-cards grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 ${all && visible.length > 4 ? "md:grid-cols-2" : ""}`}>
         {visible.map((shot, i) => (
           <li key={shot.src}>
             <figure>
@@ -44,7 +44,7 @@ export default function Gallery({ shots, label, initial = 4 }: { shots: Shot[]; 
                 className="group relative block w-full overflow-hidden rounded-md border border-rule bg-sunk text-left hover:border-ink-3"
                 aria-label={`Open step ${shot.step}: ${shot.caption}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={shot.thumb} width={shot.tw} height={shot.th} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
+                <img src={shot.thumb} width={shot.tw} height={shot.th} alt="" loading="lazy" decoding="async" className="aspect-[16/10] h-auto w-full max-w-full object-cover object-top" />
                 <span className="absolute right-2 top-2 hidden rounded bg-ink/80 p-1.5 text-inverse group-hover:block group-focus-visible:block"><Maximize2 size={14} aria-hidden /></span>
               </button>
               <figcaption className="mt-2 grid grid-cols-[30px_1fr] text-[13.5px] leading-snug text-ink-2">
