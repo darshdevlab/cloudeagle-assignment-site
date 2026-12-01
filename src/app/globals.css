@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* Seal brand v1.0 */
+  --tobacco: #4A2C1A;    /* primary ink, headings, dark chrome. 11.2:1 on paper, 9.3:1 on khadi */
+  --terracotta: #7B3B22; /* accent, links, active, lead data. 7.5:1 on paper, 6.2:1 on khadi */
+  --brass: #A9823A;      /* rules, checks, marks on tobacco. Not body text on light grounds */
+  --khadi: #E9DCC4;      /* brand ground, panels, reversed seal. 9.3:1 with tobacco */
+  --paper: #F7F1E6;      /* page and reading surface */
+  --muted: #6B5242;      /* secondary text. 6.4:1 on paper, 5.3:1 on khadi */
+  --line: #D6C6AA;       /* hairlines, table rules */
+  --surface: #F7F1E6;
+  --sunk: #E9DCC4;
+  --ink: #4A2C1A;
+  --ink-2: #6B5242;
+  --ink-3: #6B5242;
+  --rule: #D6C6AA;
+  --rule-strong: #C4B089;
+  --accent: #7B3B22;
+  --accent-ink: #4A2C1A;
+  --accent-soft: #E8D3C0; /* terracotta washed into khadi; tobacco text still AA */
+  --caution: #7B3B22;
+  --caution-soft: #EFE0C8;
+  --focus: #7B3B22;
+  --sidebar-w: 296px;
+  --toc-w: 232px;
+  --measure: 68ch;
+  --topbar-h: 56px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-tobacco: var(--tobacco);
+  --color-terracotta: var(--terracotta);
+  --color-brass: var(--brass);
+  --color-khadi: var(--khadi);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-hanken);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains);
+}
+
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16.5px; line-height: 1.6; color: var(--ink); text-rendering: optimizeLegibility; }
+@media (min-width: 1920px) { body { font-size: 18px; } :root { --sidebar-w: 320px; --toc-w: 260px; } }
+::selection { background: color-mix(in srgb, var(--terracotta) 22%, var(--khadi)); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+.num { font-family: var(--font-jetbrains), ui-monospace, monospace; font-feature-settings: "zero" 1; letter-spacing: 0; }
+.eyebrow { font-family: var(--font-jetbrains), monospace; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.display { font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; }
+
+/* ---------- long-form prose (rendered teardown) ---------- */
+.prose > :not(.table-wrap) { max-width: var(--measure); }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { max-width: none !important; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.62rem; line-height: 1.2; letter-spacing: -0.01em; margin-top: 2.6em; padding-top: 1.1em; border-top: 1px solid var(--rule); scroll-margin-top: 88px; text-wrap: balance; }
+.prose h3 { font-weight: 600; font-size: 1.08rem; margin-top: 1.8em; scroll-margin-top: 88px; }
+.prose p, .prose li { color: var(--ink); }
+.prose strong { font-weight: 600; }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.prose a:hover { text-decoration-color: var(--accent); }
+.prose ul { list-style: none; padding-left: 0; }
+.prose ul > li { position: relative; padding-left: 1.2em; }
+.prose ul > li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .42em; height: 1px; background: var(--ink-3); }
+.prose ol { list-style: decimal-leading-zero; padding-left: 2.1em; }
+.prose ol > li::marker { font-family: var(--font-jetbrains), monospace; font-size: .82em; color: var(--ink-3); }
+.prose li + li { margin-top: .45em; }
+.prose code { font-family: var(--font-jetbrains), monospace; font-size: .84em; background: var(--sunk); padding: .1em .35em; border-radius: 3px; overflow-wrap: anywhere; }
+.prose .table-wrap { overflow-x: auto; max-width: 100%; width: 100%; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); }
+.prose table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-bottom: 1px solid var(--rule); }
+.prose thead th { background: var(--sunk); font-weight: 600; font-size: .8rem; }
+.prose thead th:empty { display: none; }
+.prose thead:has(th:empty) { display: none; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose td:first-child { color: var(--ink-2); min-width: 9rem; }
+.prose td { min-width: 8rem; }
+.prose .hnum { font-family: var(--font-jetbrains), monospace; font-size: .5em; font-weight: 500; letter-spacing: .02em; color: var(--accent); display: block; margin-bottom: .55em; }
+.prose p:has(> strong:first-child) { }
+
+.prose-part .prose { margin-top: 0; }
+.prose-part .prose h2 { margin-top: 1.4em; padding-top: 0; border-top: 0; font-size: 1.08rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Visible focus ring on walkthrough videos (figure outline is not clipped by overflow). */
+figure:has(video:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+video:focus, video:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}

@@ -1,0 +1,1250 @@
+{
+ "axe": [
+  {
+   "w": 320,
+   "path": "/",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/competitors",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/competitors/fivetran",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/airbyte",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/workato",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/ampersand",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/nango",
+   "v": [],
+   "passes": 28,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/dlthub",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 320,
+   "path": "/competitors/adjacent",
+   "v": [],
+   "passes": 26,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/competitors/comparison",
+   "v": [],
+   "passes": 28,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/competitors/market-gaps",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/problem",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/roadmap",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 320,
+   "path": "/competitors/fivetran [drawer open]",
+   "v": [],
+   "passes": 32,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/competitors",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/competitors/fivetran",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/airbyte",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/workato",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/ampersand",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/nango",
+   "v": [],
+   "passes": 28,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/dlthub",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "path": "/competitors/adjacent",
+   "v": [],
+   "passes": 26,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/competitors/comparison",
+   "v": [],
+   "passes": 28,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/competitors/market-gaps",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/problem",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/roadmap",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 390,
+   "path": "/competitors/fivetran [drawer open]",
+   "v": [],
+   "passes": 32,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/competitors",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/competitors/fivetran",
+   "v": [],
+   "passes": 30,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/airbyte",
+   "v": [],
+   "passes": 30,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/workato",
+   "v": [],
+   "passes": 30,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/ampersand",
+   "v": [],
+   "passes": 30,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/nango",
+   "v": [],
+   "passes": 28,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/dlthub",
+   "v": [],
+   "passes": 30,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 768,
+   "path": "/competitors/adjacent",
+   "v": [],
+   "passes": 26,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/competitors/comparison",
+   "v": [],
+   "passes": 27,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/competitors/market-gaps",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/problem",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 768,
+   "path": "/roadmap",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/",
+   "v": [],
+   "passes": 22,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/competitors",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/fivetran",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/airbyte",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/workato",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/ampersand",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/nango",
+   "v": [],
+   "passes": 29,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/dlthub",
+   "v": [],
+   "passes": 31,
+   "incomplete": [
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/adjacent",
+   "v": [],
+   "passes": 24,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/comparison",
+   "v": [],
+   "passes": 27,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/market-gaps",
+   "v": [],
+   "passes": 23,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/problem",
+   "v": [],
+   "passes": 22,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/roadmap",
+   "v": [],
+   "passes": 21,
+   "incomplete": []
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/fivetran [lightbox open]",
+   "v": [],
+   "passes": 32,
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "n": 4
+    },
+    {
+     "id": "video-caption",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "w": 1440,
+   "path": "/competitors [evidence expanded]",
+   "v": [],
+   "passes": 25,
+   "incomplete": []
+  }
+ ],
+ "overflow": [
+  {
+   "w": 320,
+   "path": "/",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/fivetran",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/airbyte",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/workato",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/ampersand",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/nango",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/dlthub",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/adjacent",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/comparison",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/competitors/market-gaps",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/problem",
+   "overflow_px": 0
+  },
+  {
+   "w": 320,
+   "path": "/roadmap",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/fivetran",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/airbyte",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/workato",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/ampersand",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/nango",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/dlthub",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/adjacent",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/comparison",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/competitors/market-gaps",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/problem",
+   "overflow_px": 0
+  },
+  {
+   "w": 390,
+   "path": "/roadmap",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/fivetran",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/airbyte",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/workato",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/ampersand",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/nango",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/dlthub",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/adjacent",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/comparison",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/competitors/market-gaps",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/problem",
+   "overflow_px": 0
+  },
+  {
+   "w": 768,
+   "path": "/roadmap",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/fivetran",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/airbyte",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/workato",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/ampersand",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/nango",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/dlthub",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/adjacent",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/comparison",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/competitors/market-gaps",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/problem",
+   "overflow_px": 0
+  },
+  {
+   "w": 1440,
+   "path": "/roadmap",
+   "overflow_px": 0
+  }
+ ],
+ "console": [],
+ "broken": [
+  {
+   "kind": "img",
+   "path": "/competitors",
+   "url": "http://localhost:4310/media/screens/nango/08_catalog_loaded.thumb.webp"
+  },
+  {
+   "kind": "img",
+   "path": "/competitors",
+   "url": "http://localhost:4310/media/screens/dlthub/05_docs_rest_scaffold_secrets.thumb.webp"
+  },
+  {
+   "kind": "img",
+   "path": "/competitors/workato",
+   "url": "http://localhost:4310/media/screens/workato/08_connector_sdk_landing.thumb.webp"
+  },
+  {
+   "kind": "img",
+   "path": "/competitors/workato",
+   "url": "http://localhost:4310/media/screens/workato/09_new_connector_wizard_start_point.thumb.webp"
+  }
+ ],
+ "assets": [
+  {
+   "url": "http://localhost:4310/brand/seal-khadi-96.png",
+   "kind": "img",
+   "path": "/simulation",
+   "ok": true,
+   "w": 96,
+   "h": 96,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/brand/seal-tobacco-48.png",
+   "kind": "img",
+   "path": "/simulation",
+   "ok": true,
+   "w": 48,
+   "h": 48,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/fivetran/03_post_login_landing_connector_browse_trial_banner.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/airbyte/04_google_consent.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "w": 640,
+   "h": 357,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/workato/05_home_projects_trial_banner.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/workato",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/ampersand/15_ask_andi.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/nango/08_catalog_loaded.thumb.webp",
+   "kind": "img",
+   "path": "/competitors",
+   "ok": false,
+   "w": 0,
+   "h": 0,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/dlthub/05_docs_rest_scaffold_secrets.thumb.webp",
+   "kind": "img",
+   "path": "/competitors",
+   "ok": false,
+   "w": 0,
+   "h": 0,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/fivetran/06_destinations_list_incomplete_warehouse.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/fivetran/17_featured_spotlight_ai_connector_agent_how_it_works.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/fivetran/19_ai_agent_select_destination_gated_warehouse_incomplete.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/fivetran.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "status": 200,
+   "length": "106532"
+  },
+  {
+   "url": "http://localhost:4310/media/video/fivetran.webm",
+   "kind": "video",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "1744996"
+  },
+  {
+   "url": "http://localhost:4310/media/video/fivetran.mp4",
+   "kind": "video",
+   "path": "/competitors/fivetran",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "1978051"
+  },
+  {
+   "url": "http://localhost:4310/media/screens/airbyte/01_status_page.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "w": 640,
+   "h": 357,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/airbyte/02_signup_page.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "w": 640,
+   "h": 357,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/airbyte/03_google_account_chooser.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "w": 640,
+   "h": 357,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/airbyte.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "status": 200,
+   "length": "98177"
+  },
+  {
+   "url": "http://localhost:4310/media/video/airbyte.webm",
+   "kind": "video",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "892217"
+  },
+  {
+   "url": "http://localhost:4310/media/video/airbyte.mp4",
+   "kind": "video",
+   "path": "/competitors/airbyte",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "918898"
+  },
+  {
+   "url": "http://localhost:4310/media/screens/workato/07_tools_menu_connector_sdk_env_lifecycle.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/workato",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/workato/08_connector_sdk_landing.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/workato",
+   "ok": false,
+   "w": 0,
+   "h": 0,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/workato/09_new_connector_wizard_start_point.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/workato",
+   "ok": false,
+   "w": 0,
+   "h": 0,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/workato.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/workato",
+   "ok": true,
+   "status": 200,
+   "length": "59734"
+  },
+  {
+   "url": "http://localhost:4310/media/video/workato.webm",
+   "kind": "video",
+   "path": "/competitors/workato",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "873140"
+  },
+  {
+   "url": "http://localhost:4310/media/video/workato.mp4",
+   "kind": "video",
+   "path": "/competitors/workato",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "907727"
+  },
+  {
+   "url": "http://localhost:4310/media/screens/ampersand/09_claim_domain_skip_offered.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/ampersand/11_create_project_filled.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/ampersand/14_integrations.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/ampersand.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "status": 200,
+   "length": "58327"
+  },
+  {
+   "url": "http://localhost:4310/media/video/ampersand.webm",
+   "kind": "video",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "1042375"
+  },
+  {
+   "url": "http://localhost:4310/media/video/ampersand.mp4",
+   "kind": "video",
+   "path": "/competitors/ampersand",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "1308000"
+  },
+  {
+   "url": "http://localhost:4310/media/screens/nango/05_getting_started_dashboard.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/nango",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/nango/06_environment_switcher_dev_prod.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/nango",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/nango/09_catalog_search_calendly.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/nango",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/nango/10_calendly_catalog_page_tools.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/nango",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/nango.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/nango",
+   "ok": true,
+   "status": 200,
+   "length": "66410"
+  },
+  {
+   "url": "http://localhost:4310/media/video/nango.webm",
+   "kind": "video",
+   "path": "/competitors/nango",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "788989"
+  },
+  {
+   "url": "http://localhost:4310/media/video/nango.mp4",
+   "kind": "video",
+   "path": "/competitors/nango",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "750291"
+  },
+  {
+   "url": "http://localhost:4310/media/screens/dlthub/01_docs_ai_harness_install_top.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/dlthub/06_docs_rest_validate_data.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/dlthub/07_github_dlt_repo_stars_license.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/screens/dlthub/11_app_onboarding_welcome.thumb.webp",
+   "kind": "img",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "w": 640,
+   "h": 400,
+   "alt": ""
+  },
+  {
+   "url": "http://localhost:4310/media/video/dlthub.poster.jpg",
+   "kind": "poster",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "status": 200,
+   "length": "64566"
+  },
+  {
+   "url": "http://localhost:4310/media/video/dlthub.webm",
+   "kind": "video",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "type": "video/webm",
+   "status": 200,
+   "length": "1247526"
+  },
+  {
+   "url": "http://localhost:4310/media/video/dlthub.mp4",
+   "kind": "video",
+   "path": "/competitors/dlthub",
+   "ok": true,
+   "type": "video/mp4",
+   "status": 200,
+   "length": "1402350"
+  }
+ ],
+ "pages_crawled": [
+  "/",
+  "/architecture",
+  "/competitors",
+  "/competitors/adjacent",
+  "/competitors/airbyte",
+  "/competitors/ampersand",
+  "/competitors/comparison",
+  "/competitors/dlthub",
+  "/competitors/fivetran",
+  "/competitors/market-gaps",
+  "/competitors/nango",
+  "/competitors/workato",
+  "/design-system",
+  "/problem",
+  "/roadmap",
+  "/safeguards",
+  "/simulation",
+  "/solution"
+ ]
+}
