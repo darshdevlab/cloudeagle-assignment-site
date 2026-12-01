@@ -334,12 +334,12 @@ export function TourProvider({ children }: { children: ReactNode }) {
         <div className="pointer-events-none fixed inset-0 z-[70]">
           {rect && (
             <>
-              <div className={`pointer-events-auto absolute left-0 right-0 top-0 bg-ink/50 ${motion}`} style={{ height: Math.max(0, rect.top) }} />
-              <div className={`pointer-events-auto absolute bottom-0 left-0 right-0 bg-ink/50 ${motion}`} style={{ top: rect.bottom }} />
-              <div className={`pointer-events-auto absolute left-0 bg-ink/50 ${motion}`} style={{ top: rect.top, height: rect.height, width: Math.max(0, rect.left) }} />
-              <div className={`pointer-events-auto absolute right-0 bg-ink/50 ${motion}`} style={{ top: rect.top, height: rect.height, left: rect.right }} />
+              <div className={`pointer-events-auto absolute left-0 right-0 top-0 bg-scrim ${motion}`} style={{ height: Math.max(0, rect.top) }} />
+              <div className={`pointer-events-auto absolute bottom-0 left-0 right-0 bg-scrim ${motion}`} style={{ top: rect.bottom }} />
+              <div className={`pointer-events-auto absolute left-0 bg-scrim ${motion}`} style={{ top: rect.top, height: rect.height, width: Math.max(0, rect.left) }} />
+              <div className={`pointer-events-auto absolute right-0 bg-scrim ${motion}`} style={{ top: rect.top, height: rect.height, left: rect.right }} />
               <div
-                className={`pointer-events-none absolute rounded-lg ring-2 ring-ink ring-offset-2 ring-offset-white ${motion}`}
+                className={`pointer-events-none absolute rounded-lg ring-2 ring-ink ring-offset-2 ring-offset-bg ${motion}`}
                 style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }}
                 aria-hidden
                 data-tour-highlight="true"
@@ -402,7 +402,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={last ? stop : next}
-                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-[14px] font-semibold text-on-primary hover:bg-[#E4AA3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-[14px] font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {last ? "Finish" : "Next"}
               </button>

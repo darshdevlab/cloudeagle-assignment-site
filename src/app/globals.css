@@ -42,6 +42,7 @@
   --accent-soft: var(--surface-tint);
   --caution: var(--warning);
   --caution-soft: var(--surface-tint);
+  --scrim: rgba(20, 16, 10, 0.55);
 }
 
 [data-theme="dark"] {
@@ -79,6 +80,7 @@
   --accent-soft: var(--surface-tint);
   --caution: var(--warning);
   --caution-soft: var(--surface-tint);
+  --scrim: rgba(20, 16, 10, 0.72);
   color-scheme: dark;
 }
 
@@ -112,13 +114,14 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-scrim: var(--scrim);
   --font-sans: var(--font-hanken);
   --font-serif: var(--font-fraunces);
   --font-mono: var(--font-jetbrains);
 }
 
 html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
-body { font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16px; line-height: 24px; color: var(--text); text-rendering: optimizeLegibility; }
+body { background: var(--bg); font-family: var(--font-hanken), system-ui, sans-serif; font-size: 16px; line-height: 24px; color: var(--text); text-rendering: optimizeLegibility; }
 @media (min-width: 1920px) { body { font-size: 18px; line-height: 28px; } :root { --sidebar-w: 320px; --toc-w: 260px; } }
 ::selection { background: var(--accent); color: var(--text); }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 3px; }
@@ -176,4 +179,47 @@ html[data-tour-active] [data-tour="sidebar"] a {
 html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):hover,
 html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus {
   background-color: transparent;
+}
+
+
+/* Light / dark mark swap — both assets are in the DOM so the correct one is ready before hydration. */
+[data-theme="light"] .mark-on-dark,
+[data-theme="dark"] .mark-on-light { display: none; }
+[data-theme="light"] .mark-on-light,
+[data-theme="dark"] .mark-on-dark { display: block; }
+
+/* Theme toggle, matched to the darshdave.com portfolio Dark button. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--surface-tint); }
+.theme-toggle .theme-icon-moon,
+.theme-toggle .theme-icon-sun { flex: none; width: 20px; height: 20px; stroke: currentColor; }
+[data-theme="light"] .theme-toggle .theme-icon-sun,
+[data-theme="light"] .theme-toggle .theme-label-to-light { display: none; }
+[data-theme="dark"] .theme-toggle .theme-icon-moon,
+[data-theme="dark"] .theme-toggle .theme-label-to-dark { display: none; }
+@media (max-width: 430px) {
+  .theme-toggle { padding: 0 10px; }
+  .theme-toggle .theme-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }

@@ -44,7 +44,7 @@ export default function AboutMe() {
               alt="Photograph of Darsh Dave"
               width={254}
               height={256}
-              className="h-24 w-24 rounded-full bg-white object-cover p-1 ring-1 ring-primary lg:h-[112px] lg:w-[112px]"
+              className="h-24 w-24 rounded-full bg-bg object-cover p-1 ring-1 ring-primary lg:h-[112px] lg:w-[112px]"
             />
           </div>
           <div className="min-w-0 lg:col-span-10">

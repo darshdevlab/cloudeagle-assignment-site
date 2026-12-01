@@ -4,6 +4,7 @@ import "./globals.css";
 import Shell from "@/components/Shell";
 import { TourProvider } from "@/components/Tour";
 import OpenAtTop, { OPEN_AT_TOP_SCRIPT } from "@/components/OpenAtTop";
+import { THEME_SCRIPT } from "@/lib/theme-script";
 
 const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-hanken", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jetbrains", display: "swap" });
@@ -17,8 +18,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" data-theme="light" style={{ colorScheme: "light" }} suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
+        <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#19150F" media="(prefers-color-scheme: dark)" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP_SCRIPT }} />
       </head>
       <body>
