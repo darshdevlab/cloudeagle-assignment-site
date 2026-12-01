@@ -23,27 +23,27 @@ export default function AboutMe() {
           alt="Photograph of Darsh Dave"
           width={254}
           height={256}
-          className="h-[120px] w-[120px] shrink-0 rounded-full object-cover ring-1 ring-rule"
+          className="h-24 w-24 shrink-0 rounded-full object-cover ring-1 ring-rule lg:h-[120px] lg:w-[120px]"
         />
         <div className="min-w-0">
           <p className="eyebrow">Section 01 · About me</p>
-          <h1 className="display mt-3 text-[clamp(2.1rem,1.5rem+2.6vw,3.25rem)] text-ink">AI Product Manager</h1>
+          <h1 className="mt-3 font-serif text-[2.375rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink whitespace-nowrap [text-wrap:nowrap] lg:text-[3.75rem] lg:tracking-[-0.015em]">AI Product Manager</h1>
           <p className="mt-3 text-[1.2rem] font-semibold leading-tight text-ink">Darsh Dave</p>
 
           <div className="mt-6">
             <p className="eyebrow">Contact</p>
-            <ul className="mt-2 flex flex-col gap-0 sm:flex-row sm:flex-wrap sm:items-center">
+            <ul className="mt-2 flex flex-col gap-0 lg:flex-row lg:flex-wrap lg:items-center">
               {contactRow1.map((c, i) => (
                 <li key={c.href} className="flex items-center">
-                  {i > 0 && <span className="hidden px-2 text-muted sm:inline" aria-hidden>·</span>}
+                  {i > 0 && <span className="hidden px-2 text-muted lg:inline" aria-hidden>·</span>}
                   <a href={c.href} className="inline-flex min-h-11 items-center text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link">{c.label}</a>
                 </li>
               ))}
             </ul>
-            <ul className="flex flex-col gap-0 sm:flex-row sm:flex-wrap sm:items-center">
+            <ul className="flex flex-row flex-wrap items-center gap-0">
               {contactRow2.map((c, i) => (
                 <li key={c.href} className="flex items-center">
-                  {i > 0 && <span className="hidden px-2 text-muted sm:inline" aria-hidden>·</span>}
+                  {i > 0 && <span className="px-2 text-muted" aria-hidden>·</span>}
                   <a href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link">{c.label}</a>
                 </li>
               ))}
