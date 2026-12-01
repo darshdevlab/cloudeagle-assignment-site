@@ -36,6 +36,9 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     const onPop = () => {
       if (!isIntroDismissed()) return;
+      // An in-page anchor (On this page) must stay where it scrolled.
+      const h = window.location.hash;
+      if (h && h !== "#site") return;
       window.scrollTo(0, 0);
     };
     window.addEventListener("popstate", onPop);

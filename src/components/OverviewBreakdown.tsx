@@ -1,56 +1,65 @@
 import type { ReactNode } from "react";
 import {
-  AppWindow,
+  ArrowUpRight,
   Check,
-  ChevronRight,
   Code,
-  Database,
   FlaskConical,
-  Gauge,
-  Key,
   Layers,
+  ListChecks,
   Lock,
-  Plug,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import {
+  ASSIGNMENT_DOC_URL,
   BRIEF_DETAILS,
   BRIEF_GENERATE,
   BRIEF_INTRODUCTION,
-  BRIEF_TITLE,
   CALENDLY_DOC_URL,
+  DELIVERABLES,
   EXISTING_ARCHITECTURE_BLURB,
-  EXISTING_DESIGN_BLURB,
-  EXISTING_FLOW,
-  EXISTING_LEDE,
   EXISTING_SAFEGUARDS_BLURB,
-  OVERVIEW_LEDE,
-  EXISTING_SOLUTION_FLOW,
-  EXISTING_TITLE,
-  OVERVIEW_POINTS,
+  UNDERSTOOD_INTRO,
+  UNDERSTOOD_PLATFORM,
+  visiblePoints,
   type OverviewPoint,
 } from "@/lib/overview";
+import { SHOW_EXTRA_POINTS } from "@/lib/site-flags";
 
 const STROKE = 1.75;
 
 const ICONS: Record<OverviewPoint["kind"], LucideIcon> = {
   intro: Layers,
-  generate: Code,
-  look: AppWindow,
+  platform: Code,
+  deliverables: ListChecks,
   safeguards: ShieldCheck,
   prototype: FlaskConical,
 };
 
-/** Condensed from the existing seven-step flow; Human gate only where that flow already marks a gate. */
-const GEN_CHIPS = [
-  { t: "Docs", full: "Connect docs", gate: false },
-  { t: "Map", full: "Parse + mapping review", gate: true },
-  { t: "Review", full: "Code review / diff", gate: true },
-  { t: "Sandbox", full: "Sandbox test", gate: false },
-  { t: "Prod", full: "Promote to prod", gate: true },
-] as const;
+/** Every point and sub-item reads: What I understood, then The brief (CloudEagle's own words). */
+function Understood({ children }: { children: ReactNode }) {
+  return (
+    <p className="overview-takeaway">
+      <span className="overview-kicker">What I understood</span>
+      <span className="overview-takeaway-text">{children}</span>
+    </p>
+  );
+}
 
+function Brief({ children }: { children: ReactNode }) {
+  return (
+    <div className="overview-brief">
+      <span className="overview-kicker">The brief</span>
+      <div className="overview-brief-body">{children}</div>
+    </div>
+  );
+}
+
+function Subtitle({ children }: { children: ReactNode }) {
+  return <p className="overview-subtitle">{children}</p>;
+}
+
+/* ---- Legacy points 04 and 05: kept, hidden behind SHOW_EXTRA_POINTS ---- */
 const SAFEGUARD_ITEMS = [
   { t: "Sandbox first", icon: ShieldCheck },
   { t: "Human gates", icon: Check },
@@ -59,166 +68,44 @@ const SAFEGUARD_ITEMS = [
   { t: "Kill switch", icon: Check },
 ] as const;
 
-function Takeaway({ children }: { children: ReactNode }) {
-  return (
-    <p className="overview-takeaway">
-      <span className="overview-kicker">What we understood</span>
-      <span className="overview-takeaway-text">{children}</span>
-    </p>
-  );
-}
-
-function BriefMore({ children }: { children: ReactNode }) {
-  return (
-    <details className="overview-more">
-      <summary>The brief, in full</summary>
-      <div className="overview-more-body">{children}</div>
-    </details>
-  );
-}
-
-const TODAY_PARTS = [
-  { t: "APIs", Icon: Plug },
-  { t: "authentication model", Icon: Key },
-  { t: "rate limits", Icon: Gauge },
-  { t: "data structures", Icon: Database },
-] as const;
-
-function IntroVisual() {
-  return (
-    <div className="overview-visual overview-today">
-      <p className="overview-kicker">each application has its own</p>
-      <ul>
-        {TODAY_PARTS.map(({ t, Icon }) => (
-          <li key={t}>
-            <Icon size={16} strokeWidth={STROKE} aria-hidden />
-            <span>{t}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function GenerateVisual() {
-  return (
-    <div className="overview-visual overview-flow">
-      <ol className="overview-chips" aria-label="Docs to production flow" aria-describedby="overview-gate-legend">
-        {GEN_CHIPS.map((c, i) => (
-          <li key={c.t} className={c.gate ? "is-gate" : undefined}>
-            {i > 0 && (
-              <span className="overview-chip-arrow" aria-hidden>
-                <ChevronRight size={16} strokeWidth={2.25} />
-              </span>
-            )}
-            <span className="overview-chip">
-              {c.gate && <Lock size={13} strokeWidth={STROKE} className="overview-chip-lock" aria-hidden />}
-              <span className="overview-chip-label">{c.t}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <p id="overview-gate-legend" className="overview-chip-legend">
-        <Lock size={13} strokeWidth={STROKE} aria-hidden />
-        human gate
-      </p>
-    </div>
-  );
-}
-
-function LookVisual() {
-  return (
-    <div className="overview-visual overview-mock" aria-label="A compact layout of the seven-screen flow, starting at Connect docs.">
-      <div className="overview-mock-bar">
-        <span className="overview-mock-dots" aria-hidden>
-          <span /><span /><span />
-        </span>
-        <span className="overview-mock-title">Connect docs</span>
-      </div>
-      <div className="overview-mock-body">
-        <p className="overview-kicker">API docs URL</p>
-        <p className="overview-mock-field">{CALENDLY_DOC_URL.replace("https://", "")}</p>
-        <ol className="overview-mock-steps">
-          {EXISTING_FLOW.map((s, i) => (
-            <li key={s.t}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span>{s.t}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
-function SafeguardsVisual() {
-  return (
-    <ul className="overview-visual overview-checks">
-      {SAFEGUARD_ITEMS.map((s) => {
-        const Icon = s.icon;
-        return (
-          <li key={s.t}>
-            <Icon size={16} strokeWidth={STROKE} aria-hidden />
-            <span>{s.t}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function PrototypeVisual() {
-  return (
-    <div className="overview-visual overview-tiles">
-      <div>
-        <p className="overview-kicker">Prototype</p>
-        <p>Paste any app’s API docs, with Calendly as the prototype.</p>
-      </div>
-      <div>
-        <p className="overview-kicker">Model</p>
-        <p>{EXISTING_ARCHITECTURE_BLURB}</p>
-      </div>
-    </div>
-  );
-}
-
-function PointVisual({ kind }: { kind: OverviewPoint["kind"] }) {
-  switch (kind) {
-    case "intro":
-      return <IntroVisual />;
-    case "generate":
-      return <GenerateVisual />;
-    case "look":
-      return <LookVisual />;
-    case "safeguards":
-      return <SafeguardsVisual />;
-    case "prototype":
-      return <PrototypeVisual />;
+function ExtraPoint({ point }: { point: OverviewPoint }) {
+  if (point.kind === "safeguards") {
+    return (
+      <>
+        <Understood>{EXISTING_SAFEGUARDS_BLURB}</Understood>
+        <ul className="overview-visual overview-checks">
+          {SAFEGUARD_ITEMS.map((s) => {
+            const Icon = s.icon;
+            return (
+              <li key={s.t}>
+                <Icon size={16} strokeWidth={STROKE} aria-hidden />
+                <span>{s.t}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
   }
+  return <Understood>{EXISTING_ARCHITECTURE_BLURB}</Understood>;
 }
 
-function PointCopy({ point }: { point: OverviewPoint }) {
+function PointBody({ point }: { point: OverviewPoint }) {
   switch (point.kind) {
     case "intro":
       return (
         <>
-          <blockquote className="overview-quote">
-            “CloudEagle wants to dramatically simplify how customers integrate with SaaS applications.”
-          </blockquote>
-          <Takeaway>{EXISTING_TITLE}</Takeaway>
-          <PointVisual kind={point.kind} />
-          <BriefMore>
+          <Understood>{UNDERSTOOD_INTRO}</Understood>
+          <Brief>
             <p>{BRIEF_INTRODUCTION}</p>
-          </BriefMore>
+          </Brief>
         </>
       );
-    case "generate":
+    case "platform":
       return (
         <>
-          <blockquote className="overview-quote">“{BRIEF_DETAILS}”</blockquote>
-          <Takeaway>Paste any app’s API docs, with Calendly as the prototype.</Takeaway>
-          <PointVisual kind={point.kind} />
-          <BriefMore>
+          <Understood>{UNDERSTOOD_PLATFORM}</Understood>
+          <Brief>
             <p>{BRIEF_DETAILS}</p>
             <p>
               E.g. I can point to calendly API doc{" "}
@@ -232,62 +119,38 @@ function PointCopy({ point }: { point: OverviewPoint }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="overview-more-note">{EXISTING_LEDE}</p>
-          </BriefMore>
+          </Brief>
         </>
       );
-    case "look":
+    case "deliverables":
       return (
-        <>
-          <blockquote className="overview-quote">“Can you generate the figma on how this will look?”</blockquote>
-          <Takeaway>
-            {EXISTING_SOLUTION_FLOW}. {EXISTING_DESIGN_BLURB}
-          </Takeaway>
-          <PointVisual kind={point.kind} />
-          <BriefMore>
-            <p>Can you generate the figma on how this will look?</p>
-          </BriefMore>
-        </>
+        <ol className="overview-subs">
+          {DELIVERABLES.map((d) => (
+            <li key={d.id} id={d.id} className="overview-sub scroll-mt-24">
+              <h3>
+                <span className="overview-sub-n">{d.n}</span>
+                {d.title}
+              </h3>
+              <Understood>{d.understood}</Understood>
+              <Brief>
+                <p>{d.brief}</p>
+              </Brief>
+            </li>
+          ))}
+        </ol>
       );
-    case "safeguards":
-      return (
-        <>
-          <blockquote className="overview-quote">
-            “should we ask them to run it on a sandbox first and then run on prod”
-          </blockquote>
-          <Takeaway>{EXISTING_SAFEGUARDS_BLURB}</Takeaway>
-          <PointVisual kind={point.kind} />
-          <BriefMore>
-            <p>
-              What are some of the safe guards one needs to put in here - essentially we are asking customers to be developers - so should we ask them to run it on a sandbox first and then run on prod
-            </p>
-            <p className="overview-more-note">
-              A human reviews the mapping and the code, it runs in a sandbox, then it is promoted to production and monitored for doc drift, with a kill switch.
-            </p>
-          </BriefMore>
-        </>
-      );
-    case "prototype":
-      return (
-        <>
-          <blockquote className="overview-quote">“Can you create a prototype - what AI model will you use?”</blockquote>
-          <Takeaway>Paste any app’s API docs, with Calendly as the prototype.</Takeaway>
-          <PointVisual kind={point.kind} />
-          <BriefMore>
-            <p>Can you create a prototype - what AI model will you use?</p>
-            <p className="overview-more-note">{EXISTING_ARCHITECTURE_BLURB}</p>
-          </BriefMore>
-        </>
-      );
+    default:
+      return <ExtraPoint point={point} />;
   }
 }
 
 export default function OverviewBreakdown() {
+  const points = visiblePoints(SHOW_EXTRA_POINTS);
   return (
     <ol className="overview-points">
-      {OVERVIEW_POINTS.map((point, i) => {
+      {points.map((point, i) => {
         const Icon = ICONS[point.kind];
-        const last = i === OVERVIEW_POINTS.length - 1;
+        const last = i === points.length - 1;
         return (
           <li key={point.id} id={point.id} className="overview-point scroll-mt-24">
             <div className="overview-rail" aria-hidden="true" {...(i === 0 ? { "data-tour": "step-rail" } : {})}>
@@ -302,7 +165,8 @@ export default function OverviewBreakdown() {
                 <span className="sr-only">{point.n} </span>
                 {point.title}
               </h2>
-              <PointCopy point={point} />
+              {point.subtitle && <Subtitle>{point.subtitle}</Subtitle>}
+              <PointBody point={point} />
             </div>
           </li>
         );
@@ -314,10 +178,13 @@ export default function OverviewBreakdown() {
 export function OverviewHeader() {
   return (
     <header className="overview-header">
-      <p className="eyebrow">{BRIEF_TITLE}</p>
       <h1 className="display">Assignment Overview</h1>
-      <p className="overview-lede">
-        {OVERVIEW_LEDE}
+      <p className="overview-doc">
+        <a className="overview-doc-link" href={ASSIGNMENT_DOC_URL} target="_blank" rel="noopener noreferrer">
+          Assignment
+          <ArrowUpRight size={16} strokeWidth={2} aria-hidden />
+          <span className="sr-only"> (opens the brief in a new tab)</span>
+        </a>
       </p>
     </header>
   );

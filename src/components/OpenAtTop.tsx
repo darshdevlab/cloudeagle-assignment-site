@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { SHOW_FULL_SITE } from "@/lib/site-flags";
 
 /**
  * On any document open or refresh, land on the first page at the top.
@@ -39,6 +40,9 @@ export default function OpenAtTop() {
     // A full open or refresh always ends the guided tour (refresh-to-top wins).
     try { sessionStorage.removeItem("ce-guide-tour"); } catch { /* ignore */ }
 
+    // A hidden section route was redirected to /start by the head script: stay there.
+    if ((window as unknown as { __ceRedirected?: boolean }).__ceRedirected) return;
+
     const path = window.location.pathname;
     const offHome = path !== "/" && path !== "";
     if (offHome) {
@@ -73,6 +77,18 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   if (nav && nav.type === 'back_forward') return;
   try { sessionStorage.removeItem('ce-guide-tour'); } catch (e) {}
   var path = location.pathname;
+  var redirectHidden = ${SHOW_FULL_SITE ? "false" : "true"};
+  if (redirectHidden && path !== '/' && path !== '') {
+    if (path !== '/start') {
+      // Hidden section route: go straight to the Overview and stay there.
+      try { sessionStorage.setItem('ce-redirected', '1'); } catch (e) {}
+      location.replace('/start');
+      return;
+    }
+    var came = false;
+    try { came = sessionStorage.getItem('ce-redirected') === '1'; sessionStorage.removeItem('ce-redirected'); } catch (e) {}
+    if (came) { window.__ceRedirected = true; return; }
+  }
   if (path !== '/' && path !== '') { location.replace('/'); return; }
   if (location.hash || location.search) { history.replaceState(null, '', '/'); }
   window.scrollTo(0, 0);

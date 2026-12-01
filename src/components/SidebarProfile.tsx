@@ -1,4 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
 import { BrandIcon, PROFILE_LINKS } from "./BrandIcons";
+import { ASSIGNMENT_DOC_URL } from "@/lib/overview";
 
 /** New sidebar identity block: circular headshot, name, four icon links, assignment title. */
 export default function SidebarProfile() {
@@ -31,7 +33,13 @@ export default function SidebarProfile() {
           </li>
         ))}
       </ul>
-      <p className="sidebar-assignment">CloudEagle.ai Assignment</p>
+      <p className="sidebar-assignment">
+        <a className="sidebar-assignment-link" href={ASSIGNMENT_DOC_URL} target="_blank" rel="noopener noreferrer">
+          CloudEagle.ai Assignment
+          <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
+          <span className="sr-only"> (opens the brief in a new tab)</span>
+        </a>
+      </p>
     </div>
   );
 }

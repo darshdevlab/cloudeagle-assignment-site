@@ -21,5 +21,10 @@ export default function HiddenRouteGuard() {
 
   const script = `(() => { try { var p = location.pathname; if (p !== "/" && p !== "${OVERVIEW_HREF}") location.replace("${OVERVIEW_HREF}"); } catch (e) {} })();`;
 
-  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+  return (
+    <>
+      {isHiddenRoute(pathname) && <meta httpEquiv="refresh" content={`0;url=${OVERVIEW_HREF}`} />}
+      <script dangerouslySetInnerHTML={{ __html: script }} />
+    </>
+  );
 }

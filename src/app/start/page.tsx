@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { sections } from "@/lib/nav";
-import { SHOW_FULL_SITE } from "@/lib/site-flags";
-import { OVERVIEW_POINTS } from "@/lib/overview";
+import { SHOW_EXTRA_POINTS, SHOW_FULL_SITE } from "@/lib/site-flags";
+import { visiblePoints } from "@/lib/overview";
 import { PageFrame } from "@/components/Page";
 import OverviewBreakdown, { OverviewHeader } from "@/components/OverviewBreakdown";
 
 export const metadata = { title: "Assignment Overview" };
 
 export default function Home() {
-  const toc = OVERVIEW_POINTS.map((p) => ({ id: p.id, title: p.title, depth: 2 }));
+  const toc = visiblePoints(SHOW_EXTRA_POINTS).map((p) => ({ id: p.id, title: p.title, depth: 2 }));
 
   return (
     <PageFrame

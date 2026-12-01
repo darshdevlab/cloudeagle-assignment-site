@@ -7,6 +7,13 @@
  */
 export const SHOW_FULL_SITE = false;
 
+/**
+ * The Overview is three points (01 Introduction, 02 AI-native integration
+ * platform, 03 Deliverables). The two older points after them (Safeguards and
+ * Prototype and model) are hidden, not deleted. Set true to render them again.
+ */
+export const SHOW_EXTRA_POINTS = false;
+
 export const OVERVIEW_HREF = "/start";
 
 export function isHiddenRoute(pathname: string): boolean {

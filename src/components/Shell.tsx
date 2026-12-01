@@ -1,10 +1,12 @@
 "use client";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
 import HiddenRouteGuard from "./HiddenRouteGuard";
+import { isHiddenRoute } from "@/lib/site-flags";
 import { useTourOptional } from "./Tour";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -68,7 +70,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none">
+          {isHiddenRoute(pathname) ? (
+            <p className="px-6 py-10 text-[15px] text-ink-2">
+              Opening the <Link className="text-link underline" href="/start">Assignment Overview</Link>…
+            </p>
+          ) : children}
+        </main>
       </div>
 
       {/* Mobile drawer */}

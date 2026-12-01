@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { TocEntry } from "@/lib/teardown";
 
@@ -43,15 +43,36 @@ export default function Toc({ toc }: { toc: TocEntry[] }) {
 }
 
 export function MobileToc({ toc }: { toc: TocEntry[] }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+  const close = (refocus = false) => {
+    const d = ref.current;
+    if (!d) return;
+    d.open = false;
+    setOpen(false);
+    if (refocus) d.querySelector("summary")?.focus();
+  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
-    <details className="group mb-8 rounded-lg border border-rule bg-surface xl:hidden">
+    <details
+      ref={ref}
+      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+      className="group mb-8 rounded-lg border border-rule bg-surface xl:hidden"
+    >
       <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden">
         <span>On this page <span className="num ml-1 text-[12px] font-normal text-ink-3">{toc.length} parts</span></span>
         <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
       </summary>
       <ol className="border-t border-rule px-2 py-2 text-[14.5px]">
         {toc.map((t) => (
-          <li key={t.id}><a href={`#${t.id}`} className="grid min-h-[44px] grid-cols-[30px_1fr] items-center rounded px-2 text-ink-2 hover:bg-sunk hover:text-ink">
+          <li key={t.id}><a href={`#${t.id}`} onClick={() => close()} className="grid min-h-[44px] grid-cols-[30px_1fr] items-center rounded px-2 text-ink-2 hover:bg-sunk hover:text-ink">
             <span className="num text-[12px] text-ink-3">{t.num ?? "·"}</span>{t.title}</a></li>
         ))}
       </ol>

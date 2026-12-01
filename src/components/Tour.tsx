@@ -359,7 +359,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
             data-tour-placement={sheet ? (sheetAtTop ? "sheet-top" : "sheet-bottom") : placement}
             className={`pointer-events-auto absolute flex flex-col bg-surface text-ink shadow-xl outline-none ${
               sheet
-                ? `${sheetAtTop ? "inset-x-4 top-4" : "inset-x-4 bottom-4"} max-h-[48vh] max-w-[calc(100vw-32px)] rounded-xl border border-rule p-5`
+                ? `${sheetAtTop ? "inset-x-4 top-4" : "inset-x-4 bottom-4"} tour-sheet max-h-[60vh] max-w-[calc(100vw-32px)] rounded-xl border border-rule p-5`
                 : "rounded-lg border border-rule p-5"
             }`}
             style={sheet ? { maxWidth: "calc(100vw - 32px)" } : deskStyle ?? { top: 80, left: 16, width: 360, maxWidth: "calc(100vw - 32px)" }}

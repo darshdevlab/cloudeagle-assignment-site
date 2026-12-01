@@ -30,6 +30,10 @@ export const BRIEF_GENERATE = [
   "Logging",
 ] as const;
 
+/** The assignment brief (Google Doc) the sidebar and heading link to. */
+export const ASSIGNMENT_DOC_URL =
+  "https://docs.google.com/document/d/1Y2KqOYer9LWudngyclaH9Izu6C6kreVUg6K_AEgPxSs/edit";
+
 export const EXISTING_TITLE =
   "An AI builder for users, usage and licences, safe enough for an IT admin";
 
@@ -64,15 +68,59 @@ export type OverviewPoint = {
   id: string;
   n: string;
   title: string;
-  briefLabel: string;
-  understoodLabel: string;
-  kind: "intro" | "generate" | "look" | "safeguards" | "prototype";
+  kind: "intro" | "platform" | "deliverables" | "safeguards" | "prototype";
+  /** Subtitle (one or two lines) shown under the title. */
+  subtitle?: string;
+  /** Hidden unless SHOW_EXTRA_POINTS is true. */
+  extra?: boolean;
 };
 
+/**
+ * Points 01 to 03 carry the final copy. "What I understood" is the author's
+ * reading; every "brief" block (BRIEF_* above and DELIVERABLE_BRIEFS below) is
+ * CloudEagle's own wording from the brief document, verbatim.
+ */
 export const OVERVIEW_POINTS: OverviewPoint[] = [
-  { id: "introduction", n: "01", title: "Introduction", briefLabel: "What the brief asks", understoodLabel: "What we understood", kind: "intro" },
-  { id: "details", n: "02", title: "Generate the integration code", briefLabel: "What the brief asks", understoodLabel: "What we understood", kind: "generate" },
-  { id: "figma", n: "03", title: "How this will look", briefLabel: "What the brief asks", understoodLabel: "What we understood", kind: "look" },
-  { id: "safeguards", n: "04", title: "Safeguards", briefLabel: "What the brief asks", understoodLabel: "What we understood", kind: "safeguards" },
-  { id: "prototype", n: "05", title: "Prototype and model", briefLabel: "What the brief asks", understoodLabel: "What we understood", kind: "prototype" },
+  { id: "introduction", n: "01", title: "Introduction", kind: "intro", subtitle: "CloudEagle wants an AI-native way to integrate any SaaS app." },
+  { id: "platform", n: "02", title: "AI-native integration platform", kind: "platform", subtitle: "Not generic integration code, but a platform." },
+  { id: "deliverables", n: "03", title: "Deliverables", kind: "deliverables", subtitle: "Three things CloudEagle asked for, and what I will build for each." },
+  { id: "safeguards", n: "04", title: "Safeguards", kind: "safeguards", extra: true },
+  { id: "prototype", n: "05", title: "Prototype and model", kind: "prototype", extra: true },
 ];
+
+export const UNDERSTOOD_INTRO =
+  "CloudEagle wants to build an AI-native integration platform. You give it any SaaS app's API documentation, and the AI writes the code and completes the integration automatically, without an engineer building each connector by hand.";
+
+export const UNDERSTOOD_PLATFORM =
+  "An AI-native platform that takes an app's APIs and documentation and integrates that app with CloudEagle automatically.";
+
+export const DELIVERABLES = [
+  {
+    id: "deliverable-figma",
+    n: "3.1",
+    title: "Figma design",
+    understood: "How the front end will look. I will design the complete front-end screens in Figma, plus the user flows behind the application.",
+    brief: "Can you generate the figma on how this will look?",
+  },
+  {
+    id: "deliverable-safeguards",
+    n: "3.2",
+    title: "Safeguards",
+    understood:
+      "The customer shares their app's API and access, and we integrate it into CloudEagle's platform. Because the AI generates integration code from the customer's input, the customer is effectively acting as a developer. So the safeguards are: run the generated code in a sandbox first, let the admin review and approve it, then run it on production data, with read-only access.",
+    brief:
+      "What are some of the safe guards one needs to put in here - essentially we are asking customers to be developers - so should we ask them to run it on a sandbox first and then run on prod",
+  },
+  {
+    id: "deliverable-prototype",
+    n: "3.3",
+    title: "Prototype and AI model",
+    understood:
+      "A working prototype using Calendly as the example, hosted on a free-tier cloud service so reviewers can use it directly. It will also cover which AI model we use and why, how the models are orchestrated, and the agentic framework behind it.",
+    brief: "Can you create a prototype - what AI model will you use?",
+  },
+] as const;
+
+export function visiblePoints(showExtra: boolean): OverviewPoint[] {
+  return OVERVIEW_POINTS.filter((p) => !p.extra || showExtra);
+}
