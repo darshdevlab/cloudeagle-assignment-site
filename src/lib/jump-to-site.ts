@@ -10,7 +10,38 @@ export function jumpToSite(e?: { preventDefault(): void }) {
 }
 
 export const OVERVIEW_HREF = "/start";
-export const OVERVIEW_FLAG = "ce-open-overview";
+
+/**
+ * In-memory only (this page load). After Review Assignment is clicked, the intro
+ * stays unmounted until a full refresh or a new visit. Never written to
+ * localStorage or sessionStorage.
+ */
+let introDismissed = false;
+let pendingOverviewFocus = false;
+
+export function isIntroDismissed() {
+  return introDismissed;
+}
+
+export function dismissIntro() {
+  introDismissed = true;
+  pendingOverviewFocus = true;
+}
+
+/** Take the intro out of flow and park the shell at its final top position under the overlay, without a visible jump. */
+function pinIntroOverSite(intro: HTMLElement | null) {
+  const site = document.getElementById("site");
+  if (site) site.style.visibility = "hidden";
+  if (intro) {
+    intro.style.position = "fixed";
+    intro.style.inset = "0";
+    intro.style.width = "100%";
+    intro.style.zIndex = "60";
+  }
+  window.scrollTo(0, 0);
+  // Keep #site hidden until Start here commits, so the fade is onto the page
+  // background and the shell never jumps into view mid-transition.
+}
 
 /** Fade and rise the intro, then open the Assignment Overview (Start here). Instant under reduced motion. */
 export function revealAssignmentOverview(
@@ -20,9 +51,11 @@ export function revealAssignmentOverview(
 ) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finish = () => {
-    try { sessionStorage.setItem(OVERVIEW_FLAG, "1"); } catch { /* ignore */ }
+    dismissIntro();
+    window.scrollTo(0, 0);
     go(OVERVIEW_HREF);
   };
+  pinIntroOverSite(intro);
   if (reduce || duration <= 0) {
     finish();
     return;
@@ -33,12 +66,8 @@ export function revealAssignmentOverview(
 
 /** After navigating to Start here from the intro, land at the top and focus the section heading. */
 export function focusAssignmentOverview() {
-  try {
-    if (sessionStorage.getItem(OVERVIEW_FLAG) !== "1") return false;
-    sessionStorage.removeItem(OVERVIEW_FLAG);
-  } catch {
-    return false;
-  }
+  if (!pendingOverviewFocus) return false;
+  pendingOverviewFocus = false;
   window.scrollTo(0, 0);
   const heading = document.querySelector<HTMLElement>("#main h1");
   if (heading) {

@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { focusAssignmentOverview, jumpToSite } from "@/lib/jump-to-site";
+import { useLayoutEffect, useRef } from "react";
+import { focusAssignmentOverview, isIntroDismissed, jumpToSite } from "@/lib/jump-to-site";
 import IntroScreen from "./IntroScreen";
 import Shell from "./Shell";
 import { useTourOptional } from "./Tour";
@@ -12,18 +12,39 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const isHome = pathname === "/" || pathname === "";
   const tour = useTourOptional();
   const tourActive = tour?.active ?? false;
+  // Stays true for the rest of this page load once we have left home after a Review click.
+  // Keeps the intro covering the outgoing transition, then prevents it remounting on Back.
+  const leftHomeAfterIntro = useRef(false);
 
-  useEffect(() => {
-    if (!isHome || tourActive) return;
-    window.scrollTo(0, 0);
-    // Only when arriving at home — do not jump back to the intro when a tour ends.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHome]);
+  const showIntro = isHome && !(isIntroDismissed() && leftHomeAfterIntro.current);
 
-  useEffect(() => {
-    if (pathname !== "/start") return;
-    focusAssignmentOverview();
-  }, [pathname]);
+  useLayoutEffect(() => {
+    if (!isHome && isIntroDismissed()) leftHomeAfterIntro.current = true;
+
+    const site = document.getElementById("site");
+    if (site && isIntroDismissed()) site.style.visibility = "";
+
+    if (pathname === "/start") {
+      const fromIntro = focusAssignmentOverview();
+      if (fromIntro || isIntroDismissed()) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (isHome && !tourActive) window.scrollTo(0, 0);
+  }, [pathname, isHome, tourActive]);
+
+  useLayoutEffect(() => {
+    const onPop = () => {
+      if (!isIntroDismissed()) return;
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onPop);
+    };
+  }, []);
 
   return (
     <>
@@ -34,7 +55,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      {isHome && <IntroScreen />}
+      {showIntro && <IntroScreen />}
       <Shell>{children}</Shell>
     </>
   );
