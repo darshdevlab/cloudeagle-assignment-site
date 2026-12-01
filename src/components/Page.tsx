@@ -4,11 +4,11 @@ import { neighbours } from "@/lib/nav";
 import type { TocEntry } from "@/lib/teardown";
 import Toc, { MobileToc } from "./Toc";
 
-export function PageFrame({ href, toc, children, header }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode }) {
+export function PageFrame({ href, toc, children, header, showMobileToc = true }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode; showMobileToc?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
       {header}
-      {toc && toc.length > 0 && <MobileToc toc={toc} />}
+      {showMobileToc && toc && toc.length > 0 && <MobileToc toc={toc} />}
       <div className={toc && toc.length ? "xl:grid xl:grid-cols-[minmax(0,1fr)_var(--toc-w)] xl:gap-14" : ""}>
         <div className="min-w-0">{children}<PrevNext href={href} /></div>
         {toc && toc.length > 0 && <Toc toc={toc} />}
