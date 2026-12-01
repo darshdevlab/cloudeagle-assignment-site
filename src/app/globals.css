@@ -631,7 +631,7 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
 }
 /* Intro at 1920+: title 72–88px, photo 220–260px, body 18px. */
 @media (min-width: 1920px) {
-  .intro-screen-inner { max-width: 52rem; padding: 80px 24px 32px; }
+  .intro-screen-inner { max-width: min(100%, 90rem); padding: 80px 24px 32px; }
   .intro-title { font-size: clamp(72px, 4.2vw, 88px); }
   .intro-by,
   .intro-portfolio,
@@ -656,12 +656,21 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   #main .prose figure,
   #main svg.diagram,
   #main [data-diagram] { max-width: 100%; width: 100%; }
-  #main h1.display,
-  #main .display { font-size: clamp(2.4rem, 1.6rem + 2vw, 4.25rem); }
+  #main h1.display { font-size: clamp(2.4rem, 1.6rem + 2vw, 4.25rem); }
+  #main h2.display,
+  #main .prose h2 { font-size: clamp(32px, 2.2vw, 48px); line-height: 1.2; }
+  #answer-h + p.num {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  #answer [data-tour="start-answer"] { flex-wrap: nowrap; }
 }
 @media (min-width: 2560px) {
   #site { max-width: 100%; }
   #main > div { max-width: min(90rem, calc(80ch + var(--toc-w) + 12rem)); }
+  #main header { max-width: none; }
+  #main h1.display { max-width: 22ch; text-wrap: pretty; }
 }
 
 /* intro: narrow and landscape */
@@ -680,16 +689,23 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 48px 20px 28px;
-    max-width: 40rem;
+    padding: 20px 20px 20px;
+    max-width: min(100%, 90rem);
   }
   .intro-title { font-size: clamp(1.25rem, 5vh, 1.7rem); }
+  .intro-by { margin-top: 8px; }
   .intro-photo {
     width: 72px;
     height: 72px;
     max-width: 72px;
+    margin-top: 16px;
   }
-  .intro-name { font-size: 1.05rem; }
+  .intro-name { margin-top: 16px; font-size: 1.05rem; }
+  .intro-portfolio { margin-top: 16px; min-height: 32px; }
+  .intro-socials,
+  .intro-contacts { margin-top: 16px; }
+  .intro-social { min-height: 32px; }
+  .intro-cta { margin-top: 16px; }
   .intro-review { min-height: 44px; }
 }
 
