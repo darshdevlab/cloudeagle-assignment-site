@@ -6,8 +6,8 @@ export default function Sidebar({ pathname }: { pathname: string }) {
   return (
     <div className="flex min-h-full flex-col border-r border-rule bg-surface px-5 pb-6 pt-6 text-ink">
       <Lockup />
-      <p className="mt-4 whitespace-nowrap font-mono text-[12px] font-medium uppercase leading-none tracking-[0.08em] text-muted">CloudEagle · Senior PM assignment</p>
-      <p className="mt-2 whitespace-nowrap text-[14px] leading-5 text-ink">AI-Generated Integration Builder</p>
+      <p className="mt-4 font-mono text-[12px] font-medium uppercase leading-snug tracking-[0.08em] text-muted">CloudEagle · Senior PM assignment</p>
+      <p className="mt-2 text-[14px] leading-5 text-ink">AI-Generated Integration Builder</p>
 
       <nav aria-label="Sections" data-tour="sidebar" className="mt-8 flex-1">
         <ol className="space-y-0.5">
@@ -17,7 +17,7 @@ export default function Sidebar({ pathname }: { pathname: string }) {
             return (
               <li key={s.n}>
                 <Link href={s.href} aria-current={isPage ? "page" : undefined}
-                  className={`group grid grid-cols-[30px_1fr_auto] items-baseline gap-x-1 rounded-lg px-2 py-2 text-[14.5px] leading-snug transition-colors ${inSection ? "bg-primary font-semibold text-on-primary" : "text-ink hover:bg-tint"}`}>
+                  className={`group grid min-h-11 grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-x-1 rounded-lg px-2 py-2 text-[14.5px] leading-snug transition-colors ${inSection ? "bg-primary font-semibold text-on-primary" : "text-ink hover:bg-tint"}`}>
                   <span className={`num text-[12px] ${inSection ? "text-on-primary" : "text-muted"}`}>{s.n}</span>
                   <span>{s.title}</span>
                   <span />

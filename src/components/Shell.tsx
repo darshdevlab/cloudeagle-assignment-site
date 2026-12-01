@@ -23,6 +23,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (!needsDrawer) setOpen(false); }, [pathname, needsDrawer]);
   useEffect(() => { if (needsDrawer) setOpen(true); }, [needsDrawer]);
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => { if (mq.matches) setOpen(false); };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  useEffect(() => {
     if (!open) return;
     const el = drawerRef.current!;
     const focusables = () => [...el.querySelectorAll<HTMLElement>("a,button")].filter((x) => !x.hasAttribute("disabled"));
@@ -58,7 +64,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk lg:hidden">
               <Menu size={20} aria-hidden /><span className="sr-only">Open contents</span>
             </button>
-            <Link href="/" className="ml-1.5 mr-1.5 inline-flex shrink-0 items-center gap-2 lg:hidden" aria-label="Home">
+            <Link href="/" className="ml-1.5 mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden" aria-label="Home">
               {/* 24–32px: monogram only. Never shrink the full wordmark. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={brandMark.monogram.src} alt="" width={brandMark.monogram.width} height={brandMark.monogram.height} className="mark-on-light h-8 w-8" style={{ width: brandMark.monogram.width, height: brandMark.monogram.height }} />
@@ -69,7 +75,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <ol className="flex min-w-0 items-center gap-2 text-[14px]">
                 <li className="num shrink-0 text-ink-3">{section.n}</li>
                 <li className="hidden shrink-0 text-ink-2 sm:block">
-                  <Link href={section.href} className="hover:text-ink hover:underline underline-offset-4">{section.short}</Link>
+                  <Link href={section.href} className="inline-flex min-h-11 items-center hover:text-ink hover:underline underline-offset-4">{section.short}</Link>
                 </li>
                 {page && page.href !== section.href && (<>
                   <li aria-hidden className="hidden text-rule-strong sm:block">/</li>
@@ -90,9 +96,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
+          <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-scrim" onClick={() => setOpen(false)} />
           <div ref={drawerRef} id="drawer" role="dialog" aria-modal="true" aria-label="Contents"
-            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col bg-surface shadow-2xl">
+            className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] max-w-full min-w-0 flex-col overflow-x-hidden bg-surface shadow-2xl">
             <div className="flex items-center justify-end border-b border-rule px-2 py-1.5">
               <button type="button" onClick={() => { setOpen(false); btnRef.current?.focus(); }}
                 className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-[14px] text-ink hover:bg-tint">

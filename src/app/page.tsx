@@ -33,14 +33,14 @@ const tiles = [
 
 export default function AboutMe() {
   return (
-    <div className="px-6 pb-12 pt-8 lg:px-0 lg:pb-14 lg:pl-16 lg:pr-8 lg:pt-[72px]">
-      <div className="w-full max-w-[960px]">
+    <div className="about-page px-6 pb-12 pt-8 lg:px-0 lg:pb-14 lg:pl-16 lg:pr-8 lg:pt-[72px]">
+      <div className="w-full min-w-0 max-w-[960px]">
         {/* Identity — photo and name open the site on the intro screen above this shell */}
         <div>
           <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
             About me
           </p>
-          <h2 className="mt-3 font-serif text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
+          <h2 className="mt-3 text-pretty font-serif text-[clamp(2rem,8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
             AI Product Manager
           </h2>
           <p className="mt-2 font-sans text-[18px] font-semibold leading-7 text-ink lg:mt-2 lg:text-[20px] lg:leading-7">
@@ -51,7 +51,7 @@ export default function AboutMe() {
         {/* Row 2: summary + tour + contact */}
         <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="max-w-[56ch] font-sans text-[17px] leading-7 text-ink lg:text-[18px] lg:leading-[30px]">
+            <p className="max-w-[56ch] font-sans text-base leading-7 text-ink lg:text-[18px] lg:leading-[30px]">
               {summary}
             </p>
             <div className="mt-6 lg:mt-7">
@@ -67,13 +67,13 @@ export default function AboutMe() {
               <li>
                 <a href="tel:+917676121429" className="flex min-h-11 items-center gap-3 text-link">
                   <Phone size={18} className="shrink-0 text-muted" aria-hidden />
-                  <span className="font-sans text-[15px] underline decoration-link/40 underline-offset-[3px]">+91-7676121429</span>
+                  <span className="font-sans text-base underline decoration-link/40 underline-offset-[3px]">+91-7676121429</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:darsh.dave1999@gmail.com" className="flex min-h-11 items-center gap-3 text-link">
                   <Mail size={18} className="shrink-0 text-muted" aria-hidden />
-                  <span className="font-sans text-[15px] underline decoration-link/40 underline-offset-[3px]">darsh.dave1999@gmail.com</span>
+                  <span className="break-all font-sans text-base underline decoration-link/40 underline-offset-[3px]">darsh.dave1999@gmail.com</span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -90,7 +90,7 @@ export default function AboutMe() {
                         href={c.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center font-sans text-[15px] text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link"
+                        className="inline-flex min-h-11 items-center font-sans text-base text-link underline decoration-link/40 underline-offset-[3px] hover:decoration-link"
                       >
                         {c.label}
                       </a>
@@ -109,13 +109,13 @@ export default function AboutMe() {
           </p>
           <ol className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
             {tiles.map((t) => (
-              <li key={t.href}>
+              <li key={t.href} className="min-w-0">
                 <Link
                   href={t.href}
-                  className="flex h-full min-h-11 flex-col rounded-lg border border-rule bg-surface p-4 no-underline hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[120px] lg:p-5"
+                  className="flex h-full min-h-11 min-w-0 flex-col rounded-lg border border-rule bg-surface p-4 no-underline hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[120px] lg:p-5"
                 >
                   <span className="flex items-start justify-between gap-2">
-                    <span className="font-serif text-[20px] font-medium leading-[26px] text-ink">{t.title}</span>
+                    <span className="text-pretty font-serif text-[18px] font-medium leading-6 text-ink sm:text-[20px] sm:leading-[26px]">{t.title}</span>
                     <ArrowRight size={16} strokeWidth={2} className="mt-1 shrink-0 text-link" aria-hidden />
                   </span>
                   <span className="mt-2 hidden font-sans text-[14px] leading-5 text-muted lg:block">{t.line}</span>

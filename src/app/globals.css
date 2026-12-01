@@ -320,3 +320,46 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
 }
+
+/* responsive: shell */
+#site,
+.intro-screen,
+.about-page {
+  max-width: 100%;
+}
+.intro-screen,
+.about-page,
+#drawer {
+  overflow-x: hidden;
+}
+.intro-photo {
+  max-width: min(160px, 42vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+@media (min-width: 1024px) {
+  .intro-photo {
+    max-width: 240px;
+  }
+}
+.intro-name,
+.intro-assignment {
+  max-width: 100%;
+  text-wrap: balance;
+}
+.about-page p,
+.about-page li,
+.about-page a {
+  overflow-wrap: break-word;
+}
+@media (max-width: 1023px) {
+  .about-page {
+    font-size: 16px;
+  }
+}
+#drawer .flex-1 {
+  min-width: 0;
+}
+@media (max-width: 430px) {
+  .theme-toggle { min-width: 44px; padding: 0 11px; }
+}

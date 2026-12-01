@@ -8,7 +8,7 @@ import { brandMark } from "@/lib/brand-mark";
 export default function Lockup() {
   const { src, width, height, displayMaxWidth } = brandMark.sidebar;
   return (
-    <Link href="/" className="group block rounded-sm text-center" style={{ maxWidth: displayMaxWidth }}>
+    <Link href="/" className="group block w-full max-w-full rounded-sm text-center" style={{ maxWidth: displayMaxWidth }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
