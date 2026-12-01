@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Globe, Mail, MousePointer2, Phone } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { revealAssignmentOverview } from "@/lib/jump-to-site";
+import { takeDeepLink } from "@/lib/deep-link";
 
 const SOCIALS: {
   href: string;
@@ -85,7 +86,7 @@ export default function IntroScreen() {
     setHints(false);
     setPulsing(false);
     setShowHand(false);
-    revealAssignmentOverview(rootRef.current, (href) => router.push(href), 500);
+    revealAssignmentOverview(rootRef.current, (href) => router.push(href), 500, takeDeepLink());
   };
 
   return (

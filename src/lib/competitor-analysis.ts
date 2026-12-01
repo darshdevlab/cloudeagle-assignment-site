@@ -5,24 +5,10 @@
  * were taken on 2 Dec 2026. Nothing here is invented.
  */
 
-export const IMG_HEIGHT: Record<string, number> = {
-  "walk-airbyte-catalogue": 462,
-  "walk-airbyte-403": 462,
-  "walk-fivetran-agent": 659,
-  "walk-fivetran-gated": 659,
-  "walk-fivetran-sdk": 659,
-  "walk-dlthub-validate": 655,
-  "walk-dlthub-secret": 580,
-  "walk-ampersand-andi": 632,
-  "walk-ampersand-envs": 659,
-  "card-airbyte": 462,
-  "card-fivetran": 659,
-  "card-dlthub": 650,
-  "card-ampersand": 632,
-  "card-zylo": 750,
-  "card-zluri": 429,
-  "card-cloudeagle": 500
-};
+import imgMeta from "./analysis-img.json";
+
+/** Intrinsic sizes of every screenshot: w/h of the displayed crop, fw/fh of the full frame shown in the lightbox. */
+export const IMG: Record<string, { w: number; h: number; fw: number; fh: number }> = imgMeta;
 
 export const PAGE_TITLE = "Competitor analysis";
 export const PAGE_SUBTITLE = "Who builds integrations with AI today, who serves IT teams, and the gap that is left.";
@@ -40,27 +26,27 @@ export const WALK_STEPS: WalkStep[] = [
   {
     key: "walk-airbyte-catalogue", product: "Airbyte",
     caption: "Searching Calendly in the Sources catalogue: an official connector, plus a link to build your own.",
-    alt: "Airbyte Sources catalogue after searching for Calendly. It shows the Calendly connector, a tile reading Need to build your own source, and a Request a new connector tile.",
+    alt: "Airbyte Sources catalogue after searching for Calendly: the Calendly connector, and an outlined tile reading Need to build your own source.",
   },
   {
     key: "walk-airbyte-403", product: "Airbyte",
     caption: "The Connector Builder returned HTTP 403, so AI Assist was never reached.",
-    alt: "Airbyte Builder page showing the message Sorry, something went wrong. You don't have the right permissions to take this action. (HTTP 403).",
+    alt: "Airbyte Builder error dialog, outlined: Sorry, something went wrong. You don't have the right permissions to take this action. (HTTP 403).",
   },
   {
     key: "walk-fivetran-agent", product: "Fivetran",
     caption: "The AI Connector Agent's How it works: docs in, endpoints chosen, auth set, schema approved.",
-    alt: "Fivetran Browse our connectors page on Featured spotlight, showing the AI Connector Agent and a four-step How it works box.",
+    alt: "Fivetran Browse our connectors page on Featured spotlight, with the AI Connector Agent and its four-step How it works box outlined.",
   },
   {
     key: "walk-fivetran-gated", product: "Fivetran",
     caption: "Opening the agent led to Select a destination. The only destination was incomplete, so the flow stopped.",
-    alt: "Fivetran Select a destination page listing a single destination, Warehouse, with a Resume setup link.",
+    alt: "Fivetran Select a destination page listing a single destination, Warehouse, outlined, with a Resume setup link.",
   },
   {
     key: "walk-fivetran-sdk", product: "Fivetran",
     caption: "The Connector SDK guide: test locally against DuckDB, then deploy with fivetran deploy.",
-    alt: "Fivetran Connector SDK page with a setup guide on the right showing the local test output and the fivetran deploy command.",
+    alt: "Fivetran Connector SDK setup guide: a note that the local test writes a DuckDB file, then the fivetran deploy command, outlined.",
   },
   {
     key: "walk-dlthub-validate", product: "dltHub",
@@ -70,12 +56,12 @@ export const WALK_STEPS: WalkStep[] = [
   {
     key: "walk-dlthub-secret", product: "dltHub",
     caption: "Secret environment variables are masked and stay pending until an explicit Save.",
-    alt: "dltHub Environment variables settings with a new Secret row whose value is masked, and a Changes pending badge above the table.",
+    alt: "dltHub Environment variables settings with a new Secret row and an outlined Changes pending (1) badge above the table.",
   },
   {
     key: "walk-ampersand-andi", product: "Ampersand",
     caption: "Ask Andi opened on the free sign-up, but no connector was generated in this session.",
-    alt: "Ampersand Ask Andi page asking Which system do you want to integrate with, with a message box and suggested prompts.",
+    alt: "Ampersand Ask Andi page asking Which system do you want to integrate with, with the message box outlined and suggested prompts below.",
   },
   {
     key: "walk-ampersand-envs", product: "Ampersand",
@@ -106,7 +92,7 @@ export const COMPETITORS: Competitor[] = [
     product: "Connector Builder with AI Assistant (beta)", category: "ELT builder",
     stat: { value: "700+", label: "connectors in the catalogue" },
     imgKey: "card-airbyte", imgCaption: TRIAL_CAPTION,
-    imgAlt: "Airbyte Calendly source setup form with the Calendly setup guide beside it.",
+    imgAlt: "Airbyte Calendly source setup form: source name, OAuth authentication and an Authenticate button.",
     does: "Point the Builder at a source API, or paste a docs or OpenAPI URL, test the stream, and publish a connector your workspace can run.",
     who: "Data and analytics engineers who need a source missing from the catalogue. The buyer is a data or analytics leader, not an IT-admin or procurement buyer.",
     built: "The AI Assistant crawls the docs or OpenAPI spec and pre-fills auth, pagination, streams and incremental sync in a YAML manifest. A human reviews it, tests it in a Live Test panel, then publishes.",
@@ -117,7 +103,7 @@ export const COMPETITORS: Competitor[] = [
     product: "Connector SDK + AI tools", category: "ELT SDK",
     stat: { value: "700+", label: "managed connectors on the core platform" },
     imgKey: "card-fivetran", imgCaption: TRIAL_CAPTION,
-    imgAlt: "Fivetran Connector SDK setup page with data processing location options and a setup guide.",
+    imgAlt: "Fivetran Connector SDK page: a diagram of how the SDK runs your connector, then a two-step How it works.",
     does: "Build, test, evaluate and deploy a custom Python source connector in natural language, on Fivetran's managed runtime.",
     who: "Data engineers comfortable in a coding agent and the Python SDK. The buyer is a data platform leader already paying for managed ELT.",
     built: "Agent skills build, test, evaluate and deploy the connector. Credentials go in a separate terminal, not the chat, and a new connection starts paused until a human starts it.",
@@ -128,7 +114,7 @@ export const COMPETITORS: Competitor[] = [
     product: "AI Harness + REST API source", category: "ELT harness",
     stat: { value: "11,000+", label: "sources claimed in dltHub Context" },
     imgKey: "card-dlthub", imgCaption: TRIAL_CAPTION,
-    imgAlt: "dltHub Deployment settings showing No configuration found and No deployment found, each with the command dlthub deploy.",
+    imgAlt: "dltHub Deployment settings: the Configuration panel reads No configuration found and shows the command dlthub deploy.",
     does: "Teaches a coding agent to build a production-grade REST pipeline from API docs, with secrets kept out of chat and data validated before it is called done.",
     who: "Data engineers and technical analysts working in Cursor, Claude Code or Codex.",
     built: "Skills run in order, from /find-source to /validate-data. The first run is deliberately small: one endpoint, dev_mode and .add_limit(1).",
@@ -139,7 +125,7 @@ export const COMPETITORS: Competitor[] = [
     product: "Andi (beta) + integration infrastructure", category: "Embedded / agent integrations",
     stat: { value: "5", label: "primitives: Read, Subscribe, Search, Write, Proxy" },
     imgKey: "card-ampersand", imgCaption: TRIAL_CAPTION,
-    imgAlt: "Ampersand dashboard Integrations page with the prompt Time to deploy your first integration and a Salesforce demo video.",
+    imgAlt: "Ampersand dashboard Integrations page: Time to deploy your first integration, with a Salesforce demo video and a See quickstart button.",
     does: "Integration infrastructure with Andi, a beta AI agent that implements and maintains integrations against a deterministic harness rather than emitting one-off code.",
     who: "Engineers at B2B and AI-agent companies who must connect to each customer's Salesforce, NetSuite or similar. The buyer is a CTO or head of engineering, not an IT admin.",
     built: "Integrations are declared in amp.yaml and deployed with the amp CLI. The runtime handles auth, retries, backfills and monitoring, with separate dev and prod projects.",
@@ -150,7 +136,7 @@ export const COMPETITORS: Competitor[] = [
     product: "SaaS management for software and AI spend", category: "SaaS management",
     stat: { value: "61", label: "bespoke direct integrations (16 Sep 2026)" },
     imgKey: "card-zylo", imgCaption: PUBLIC_CAPTION,
-    imgAlt: "Zylo home page: Remove the Waste Hiding in Your Software, with a spend dashboard on a monitor.",
+    imgAlt: "Zylo home page headline: Remove the Waste Hiding in Your Software, with a Book a Demo button.",
     does: "An enterprise SaaS management platform for software and AI spend. Clarity AI (GA, October 2026) is agentic SaaS management, not a connector generator.",
     who: "IT, procurement, SAM and FinOps teams at mid-market and enterprise firms. The buyer is a CIO, CPO or head of SAM, the same buyer CloudEagle wants.",
     built: "61 bespoke direct integrations, plus Usage Connect and Zybrary (30,000+ apps) for the long tail through admin reports and S3. SSO is a usage proxy only, which Zylo says plainly.",
@@ -172,7 +158,7 @@ export const COMPETITORS: Competitor[] = [
     product: "SaaS management platform", category: "This assignment",
     stat: { value: "500+", label: "direct integrations (company blog, 8 Jul 2026)" },
     imgKey: "card-cloudeagle", imgCaption: PUBLIC_CAPTION,
-    imgAlt: "CloudEagle.ai home page: One Command Center for SaaS, AI, and Identity Governance.",
+    imgAlt: "CloudEagle.ai home page headline: One Command Center for SaaS, AI, and Identity Governance, with a Book a Demo form.",
     does: "A SaaS management platform. Its connectors log into each app and pull users, usage and licence data so IT and procurement can see the estate, cut unused seats and renew with confidence.",
     who: "IT and procurement teams who need to see the SaaS estate, cut unused seats and renew with confidence.",
     built: "500+ direct integrations across identity, security, finance, HR, DevOps and AI, with custom integrations where a tool is not covered.",
@@ -186,7 +172,7 @@ export const GAP_STATEMENT = "Nobody offers an AI builder made for IT admins tha
 
 export const MATRIX_COLS = ["Airbyte", "Fivetran", "dltHub", "Ampersand", "Zylo", "Zluri"] as const;
 export const MATRIX_ROWS: { label: string; cells: { v: string; yes?: boolean }[] }[] = [
-  { label: "AI docs-to-connector, public", cells: [{ v: "Yes (beta)", yes: true }, { v: "Yes (dev plugins)", yes: true }, { v: "Yes", yes: true }, { v: "Partial (beta)" }, { v: "None found" }, { v: "None found" }] },
+  { label: "AI docs-to-connector, public", cells: [{ v: "Yes (beta)", yes: true }, { v: "Yes (plugins)", yes: true }, { v: "Yes", yes: true }, { v: "Partial (beta)" }, { v: "None found" }, { v: "None found" }] },
   { label: "Users, usage and licences", cells: [{ v: "No" }, { v: "No" }, { v: "No" }, { v: "No" }, { v: "Yes (61 APIs)", yes: true }, { v: "Yes (~300)", yes: true }] },
   { label: "IT-admin UI", cells: [{ v: "Low-code" }, { v: "Coding agent" }, { v: "Coding agent" }, { v: "Engineers" }, { v: "Yes", yes: true }, { v: "Yes", yes: true }] },
 ];

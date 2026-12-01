@@ -2,6 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { SHOW_FULL_SITE, VISIBLE_ROUTES } from "@/lib/site-flags";
+import { rememberDeepLink } from "@/lib/deep-link";
 
 /**
  * On any document open or refresh, land on the first page at the top.
@@ -46,6 +47,7 @@ export default function OpenAtTop() {
     const path = window.location.pathname;
     const offHome = path !== "/" && path !== "";
     if (offHome) {
+      rememberDeepLink(path, window.location.hash);
       window.location.replace("/");
       return;
     }
@@ -79,19 +81,33 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   var path = location.pathname;
   var redirectHidden = ${SHOW_FULL_SITE ? "false" : "true"};
   var visible = ${JSON.stringify(VISIBLE_ROUTES)};
-  if (redirectHidden && path !== '/' && path !== '') {
-    if (visible.indexOf(path) === -1) {
-      // Hidden section route: go straight to the Overview and stay there.
-      try { sessionStorage.setItem('ce-redirected', '1'); } catch (e) {}
-      location.replace('/start');
-      return;
-    }
-    if (path !== '/start') { location.replace('/'); return; }
-    var came = false;
-    try { came = sessionStorage.getItem('ce-redirected') === '1'; sessionStorage.removeItem('ce-redirected'); } catch (e) {}
-    if (came) { window.__ceRedirected = true; return; }
+  if (redirectHidden && path !== '/' && path !== '' && visible.indexOf(path) === -1) {
+    // Hidden section route: go straight to the Overview and stay there.
+    try { sessionStorage.setItem('ce-redirected', '1'); } catch (e) {}
+    location.replace('/start');
+    return;
   }
-  if (path !== '/' && path !== '') { location.replace('/'); return; }
+  if (path !== '/' && path !== '') {
+    var came = false;
+    if (path === '/start') {
+      try { came = sessionStorage.getItem('ce-redirected') === '1'; sessionStorage.removeItem('ce-redirected'); } catch (e) {}
+    }
+    if (came) { window.__ceRedirected = true; return; }
+    // A visible page opened directly: show the intro first, but remember where the visitor was going.
+    if (visible.indexOf(path) !== -1) {
+      try {
+        sessionStorage.setItem('ce-next', path + (/^#[A-Za-z0-9_-]{1,64}$/.test(location.hash) ? location.hash : ''));
+        sessionStorage.setItem('ce-next-fresh', '1');
+      } catch (e) {}
+    }
+    location.replace('/');
+    return;
+  }
+  // On the intro: keep a deep link only when this load is the bounce itself, so a plain refresh of / forgets it.
+  try {
+    if (sessionStorage.getItem('ce-next-fresh') === '1') sessionStorage.removeItem('ce-next-fresh');
+    else sessionStorage.removeItem('ce-next');
+  } catch (e) {}
   if (location.hash || location.search) { history.replaceState(null, '', '/'); }
   window.scrollTo(0, 0);
 })();

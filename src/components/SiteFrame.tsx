@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
-import { focusAssignmentOverview, isIntroDismissed, jumpToSite } from "@/lib/jump-to-site";
+import { focusAssignmentOverview, focusDeepLinkPage, isIntroDismissed, jumpToSite } from "@/lib/jump-to-site";
 import IntroScreen from "./IntroScreen";
 import Shell from "./Shell";
 import { useTourOptional } from "./Tour";
@@ -27,6 +27,12 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     if (pathname === "/start") {
       const fromIntro = focusAssignmentOverview();
       if (fromIntro || isIntroDismissed()) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (!isHome) {
+      // Arrived from the intro by a deep link to another visible page (e.g. /competitor-analysis#zluri).
+      focusDeepLinkPage();
       return;
     }
 

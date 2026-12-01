@@ -1,0 +1,98 @@
+{
+ "walk-airbyte-catalogue": {
+  "w": 850,
+  "h": 411,
+  "fw": 1920,
+  "fh": 740
+ },
+ "walk-airbyte-403": {
+  "w": 750,
+  "h": 300,
+  "fw": 1920,
+  "fh": 740
+ },
+ "walk-fivetran-agent": {
+  "w": 780,
+  "h": 485,
+  "fw": 1920,
+  "fh": 1054
+ },
+ "walk-fivetran-gated": {
+  "w": 1080,
+  "h": 347,
+  "fw": 1920,
+  "fh": 1054
+ },
+ "walk-fivetran-sdk": {
+  "w": 810,
+  "h": 455,
+  "fw": 1920,
+  "fh": 1054
+ },
+ "walk-dlthub-validate": {
+  "w": 680,
+  "h": 390,
+  "fw": 1280,
+  "fh": 699
+ },
+ "walk-dlthub-secret": {
+  "w": 870,
+  "h": 192,
+  "fw": 1280,
+  "fh": 619
+ },
+ "walk-ampersand-andi": {
+  "w": 820,
+  "h": 620,
+  "fw": 1920,
+  "fh": 1012
+ },
+ "walk-ampersand-envs": {
+  "w": 760,
+  "h": 320,
+  "fw": 1920,
+  "fh": 1054
+ },
+ "card-airbyte": {
+  "w": 825,
+  "h": 580,
+  "fw": 1920,
+  "fh": 740
+ },
+ "card-fivetran": {
+  "w": 715,
+  "h": 500,
+  "fw": 1920,
+  "fh": 1054
+ },
+ "card-dlthub": {
+  "w": 667,
+  "h": 462,
+  "fw": 1920,
+  "fh": 1040
+ },
+ "card-ampersand": {
+  "w": 715,
+  "h": 510,
+  "fw": 1920,
+  "fh": 1012
+ },
+ "card-zylo": {
+  "w": 1500,
+  "h": 1040,
+  "fw": 1920,
+  "fh": 1200
+ },
+ "card-zluri": {
+  "w": 1600,
+  "h": 677,
+  "fw": 1920,
+  "fh": 687
+ },
+ "card-cloudeagle": {
+  "w": 1380,
+  "h": 980,
+  "fw": 1920,
+  "fh": 800
+ }
+}

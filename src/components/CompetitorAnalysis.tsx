@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { Route, Target, Users, type LucideIcon } from "lucide-react";
+import ChipRow from "./ChipRow";
+import ZoomShot from "./ZoomShot";
 import {
   COMPETITORS,
   FACTS_NOTE,
   GAP_CLOSING,
   GAP_POINTS,
   GAP_STATEMENT,
-  IMG_HEIGHT,
+  IMG,
   MATRIX_COLS,
   MATRIX_ROWS,
   PAGE_SUBTITLE,
@@ -19,25 +21,8 @@ import {
 
 const STROKE = 1.75;
 
-/** Responsive WebP: 640w and 1200w, lazy-loaded, intrinsic size set so nothing shifts. */
-function Shot({ k, alt, sizes }: { k: string; alt: string; sizes: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/analysis/${k}-1200.webp`}
-      srcSet={`/analysis/${k}-640.webp 640w, /analysis/${k}-1200.webp 1200w`}
-      sizes={sizes}
-      width={1200}
-      height={IMG_HEIGHT[k]}
-      loading="lazy"
-      decoding="async"
-      alt={alt}
-    />
-  );
-}
-
-const SECTION_SIZES = "(min-width: 1024px) 684px, (min-width: 768px) 600px, calc(100vw - 150px)";
-const CARD_SIZES = "(min-width: 1024px) 684px, (min-width: 768px) 600px, calc(100vw - 150px)";
+const SECTION_SIZES = "(min-width: 1280px) 720px, (min-width: 1024px) 640px, (min-width: 768px) 600px, calc(100vw - 100px)";
+const CARD_SIZES = SECTION_SIZES;
 
 function Section({
   id, badge, Icon, title, subtitle, last, tour, children,
@@ -67,26 +52,20 @@ function Walkthrough() {
     <>
       <p className="ca-note">{WALK_NOTE}</p>
       <ol className="ca-steps">
-        {WALK_STEPS.map((s, i) => {
-          const full = `/analysis/${s.key}-1200.webp`;
-          return (
-            <li key={s.key} className="ca-step">
-              <figure>
-                <a className="ca-shot" href={full} target="_blank" rel="noopener noreferrer">
-                  <Shot k={s.key} alt={s.alt} sizes={SECTION_SIZES} />
-                  <span className="sr-only"> (opens the screenshot in a new tab)</span>
-                </a>
-                <figcaption>
-                  <span className="ca-step-meta">
-                    <span className="ca-step-n">Step {i + 1}</span>
-                    <span className="ca-tag">{s.product}</span>
-                  </span>
-                  <span className="ca-cap">{s.caption}</span>
-                </figcaption>
-              </figure>
-            </li>
-          );
-        })}
+        {WALK_STEPS.map((s, i) => (
+          <li key={s.key} className="ca-step">
+            <figure>
+              <ZoomShot k={s.key} alt={s.alt} caption={`Step ${i + 1} · ${s.product}: ${s.caption}`} sizes={SECTION_SIZES} className="ca-shot" {...IMG[s.key]} />
+              <figcaption>
+                <span className="ca-step-meta">
+                  <span className="ca-step-n">Step {i + 1}</span>
+                  <span className="ca-tag">{s.product}</span>
+                </span>
+                <span className="ca-cap">{s.caption}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
       </ol>
     </>
   );
@@ -101,11 +80,11 @@ function Card({ c }: { c: Competitor }) {
   ];
   return (
     <li>
-      <article id={`comp-${c.id}`} className="ca-card scroll-mt-24" aria-labelledby={`comp-${c.id}-h`}>
+      <article id={c.id} className="ca-card scroll-mt-24" aria-labelledby={`${c.id}-h`}>
         <header className="ca-card-head">
           <div className="ca-card-id">
             <span className="ca-card-cat">{c.category}</span>
-            <h3 id={`comp-${c.id}-h`}>{c.name}</h3>
+            <h3 id={`${c.id}-h`}>{c.name}</h3>
             <p className="ca-card-product">{c.product}</p>
           </div>
           <p className="ca-stat">
@@ -114,7 +93,7 @@ function Card({ c }: { c: Competitor }) {
           </p>
         </header>
         <figure className="ca-card-fig">
-          <Shot k={c.imgKey} alt={c.imgAlt} sizes={CARD_SIZES} />
+          <ZoomShot k={c.imgKey} alt={c.imgAlt} caption={`${c.name}: ${c.imgCaption}`} sizes={CARD_SIZES} className="ca-card-shot" {...IMG[c.imgKey]} />
           <figcaption>{c.imgCaption}</figcaption>
         </figure>
         <dl className="ca-facts">
@@ -134,13 +113,13 @@ function Competitors() {
   return (
     <>
       <nav className="ca-jump" aria-label="Jump to a product">
-        <ul className="ca-chips">
+        <ChipRow>
           {COMPETITORS.map((c) => (
             <li key={c.id}>
-              <a className="ca-chip" href={`#comp-${c.id}`}>{c.chip}</a>
+              <a className="ca-chip" href={`#${c.id}`}>{c.chip}</a>
             </li>
           ))}
-        </ul>
+        </ChipRow>
       </nav>
       <ul className="ca-cards">
         {COMPETITORS.map((c) => <Card key={c.id} c={c} />)}
@@ -180,18 +159,21 @@ function Gap() {
         </table>
       </div>
 
-      <ul className="ca-points">
+      <ol className="ca-findings" aria-label="Findings">
         {GAP_POINTS.map((p) => (
-          <li key={p.lead} className="ca-point">
-            <strong>{p.lead}</strong>
-            <p>{p.body}</p>
+          <li key={p.lead} className="ca-finding">
+            <span className="ca-finding-n" aria-hidden="true" />
+            <div>
+              <h3>{p.lead}</h3>
+              <p>{p.body}</p>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
 
       <p className="overview-takeaway ca-closing">
         <span className="overview-kicker">The whitespace</span>
-        <span className="overview-takeaway-text">{GAP_CLOSING.replace(/^That is the whitespace: /, "")}</span>
+        <span className="overview-takeaway-text">{GAP_CLOSING.replace(/^That is the whitespace: a/, "A")}</span>
       </p>
     </>
   );
