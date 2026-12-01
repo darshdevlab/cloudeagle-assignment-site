@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { sections } from "@/lib/nav";
-import Lockup from "./Lockup";
+import { visibleSections } from "@/lib/nav";
+import SidebarProfile from "./SidebarProfile";
 
 export default function Sidebar({ pathname }: { pathname: string }) {
+  const items = visibleSections();
   return (
     <div className="flex min-h-full flex-col border-r border-rule bg-surface px-5 pb-6 pt-6 text-ink">
-      <Lockup />
-      <p className="mt-4 font-mono text-[12px] font-medium uppercase leading-snug tracking-[0.08em] text-muted">CloudEagle · Senior PM assignment</p>
-      <p className="mt-2 text-[14px] leading-5 text-ink">AI-Generated Integration Builder</p>
+      <SidebarProfile />
 
       <nav aria-label="Sections" data-tour="sidebar" className="mt-8 flex-1">
         <ol className="space-y-0.5">
-          {sections.map((s) => {
+          {items.map((s) => {
             const inSection = s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);
             const isPage = pathname === s.href;
             return (
@@ -42,10 +41,6 @@ export default function Sidebar({ pathname }: { pathname: string }) {
           })}
         </ol>
       </nav>
-
-      <p className="mt-8 border-t border-rule pt-4 text-[12.5px] leading-relaxed text-muted">
-        I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST).
-      </p>
     </div>
   );
 }

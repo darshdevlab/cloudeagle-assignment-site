@@ -1,12 +1,10 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { sections, readingOrder } from "@/lib/nav";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
-import { brandMark } from "@/lib/brand-mark";
+import HiddenRouteGuard from "./HiddenRouteGuard";
 import { useTourOptional } from "./Tour";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -14,8 +12,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const section = sections.find((s) => (s.href === "/" ? pathname === "/" : pathname.startsWith(s.href))) ?? sections[0];
-  const page = readingOrder.find((r) => r.href === pathname);
   const tour = useTourOptional();
   const needsDrawer = tour?.needsDrawer ?? false;
   const tourActive = tour?.active ?? false;
@@ -49,41 +45,23 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div id="site" tabIndex={-1} className="mx-auto max-w-[1760px] outline-none lg:flex">
+      <HiddenRouteGuard />
       {/* Desktop sidebar */}
       <aside className="hidden lg:block lg:w-[var(--sidebar-w)] lg:shrink-0" aria-label="Site">
-        <div className="sticky top-0 h-dvh overflow-y-auto bg-surface">
+        <div className="ce-scroll sticky top-0 h-dvh overflow-y-auto bg-surface">
           <Sidebar pathname={pathname} />
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
-        {/* Top bar: mobile = menu + title; desktop = breadcrumb */}
+        {/* Top bar: height kept as breathing space. Title removed; menu + theme toggle stay. */}
         <header className="sticky top-0 z-30 border-b border-rule bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
           <div className="flex h-[var(--topbar-h)] items-center px-3 sm:px-5 lg:px-10">
             <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="drawer"
               className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk lg:hidden">
               <Menu size={20} aria-hidden /><span className="sr-only">Open contents</span>
             </button>
-            <Link href="/" className="ml-1.5 mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden" aria-label="Home">
-              {/* 24–32px: monogram only. Never shrink the full wordmark. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={brandMark.monogram.src} alt="" width={brandMark.monogram.width} height={brandMark.monogram.height} className="mark-on-light h-8 w-8" style={{ width: brandMark.monogram.width, height: brandMark.monogram.height }} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={brandMark.monogram.darkSrc} alt="" width={brandMark.monogram.width} height={brandMark.monogram.height} className="mark-on-dark h-8 w-8" style={{ width: brandMark.monogram.width, height: brandMark.monogram.height }} />
-            </Link>
-            <nav aria-label="Breadcrumb" className="min-w-0 flex-1 lg:ml-0">
-              <ol className="flex min-w-0 items-center gap-2 text-[14px]">
-                <li className="num shrink-0 text-ink-3">{section.n}</li>
-                <li className="hidden shrink-0 text-ink-2 sm:block">
-                  <Link href={section.href} className="inline-flex min-h-11 items-center hover:text-ink hover:underline underline-offset-4">{section.short}</Link>
-                </li>
-                {page && page.href !== section.href && (<>
-                  <li aria-hidden className="hidden text-rule-strong sm:block">/</li>
-                  <li className="truncate font-medium text-ink" aria-current="page">{page.title}</li>
-                </>)}
-                {(!page || page.href === section.href) && <li className="truncate font-medium text-ink sm:hidden">{section.short}</li>}
-              </ol>
-            </nav>
+            <div className="min-w-0 flex-1" aria-hidden="true" />
             <div className="ml-2 shrink-0">
               <ThemeToggle />
             </div>
@@ -105,7 +83,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 <X size={18} aria-hidden />Close
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto"><Sidebar pathname={pathname} /></div>
+            <div className="ce-scroll min-h-0 flex-1 overflow-y-auto"><Sidebar pathname={pathname} /></div>
           </div>
         </div>
       )}

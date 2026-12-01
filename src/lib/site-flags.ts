@@ -1,0 +1,16 @@
+/**
+ * Single switch for whether the full assignment site is visible.
+ * false: only the Assignment Overview (/start) appears in the nav;
+ * every other section route is hidden (not deleted) and redirects to /start.
+ * / stays reachable so the opening screen and intro-to-Overview click still work.
+ * Flip to true to restore every section, route and nav item.
+ */
+export const SHOW_FULL_SITE = false;
+
+export const OVERVIEW_HREF = "/start";
+
+export function isHiddenRoute(pathname: string): boolean {
+  if (SHOW_FULL_SITE) return false;
+  const path = pathname.split("#")[0] || "/";
+  return path !== "/" && path !== OVERVIEW_HREF;
+}

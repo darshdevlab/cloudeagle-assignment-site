@@ -1,3 +1,5 @@
+import { SHOW_FULL_SITE } from "@/lib/site-flags";
+
 export type Status = "ready" | "draft" | "pending";
 export type NavItem = { title: string; href: string; status?: Status };
 export type NavSection = { n: string; title: string; short: string; href: string; status: Status; children?: NavItem[]; blurb: string };
@@ -20,8 +22,8 @@ export const statusLabel: Record<Status, string> = { ready: "Ready", draft: "Dra
 
 export const sections: NavSection[] = [
   { n: "01", title: "About me", short: "About me", href: "/", status: "ready", blurb: "Who I am, what I have done, and how to reach me." },
-  { n: "02", title: "Start here", short: "Start here", href: "/start", status: "draft", blurb: "Executive summary: the problem, the answer, and how to read this site.",
-    children: [ { title: "The answer in one page", href: "/start#answer" }, { title: "How this site is organised", href: "/start#map" } ] },
+  { n: "02", title: "Assignment Overview", short: "Overview", href: "/start", status: "draft", blurb: "The CloudEagle brief, point by point, and what we understood.",
+    children: [ { title: "Introduction", href: "/start#introduction" }, { title: "Generate the integration code", href: "/start#details" }, { title: "How this will look", href: "/start#figma" }, { title: "Safeguards", href: "/start#safeguards" }, { title: "Prototype and model", href: "/start#prototype" } ] },
   { n: "03", title: "Competitor analysis and teardown", short: "Competitors", href: "/competitors", status: "ready", blurb: "Six hands-on teardowns, three adjacent tools, a comparison table and the gaps no one fills.",
     children: [
       { title: "Competitor index", href: "/competitors" },
@@ -64,3 +66,11 @@ export const SCORE_DIMS = [
   "Human review / promotion gate",
   "Self-serve to try",
 ];
+
+/** Sections shown in the sidebar. Hidden items are not deleted. */
+export function visibleSections(): NavSection[] {
+  if (SHOW_FULL_SITE) return sections;
+  return sections
+    .filter((s) => s.href === "/start")
+    .map((s) => ({ ...s, children: undefined }));
+}
