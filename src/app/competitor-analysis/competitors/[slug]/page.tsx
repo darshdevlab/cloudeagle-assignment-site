@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageFrame } from "@/components/Page";
-import { Card, ProductChips, ViewHeader, ViewPager } from "@/components/CompetitorAnalysis";
+import { Card, ViewHeader, ViewPager } from "@/components/CompetitorAnalysis";
 import { COMPETITORS } from "@/lib/competitor-analysis";
 import { CA_COMPETITORS_HREF, caProductHref } from "@/lib/site-flags";
 
@@ -23,8 +23,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ slu
   if (!c) notFound();
   return (
     <PageFrame href={caProductHref(c.id)} showPrevNext={false}
-      header={<ViewHeader n="2.2" section="Competitor by competitor" title={c.name} subtitle={c.product} />}>
-      <ProductChips current={c.id} />
+      header={<ViewHeader n="2.2" section="Competitor by competitor" title={c.name} />}>
       <Card c={c} />
       <p className="ca-note ca-foot">
         <Link className="ca-back" href={CA_COMPETITORS_HREF}>All competitors</Link>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import ChipRow from "./ChipRow";
 import ZoomShot from "./ZoomShot";
 import {
   COMPETITORS,
@@ -57,7 +56,7 @@ export function ViewPager({ href }: { href: string }) {
 }
 
 /** Page title and subtitle in the Overview's style. The section number is printed once, in the kicker. */
-export function ViewHeader({ n, section, title, subtitle }: { n?: string; section?: string; title: string; subtitle: string }) {
+export function ViewHeader({ n, section, title, subtitle }: { n?: string; section?: string; title: string; subtitle?: string }) {
   return (
     <header className="overview-header ca-header">
       {n && (
@@ -67,7 +66,7 @@ export function ViewHeader({ n, section, title, subtitle }: { n?: string; sectio
         </p>
       )}
       <h1 className="display">{title}</h1>
-      <p className="overview-subtitle ca-lede">{subtitle}</p>
+      {subtitle && <p className="overview-subtitle ca-lede">{subtitle}</p>}
     </header>
   );
 }
@@ -131,28 +130,13 @@ export function Card({ c }: { c: Competitor }) {
   );
 }
 
-/** Product switcher on a product view: the current product is marked. */
-export function ProductChips({ current }: { current: string }) {
-  return (
-    <nav className="ca-jump" aria-label="Switch product">
-      <ChipRow>
-        {COMPETITORS.map((c) => (
-          <li key={c.id}>
-            <Link className="ca-chip" href={caProductHref(c.id)} aria-current={c.id === current ? "page" : undefined}>{c.chip}</Link>
-          </li>
-        ))}
-      </ChipRow>
-    </nav>
-  );
-}
-
 /** The 2.2 index: one tile per product, each opening its own view. */
 export function ProductTiles() {
   return (
     <>
       <ul className="ca-tiles ca-tiles-products">
         {COMPETITORS.map((c) => (
-          <li key={c.id}>
+          <li key={c.id} className={c.id === "cloudeagle" ? "ca-tile-us" : undefined}>
             <Link href={caProductHref(c.id)} className="ca-tile">
               <span className="ca-card-cat">{c.category}</span>
               <span className="ca-tile-title">{c.name}</span>

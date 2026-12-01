@@ -81,11 +81,11 @@ export type OverviewPoint = {
  * CloudEagle's own wording from the brief document, verbatim.
  */
 export const OVERVIEW_POINTS: OverviewPoint[] = [
-  { id: "introduction", n: "01", title: "Introduction", kind: "intro", subtitle: "CloudEagle wants an AI-native way to integrate any SaaS app." },
-  { id: "platform", n: "02", title: "AI-native integration platform", kind: "platform", subtitle: "Not generic integration code, but a platform." },
-  { id: "deliverables", n: "03", title: "Deliverables", kind: "deliverables", subtitle: "Three things CloudEagle asked for, and what I will build for each." },
-  { id: "safeguards", n: "04", title: "Safeguards", kind: "safeguards", extra: true },
-  { id: "prototype", n: "05", title: "Prototype and model", kind: "prototype", extra: true },
+  { id: "introduction", n: "1.1", title: "Introduction", kind: "intro", subtitle: "CloudEagle wants an AI-native way to integrate any SaaS app." },
+  { id: "platform", n: "1.2", title: "AI-native integration platform", kind: "platform", subtitle: "Not generic integration code, but a platform." },
+  { id: "deliverables", n: "1.3", title: "Deliverables", kind: "deliverables", subtitle: "Three things CloudEagle asked for, and what I will build for each." },
+  { id: "safeguards", n: "1.4", title: "Safeguards", kind: "safeguards", extra: true },
+  { id: "prototype", n: "1.5", title: "Prototype and model", kind: "prototype", extra: true },
 ];
 
 export const UNDERSTOOD_INTRO =
@@ -97,14 +97,14 @@ export const UNDERSTOOD_PLATFORM =
 export const DELIVERABLES = [
   {
     id: "deliverable-figma",
-    n: "3.1",
+    n: "1.3.1",
     title: "Figma design",
     understood: "How the front end will look. I will design the complete front-end screens in Figma, plus the user flows behind the application.",
     brief: "Can you generate the figma on how this will look?",
   },
   {
     id: "deliverable-safeguards",
-    n: "3.2",
+    n: "1.3.2",
     title: "Safeguards",
     understood:
       "The customer shares their app's API and access, and we integrate it into CloudEagle's platform. Because the AI generates integration code from the customer's input, the customer is effectively acting as a developer. So the safeguards are: run the generated code in a sandbox first, let the admin review and approve it, then run it on production data, with read-only access.",
@@ -113,7 +113,7 @@ export const DELIVERABLES = [
   },
   {
     id: "deliverable-prototype",
-    n: "3.3",
+    n: "1.3.3",
     title: "Prototype and AI model",
     understood:
       "A working prototype using Calendly as the example, hosted on a free-tier cloud service so reviewers can use it directly. It will also cover which AI model we use and why, how the models are orchestrated, and the agentic framework behind it.",

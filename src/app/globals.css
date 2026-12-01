@@ -1643,3 +1643,20 @@ aside .sidebar-col {
 .ca-tile-stat .ca-stat-v { font-size: 1.6rem; }
 .ca-tile-go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 0.6rem; font-size: 14px; font-weight: 600; color: var(--link); }
 .ca-header { max-width: 56rem; margin-bottom: 1.75rem; }
+
+/* "Us" tile in the 2.2 grid: full width, on the callout surface with a marigold border. */
+.ca-tiles-products > .ca-tile-us { grid-column: 1 / -1; }
+.ca-tile-us .ca-tile {
+  background: var(--surface-tint);
+  border-color: var(--primary);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center;
+  padding: 1.4rem 1.6rem;
+}
+.ca-tile-us .ca-tile > * { grid-column: 1; }
+.ca-tile-us .ca-tile .ca-tile-stat { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; text-align: right; }
+.ca-tile-us .ca-tile .ca-tile-go { grid-column: 1; }
+.ca-tile-us .ca-tile-title { font-size: 1.6rem; }
+@media (max-width: 639px) {
+  .ca-tile-us .ca-tile { display: flex; }
+  .ca-tile-us .ca-tile .ca-tile-stat { text-align: left; margin-top: 0.4rem; }
+}

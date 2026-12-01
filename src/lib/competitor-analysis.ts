@@ -51,7 +51,7 @@ export const WALK_STEPS: WalkStep[] = [
   {
     key: "walk-dlthub-validate", product: "dltHub",
     caption: "dltHub's validate-data checklist: a run without errors is not enough.",
-    alt: "dltHub documentation for the validate-data step, with a five-question table of what to check after a pipeline run.",
+    alt: "dltHub documentation for the validate-data step, with the start of a table of what to check after a pipeline run (the first two of its five questions are shown).",
   },
   {
     key: "walk-dlthub-secret", product: "dltHub",
