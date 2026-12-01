@@ -42,9 +42,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }, [open, tourActive]);
 
   return (
-    <div className="mx-auto max-w-[1760px] lg:flex">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
-
+    <div id="site" tabIndex={-1} className="mx-auto max-w-[1760px] outline-none lg:flex">
       {/* Desktop sidebar */}
       <aside className="hidden lg:block lg:w-[var(--sidebar-w)] lg:shrink-0" aria-label="Site">
         <div className="sticky top-0 h-dvh overflow-y-auto bg-surface">

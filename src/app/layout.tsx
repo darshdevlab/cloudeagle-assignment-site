@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Shell from "@/components/Shell";
+import SiteFrame from "@/components/SiteFrame";
 import { TourProvider } from "@/components/Tour";
 import OpenAtTop, { OPEN_AT_TOP_SCRIPT } from "@/components/OpenAtTop";
 import { THEME_SCRIPT } from "@/lib/theme-script";
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <OpenAtTop />
         <TourProvider>
-          <Shell>{children}</Shell>
+          <SiteFrame>{children}</SiteFrame>
         </TourProvider>
       </body>
     </html>

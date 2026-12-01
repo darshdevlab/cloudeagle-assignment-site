@@ -35,29 +35,17 @@ export default function AboutMe() {
   return (
     <div className="px-6 pb-12 pt-8 lg:px-0 lg:pb-14 lg:pl-16 lg:pr-8 lg:pt-[72px]">
       <div className="w-full max-w-[960px]">
-        {/* Row 1: photo + identity */}
-        <div className="flex items-start gap-5 lg:grid lg:grid-cols-12 lg:gap-8 lg:gap-y-0">
-          <div className="shrink-0 lg:col-span-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/about/darsh-dave.png"
-              alt="Photograph of Darsh Dave"
-              width={254}
-              height={256}
-              className="h-24 w-24 rounded-full bg-bg object-cover p-1 ring-1 ring-primary lg:h-[112px] lg:w-[112px]"
-            />
-          </div>
-          <div className="min-w-0 lg:col-span-10">
-            <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
-              About me
-            </p>
-            <h1 className="mt-3 font-serif text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
-              AI Product Manager
-            </h1>
-            <p className="mt-2 font-sans text-[18px] font-semibold leading-7 text-ink lg:mt-2 lg:text-[20px] lg:leading-7">
-              Darsh Dave
-            </p>
-          </div>
+        {/* Identity — photo and name open the site on the intro screen above this shell */}
+        <div>
+          <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
+            About me
+          </p>
+          <h2 className="mt-3 font-serif text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-ink lg:mt-3 lg:text-[64px] lg:leading-[68px]">
+            AI Product Manager
+          </h2>
+          <p className="mt-2 font-sans text-[18px] font-semibold leading-7 text-ink lg:mt-2 lg:text-[20px] lg:leading-7">
+            Darsh Dave
+          </p>
         </div>
 
         {/* Row 2: summary + tour + contact */}
