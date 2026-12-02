@@ -278,13 +278,13 @@ function dropAsidesAndPaths(s: string) {
     return "";
   });
   t = t.replace(/:\s*\./g, ".");
-  t = t.replace(/[ \t]{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/\s+—/g, " —").trim();
+  t = t.replace(/[ \t]{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/\s+\u2014/g, " \u2014").trim();
   return t;
 }
 
 function cutToWords(sentence: string, max: number) {
   if (wordCount(sentence) <= max) return sentence.trim();
-  const clauses = sentence.split(/(?<=[;:—.–])\s+/);
+  const clauses = sentence.split(/(?<=[;:\u2014.\u2013])\s+/);
   let acc = "";
   let n = 0;
   const take = (piece: string) => {
@@ -384,7 +384,7 @@ function compactItem(rawItem: string): { visible: string; rest: string } {
     }
     break;
   }
-  const visible = boldAction(picked.join(" ").replace(/\s*[—–-]\s*$/, ""));
+  const visible = boldAction(picked.join(" ").replace(/\s*[\u2014\u2013-]\s*$/, ""));
   return { visible, rest: remainderText(original, picked.join(" ")) };
 }
 
@@ -409,7 +409,7 @@ function remainderText(original: string, visiblePlain: string) {
     if (!cleaned) continue;
     if (used.includes(cleaned) || usedStr.includes(wordList(cleaned).join(" ").toLowerCase())) continue;
     if (cleaned.startsWith(used)) {
-      const tail = cleaned.slice(used.length).replace(/^[\s.,;:—–-]+/, "").trim();
+      const tail = cleaned.slice(used.length).replace(/^[\s.,;:\u2014\u2013-]+/, "").trim();
       if (tail) leftover.push(tail);
       continue;
     }
@@ -676,7 +676,7 @@ export function comparison() {
 
 export type ScoreCell = { label: string; status?: "Yes" | "No" | "Partial" | "n/a"; rest: string };
 
-/** 5–6 key dimensions for a competitor, using only comparison-table wording. */
+/** 5 to 6 key dimensions for a competitor, using only comparison-table wording. */
 export function scorecard(slug: string): ScoreCell[] {
   const { rows } = comparison();
   const i = comparisonIndex[slug];

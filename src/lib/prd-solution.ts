@@ -1,10 +1,10 @@
 /**
  * PRD section 4 (Solution). Copy follows the FigJam mermaid in
- * /workspace/cloudeagle/figjam/subflows (4.1–4.6) and the 4.0 overview brief.
+ * /workspace/cloudeagle/figjam/subflows (4.1 to 4.6) and the 4.0 overview brief.
  * Agent roles, model families and access come from the Nest roster and HLD.
  * Human review is optional and configurable. Diagrams live at
  * /prd/flows/4-0.png through 4-6.png.
- * 4-0.png is the existing FigJam overview; 4-1.png–4-6.png are attached later.
+ * 4-0.png is the existing FigJam overview; 4-1.png to 4-6.png are attached later.
  */
 
 export const FIGJAM_BOARD_URL = "https://www.figma.com/board/2x6AGIHovsYTRY3uf4Zmjz";
@@ -440,14 +440,14 @@ export const BRAINSTORM_OPTIONS: BrainstormOption[] = [
     title: "One LLM call that writes the code",
     what: "Paste a docs URL and one model returns a structured connector spec plus a client: auth, users and usage, pagination, errors and logging. A person reviews the diff, then the package runs in a sandbox. That was the shape of the first prototype sketch in the plan: one generator, a review, a sandbox, no production calls.",
     pros: "It is the shortest path to a working package, and the codegen idea is already proven in ELT and iPaaS, so the assignment is not science fiction.",
-    cons: "A single model’s opinion is not a gate. Nest’s rule is that models propose and deterministic code decides (schema, tests, GET-only, no secrets, canary). The Developer, Tester and QA sit on three different model families on purpose, so one model’s blind spot is not repeated. API docs are untrusted input; a tool-less Doc Reader and a typed spec exist so raw docs do not flow into a code-writing model that also has tools. One call also cannot run the test-and-fix loop (up to three Developer–Tester tries) or the automatic gates.",
+    cons: "A single model’s opinion is not a gate. Nest’s rule is that models propose and deterministic code decides (schema, tests, GET-only, no secrets, canary). The Developer, Tester and QA sit on three different model families on purpose, so one model’s blind spot is not repeated. API docs are untrusted input; a tool-less Doc Reader and a typed spec exist so raw docs do not flow into a code-writing model that also has tools. One call also cannot run the test-and-fix loop (up to three Developer to Tester tries) or the automatic gates.",
   },
   {
     n: "C",
     title: "An agentic build, tested in a sandbox",
     what: "An Orchestrator runs specialised agents (Doc Reader, Architect, Developer, Tester, QA, DevOps, Monitor). Every tool call goes through a Tool Gateway that holds credentials. Generated code runs in a Vercel Sandbox that is GET-only and egress-allowlisted. Automatic, deterministic gates decide; human review is optional and configurable. Production sync is monitored, with rollback and a kill switch.",
     pros: "This is the admin path the market does not package today: sandbox, automatic checks, optional human review, production, kill switch and audit. No credential ever enters a model. The output is a reviewable connector for users, usage and licences, not a warehouse pipeline or a recipe.",
-    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. The starting figures in the HLD are a hard stop at $5 per run, with a lean-profile target under $2 — both are estimates, not measured production costs.",
+    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. The starting figures in the HLD are a hard stop at $5 per run, with a lean-profile target under $2. Both are estimates, not measured production costs.",
     chosen: true,
   },
 ];
@@ -460,7 +460,7 @@ export const DELIVERABLES_PAGE_SUBTITLE =
   "The three things CloudEagle asked for: the Figma design, the safeguards, and a prototype with a model choice.";
 
 export const DELIVERABLES_INTRO =
-  "CloudEagle asked for three deliverables. This page points to each one. The solution deep dive — the options we considered and the end-to-end workflow — is in PRD section 4.";
+  "CloudEagle asked for three deliverables. This page points to each one. The solution deep dive, covering the options we considered and the end-to-end workflow, is in PRD section 4.";
 
 export type DeliverableLink = { href: string; label: string; external?: boolean };
 

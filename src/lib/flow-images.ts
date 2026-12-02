@@ -10,7 +10,7 @@ export type FlowImageMeta = {
 /** Public folder for FigJam exports used by PRD section 4 and the Deliverables overview. */
 export const SOLUTION_FLOWS_DIR = "prd/flows";
 
-/** Build-time lookup for files under /public. Missing 4-1.png–4-6.png are expected until those exports are attached. */
+/** Build-time lookup for files under /public. Missing 4-1.png to 4-6.png are expected until those exports are attached. */
 export function getFlowImage(file: string, dir = SOLUTION_FLOWS_DIR): FlowImageMeta | null {
   const abs = join(process.cwd(), "public", dir, file);
   if (!existsSync(abs)) return null;

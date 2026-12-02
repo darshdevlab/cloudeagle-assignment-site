@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SHOW_FULL_SITE, VISIBLE_ROUTES, isHiddenRoute, OVERVIEW_HREF } from "@/lib/site-flags";
+import { SHOW_FULL_SITE, VISIBLE_ROUTES, REDIRECT_TO_PRD, isHiddenRoute, OVERVIEW_HREF, PRD_HREF } from "@/lib/site-flags";
 
 /**
  * When SHOW_FULL_SITE is false, send hidden section routes to /start.
@@ -14,15 +14,18 @@ export default function HiddenRouteGuard() {
   const router = useRouter();
 
   useLayoutEffect(() => {
-    if (isHiddenRoute(pathname)) router.replace(OVERVIEW_HREF);
+    const path = pathname.split("#")[0] || "/";
+    if (REDIRECT_TO_PRD.includes(path)) router.replace(PRD_HREF);
+    else if (isHiddenRoute(pathname)) router.replace(OVERVIEW_HREF);
   }, [pathname, router]);
 
   if (SHOW_FULL_SITE) return null;
 
-  const script = `(() => { try { var p = location.pathname; if (${JSON.stringify(VISIBLE_ROUTES)}.indexOf(p) === -1) location.replace("${OVERVIEW_HREF}"); } catch (e) {} })();`;
+  const script = `(() => { try { var p = location.pathname; var toPrd = ${JSON.stringify(REDIRECT_TO_PRD)}; if (toPrd.indexOf(p) !== -1) location.replace("${PRD_HREF}"); else if (${JSON.stringify(VISIBLE_ROUTES)}.indexOf(p) === -1) location.replace("${OVERVIEW_HREF}"); } catch (e) {} })();`;
 
   return (
     <>
+      {REDIRECT_TO_PRD.includes((pathname.split("#")[0] || "/")) && <meta httpEquiv="refresh" content={`0;url=${PRD_HREF}`} />}
       {isHiddenRoute(pathname) && <meta httpEquiv="refresh" content={`0;url=${OVERVIEW_HREF}`} />}
       <script dangerouslySetInnerHTML={{ __html: script }} />
     </>

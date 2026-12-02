@@ -11,7 +11,7 @@ All sidebar, monogram, and favicon artwork is read from here.
 | File | Format | Size | Used for |
 |---|---|---|---|
 | `sidebar.png` | PNG, transparent | ≥800 px wide (2× for a 232 CSS px display; never shown below 120 CSS px). Keep the mark’s natural aspect ratio and set `sidebar.width` / `sidebar.height` in `src/lib/brand-mark.ts`. Ink/dark on transparent. No gold or yellow on white. | Desktop sidebar lockup (name and tagline stay live type). |
-| `monogram-32.png` | PNG, transparent | 32×32 | Mobile header (24–32 px). A simple monogram or letterform, not a shrunken wide wordmark. |
+| `monogram-32.png` | PNG, transparent | 32×32 | Mobile header (24 to 32 px). A simple monogram or letterform, not a shrunken wide wordmark. |
 | `favicon-16.png` | PNG, transparent or matte | 16×16 | 16 px favicon. |
 | `favicon-32.png` | PNG, transparent or matte | 32×32 | 32 px favicon and `src/app/icon.png`. May match the monogram. |
 | `apple-touch-180.png` | PNG | 180×180 (a solid light ground is fine) | Apple touch icon. |

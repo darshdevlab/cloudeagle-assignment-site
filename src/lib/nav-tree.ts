@@ -1,4 +1,4 @@
-import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
+import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
@@ -70,17 +70,6 @@ export function navTree(): TreeNode[] {
         { id: "prd-errors", title: "7. Error handling", href: `${PRD_HREF}#error-handling` },
         { id: "prd-pagination", title: "8. Pagination", href: `${PRD_HREF}#pagination` },
         { id: "prd-logging", title: "9. Logging", href: `${PRD_HREF}#logging` },
-      ],
-    },
-    {
-      id: "deliverables",
-      n: "04",
-      title: "Deliverables",
-      href: DELIVERABLES_HREF,
-      children: [
-        { id: "del-figma", title: "4.1 Figma design", href: `${DELIVERABLES_HREF}#figma-design` },
-        { id: "del-safeguards", title: "4.2 Safeguards", href: `${DELIVERABLES_HREF}#safeguards` },
-        { id: "del-prototype", title: "4.3 Prototype and model", href: `${DELIVERABLES_HREF}#prototype-and-model` },
       ],
     },
   ];

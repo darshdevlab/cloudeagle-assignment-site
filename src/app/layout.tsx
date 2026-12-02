@@ -12,7 +12,7 @@ const mono = localFont({ src: "../fonts/jetbrains-mono-latin.woff2", weight: "40
 const serif = localFont({ src: "../fonts/fraunces-latin.woff2", weight: "400 600", variable: "--font-fraunces", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "AI-Generated Integration Builder — CloudEagle assignment", template: "%s — CloudEagle assignment" },
+  title: { default: "AI-Generated Integration Builder, CloudEagle assignment", template: "%s, CloudEagle assignment" },
   description: "Senior PM assignment: an AI-generated integration builder for users, usage and licences.",
   robots: { index: false, follow: false },
 };

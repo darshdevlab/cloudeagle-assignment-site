@@ -182,7 +182,7 @@ export function mapCalendlyUser(raw: CalendlyUser): StandardRecord {
         n: "7.2",
         id: "errors-generated",
         title: "What the generated code does",
-        body: "In the prototype, proxyGet allowlists the host, sends GET only, throws AuthError on 401 or 403, and on 429 reads Retry-After and retries once. A second 429 becomes RateLimitError. Any other 4xx or 5xx becomes an upstream error. The sandbox run is then marked failed. After three failed Developer–Tester loops, the run moves to NEEDS_HUMAN: that is optional review triggered by a failed automatic check, not a standing approval gate.",
+        body: "In the prototype, proxyGet allowlists the host, sends GET only, throws AuthError on 401 or 403, and on 429 reads Retry-After and retries once. A second 429 becomes RateLimitError. Any other 4xx or 5xx becomes an upstream error. The sandbox run is then marked failed. After three failed Developer to Tester loops, the run moves to NEEDS_HUMAN: that is optional review triggered by a failed automatic check, not a standing approval gate.",
       },
       {
         n: "7.3",
@@ -231,7 +231,7 @@ export function mapCalendlyUser(raw: CalendlyUser): StandardRecord {
     id: "pagination",
     title: "Pagination",
     lead: "Calendly paginates with a cursor. The generated client must walk every page, stop cleanly at the end, and refuse to loop or run on forever.",
-    source: "plan.md (pagination.next_page / page_token, count 1–100, default 20); Nest packages/sandbox (paginate, and the Vercel runner’s page_token walk).",
+    source: "plan.md (pagination.next_page / page_token, count 1 to 100, default 20); Nest packages/sandbox (paginate, and the Vercel runner’s page_token walk).",
     subs: [
       {
         n: "8.1",

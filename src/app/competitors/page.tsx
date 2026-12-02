@@ -28,7 +28,7 @@ export default async function CompetitorIndex() {
   return (
     <PageFrame href="/competitors" toc={toc}
       header={<PageHeader dataTour="competitor-index" eyebrow="Competitor analysis and teardown" title="Who already turns API docs into connectors, and what none of them do"
-        lede="Six products tried hands-on on a free tier on 1 December 2026, plus three adjacent tools — Merge, Zylo and Zluri — for market context. Every claim has a source URL or a dated observation."
+        lede="Six products tried hands-on on a free tier on 1 December 2026, plus three adjacent tools (Merge, Zylo and Zluri) for market context. Every claim has a source URL or a dated observation."
         meta={<ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-2">
           <li><span className="num mr-1.5 text-ink">6</span>hands-on trials</li>
           <li><span className="num mr-1.5 text-ink">{rows.reduce((a, r) => a + r.count, 0)}</span>real screenshots</li>
@@ -67,7 +67,7 @@ export default async function CompetitorIndex() {
                 <img src={cover.thumb} alt="" width={cover.tw} height={cover.th} loading="lazy" className="aspect-[16/10] w-full rounded border border-rule object-cover object-top" />
                 <div className="min-w-0">
                   <p className="num text-[12px] text-ink-3">{String(i + 1).padStart(2, "0")} · {c.category}</p>
-                  <h3 className="mt-1 text-[1.25rem] font-semibold text-ink group-hover:text-link">{c.name} <span className="font-normal text-ink-2">— {c.product}</span></h3>
+                  <h3 className="mt-1 text-[1.25rem] font-semibold text-ink group-hover:text-link">{c.name}: <span className="font-normal text-ink-2">{c.product}</span></h3>
                   <p className="section-body mt-2 max-w-[64ch] text-base leading-relaxed text-ink-2"><span className="font-medium text-ink">Lesson: </span>{verdict}</p>
                   <p className="num mt-3 text-[12px] text-ink-3 md:hidden">{c.video.duration}{c.video.partial ? " partial" : ""} recording · {count} screens</p>
                 </div>

@@ -1,12 +1,12 @@
 # Product teardowns: AI-generated integration builders
 
-**For:** CloudEagle assignment — AI-Generated Integration Builder  
+**For:** CloudEagle assignment: AI-Generated Integration Builder  
 **Date:** 1 December 2026 (Asia/Calcutta)  
 **Built on:** `/workspace/cloudeagle/competitors.md` (researched 30 November 2026) plus public docs, product/pricing pages, blogs, GitHub, and G2 / forum reviews fetched 1 December 2026.
 
-**Method.** Every factual claim has a source URL or a dated hands-on observation. Numbers are not invented. If no reliable public figure was found, the cell says **not public**. Where databases or marketing pages disagree, the conflict is recorded and a preferred source is named. Hands-on free-tier walkthroughs on 1 December 2026 (Asia/Calcutta) — Google sign-up with a personal account, no payment details entered — are written up under section 5 of each full teardown (and Nango). Screenshots live under `screens/`; recordings under `recordings/`.
+**Method.** Every factual claim has a source URL or a dated hands-on observation. Numbers are not invented. If no reliable public figure was found, the cell says **not public**. Where databases or marketing pages disagree, the conflict is recorded and a preferred source is named. Hands-on free-tier walkthroughs on 1 December 2026 (Asia/Calcutta), using Google sign-up with a personal account and no payment details entered, are written up under section 5 of each full teardown (and Nango). Screenshots live under `screens/`; recordings under `recordings/`.
 
-**Scope.** Full teardowns of the five closest “docs → connector” products. Short teardowns of four adjacent or market peers (Nango now includes a hands-on section 5). This document analyses each product on its own — strengths, weaknesses, and market problems — before stating the gap CloudEagle can fill.
+**Scope.** Full teardowns of the five closest “docs → connector” products. Short teardowns of four adjacent or market peers (Nango now includes a hands-on section 5). This document analyses each product on its own (strengths, weaknesses, and market problems) before stating the gap CloudEagle can fill.
 
 ---
 
@@ -32,18 +32,18 @@
 
 Each full teardown uses the same twelve sections, in this order:
 
-1. Snapshot — name, company, launch, one-line pitch  
+1. Snapshot: name, company, launch, one-line pitch  
 2. Target users and buyer  
 3. Problem it solves  
 4. Solution and core features  
-5. User workflow — documented path, then a 1 Dec 2026 hands-on (free tier) write-up where a trial was run  
+5. User workflow: documented path, then a 1 Dec 2026 hands-on (free tier) write-up where a trial was run  
 6. Technology  
 7. Trust and safeguards  
 8. Market and positioning  
 9. Pricing and business numbers  
-10. Strengths — what to borrow  
+10. Strengths: what to borrow  
 11. Weaknesses and user complaints  
-12. Lesson for CloudEagle — one line  
+12. Lesson for CloudEagle: one line  
 
 Merge, Zylo and Zluri are short teardowns (sections **1, 2, 4, 8, 9, 10, 11, 12**, briefly). Nango has its own page, including a section 5 from the 1 Dec 2026 free-tier walkthrough.
 
@@ -70,13 +70,13 @@ Sources: [Builder overview](https://docs.airbyte.com/platform/connector-developm
 
 ### 3. Problem it solves
 
-Catalogues have limits. A missing source otherwise means weeks of custom Python for auth, pagination, incremental sync, and tests — glue the team then owns. Airbyte’s pitch is “minutes, not days” for a workspace-usable source connector.
+Catalogues have limits. A missing source otherwise means weeks of custom Python for auth, pagination, incremental sync, and tests, glue the team then owns. Airbyte’s pitch is “minutes, not days” for a workspace-usable source connector.
 
 Source: [airbyte.com/connector-builder](https://airbyte.com/connector-builder).
 
 ### 4. Solution and core features
 
-- No-code / low-code UI on top of a declarative YAML manifest. Switch between the form and YAML. Source connectors only — destinations are out of scope. ([overview](https://docs.airbyte.com/platform/connector-development/connector-builder-ui/overview))
+- No-code / low-code UI on top of a declarative YAML manifest. Switch between the form and YAML. Source connectors only. Destinations are out of scope. ([overview](https://docs.airbyte.com/platform/connector-development/connector-builder-ui/overview))
 - **AI Assistant (beta)** crawls a public API docs URL or an OpenAPI spec and pre-fills endpoint URL, auth (API key, OAuth, basic), pagination (offset, cursor, page), primary keys, streams, request options, and incremental sync. Human review is required. Best with REST APIs that return JSON; GraphQL is possible but weaker. ([AI Assistant docs](https://docs.airbyte.com/platform/connector-development/connector-builder-ui/ai-assist))
 - Live Test panel against the API; schema detection from returned records; secrets stored as encrypted user inputs. Publish to the workspace or contribute to the Airbyte catalogue. ([product page](https://airbyte.com/connector-builder))
 - Catalogue of **700+** connectors. ([pricing](https://airbyte.com/pricing), [catalogue recap](https://www.consultantsinabox.com/airbyte-consulting/airbyte-connectors))
@@ -94,7 +94,7 @@ Source: [airbyte.com/connector-builder](https://airbyte.com/connector-builder).
 **Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/airbyte_walkthrough.mp4` (source 7m43s; published walkthrough 7m27s after trimming a leftover opener). Account created with Google (personal account). No card was requested. Banner: “Your 14-day trial of Airbyte will start once your first sync has succeeded.” Workspace labelled Trial.
 
 **Workflow seen.**
-1. [status.airbyte.com](https://status.airbyte.com) showed **Experiencing partial outage**. The saved frame lists Platform, Connectors, Data Sync, WebApp, and related components (uptimes in the 80–100% range on that view). The walkthrough reported **Connector Builder** and **Airbyte MCP** in **Major outage** at **56.77%** uptime; those rows are not in the visible frame of `screens/airbyte/01_status_page.png`.
+1. [status.airbyte.com](https://status.airbyte.com) showed **Experiencing partial outage**. The saved frame lists Platform, Connectors, Data Sync, WebApp, and related components (uptimes in the 80 to 100% range on that view). The walkthrough reported **Connector Builder** and **Airbyte MCP** in **Major outage** at **56.77%** uptime; those rows are not in the visible frame of `screens/airbyte/01_status_page.png`.
 2. Sign-up and a welcome survey (occupation, data-tool role, company size; Skip available). Landed on an empty Connections canvas (“Create your first connection”) and an org Home with one workspace (the trial user’s personal account) and a New workspace control.
 3. Sources catalogue: search “Calendly” returned the official **Calendly** connector (Data replication), plus “Need to build your own source? Use our low-code connector builder” and “Request a new connector.”
 4. Calendly source form: **OAuth** or **Personal access token**; required Start date (UTC); Save as a draft / Save & Test. In-app setup guide: API access on all Calendly plans including Free; some streams are plan-gated. Auth was not completed.
@@ -122,7 +122,7 @@ Source: [airbyte.com/connector-builder](https://airbyte.com/connector-builder).
 - Test-before-publish is built into the UI. There is no separate “sandbox account” product; testing hits whatever API credentials the user supplies.
 - Higher cloud plans add SSO, audit logging, RBAC, field hashing, and external secret references. ([pricing](https://airbyte.com/pricing))
 - **Material gap:** a public GitHub security advisory documents remote code execution via Connector Builder custom components in affected versions (fixed in 2.2.0; 1.x was described as unpatched in public advisories). Combined with the mid-November 2026 Cloud incident that took Builder offline, this is the starkest published warning that a connector builder is an attack surface, not just a convenience UI. ([GHSA-g35w-6r6v-h4r7](https://github.com/airbytehq/airbyte/security/advisories/GHSA-g35w-6r6v-h4r7), [JVN#12040144](https://jvn.jp/jp/JVN12040144/), [Airbyte X post](https://x.com/AirbyteHQ/status/2123686439942857087))
-- **Hands-on, 1 Dec 2026:** that warning was concrete — Builder returned HTTP 403 while the status page showed a partial outage (walkthrough: Connector Builder and Airbyte MCP in major outage, 56.77% uptime). No audit-log page in the trial UI. User Groups was not usable. Treat the builder as an attack surface, and do not assume Cloud Builder is up.
+- **Hands-on, 1 Dec 2026:** that warning was concrete: Builder returned HTTP 403 while the status page showed a partial outage (walkthrough: Connector Builder and Airbyte MCP in major outage, 56.77% uptime). No audit-log page in the trial UI. User Groups was not usable. Treat the builder as an attack surface, and do not assume Cloud Builder is up.
 
 ### 8. Market and positioning
 
@@ -138,7 +138,7 @@ Open-source-led ELT for warehouses, lakes, and AI context. Competes with Fivetra
 | Plus | From **$189**/month for 40 credits; packages up to $4,999 for 2,000 credits; 15-min syncs, SSO | same recap |
 | Pro / Enterprise Flex | Custom, capacity-based (Data Workers); 5-min syncs; Flex adds in-boundary / hybrid | [pricing](https://airbyte.com/pricing) |
 | Funding | **$181M** raised; last priced round Series B, Dec 2021 | [CB Insights](https://www.cbinsights.com/company/airbyte) |
-| Valuation | **not public** | — |
+| Valuation | **not public** | not listed |
 | Employees | PitchBook **126** (databases may disagree) | [PitchBook](https://pitchbook.com/profiles/company/433405-09) |
 | Customers / scale | Vendor: **25,000+** companies, including 20% of the Fortune 500, 2M syncs/day (recorded 30 Nov 2026) | landscape note; [Airbyte site](https://airbyte.com/) |
 | Connectors | **700+** | [pricing](https://airbyte.com/pricing) |
@@ -206,10 +206,10 @@ Also: 700+ managed connectors on the core platform. ([pricing recap](https://www
 ### 5. User workflow
 
 1. Create a Fivetran account and destination. Install the SDK (`pip install fivetran-connector-sdk`) and a supported agent. Run `fivetran init`, which can wire the plugin. ([AI tools docs](https://fivetran.com/docs/connector-sdk/building-connectors/ai-tools), [signup](https://fivetran.com/signup))
-2. Prompt `build-connector` with the API (base URL, auth type, endpoints). For private or undocumented APIs, the user must supply endpoint details and sample responses — the agent cannot discover those on its own.
+2. Prompt `build-connector` with the API (base URL, auth type, endpoints). For private or undocumented APIs, the user must supply endpoint details and sample responses, because the agent cannot discover those on its own.
 3. Enter credentials in a **separate terminal** when prompted. Docs forbid pasting keys into the agent chat; the plugin is designed so credentials never enter the conversation.
 4. Run `test-connector` locally. Inspect tables and row counts. Iterate in plain language on failures.
-5. Run `evaluate-connector`. Fix every REQUIRED issue (missing checkpoints, secrets in logs, no pagination, bare `except:`, and similar). REQUIRED items deduct 10–30 points; the report scores overall, SDK adherence, required, and good-to-have, each starting at 100.
+5. Run `evaluate-connector`. Fix every REQUIRED issue (missing checkpoints, secrets in logs, no pagination, bare `except:`, and similar). REQUIRED items deduct 10 to 30 points; the report scores overall, SDK adherence, required, and good-to-have, each starting at 100.
 6. Run `deploy-connector`. The connection is created **paused**. A human starts it in the Fivetran account. Docs recommend reviewing AI-generated code before production.
 
 Limits the official page states: local testing only (the agent cannot run the connector in Fivetran cloud or debug post-deploy syncs); source connectors only; migrations are not one-shot.
@@ -220,7 +220,7 @@ Limits the official page states: local testing only (the agent cannot run the co
 1. Post-login landed on **Browse our connectors** (784 connectors on that view; overview later said 793). Purple banner: “Generate connectors for REST API data sources with AI” / Get started. “Try new connections free for 14 days.”
 2. Overview: “Welcome [trial user]!” with Select connector / Select destination. Connections empty. Destinations listed a default **Warehouse** with status **Incomplete**.
 3. **Featured spotlight → AI Connector Agent** (NEW). In-product “How it works”: (1) source name + REST API documentation (link, PDF, or Swagger); (2) agent analyses the API, identifies endpoints, you choose what to sync; (3) configure auth (API key, HTTP Basic, Bearer, or OAuth 2.0); (4) **review and approve the schema**, then start the initial sync. Hover shows More info and Set up.
-4. Opening the agent (`/dashboard/ai-agent`) went to **Select a destination**. The only destination was Warehouse with **Resume setup** — the flow could not continue. Official docs (`/docs/connectors/ai-connector-agent`) were opened (REST/JSON sources; same auth methods; schema review before initial sync). AI terms were not presented because a completed destination was never set up.
+4. Opening the agent (`/dashboard/ai-agent`) went to **Select a destination**. The only destination was Warehouse with **Resume setup**, and the flow could not continue. Official docs (`/docs/connectors/ai-connector-agent`) were opened (REST/JSON sources; same auth methods; schema review before initial sync). AI terms were not presented because a completed destination was never set up.
 5. **Connector SDK** setup page was reachable: Python SDK, `pip install fivetran-connector-sdk`, data-processing location US / AWS `us-east-1`. Setup guide: build from a template (`fivetran init`) or from scratch; plugins for Claude Code, Codex CLI, Gemini CLI, GitHub Copilot, and Cursor CLI; local test against a DuckDB `warehouse.db`; `fivetran deploy`. The guide states a newly built connection is **paused by default**; unpause via terminal, dashboard (Start Initial Sync / Unpaused → Enabled / Sync Now), or the REST API.
 6. Other surfaces opened: Transformations; Activations (enable Reverse ETL); Skills (Preview) with “Data Not Connected”; empty Alerts; Account Settings.
 
@@ -239,9 +239,9 @@ Limits the official page states: local testing only (the agent cannot run the co
 
 ### 7. Trust and safeguards
 
-- Credentials entered outside the chat, by design. ([AI tools — anti-patterns](https://fivetran.com/docs/connector-sdk/building-connectors/ai-tools))
+- Credentials entered outside the chat, by design. ([AI tools: anti-patterns](https://fivetran.com/docs/connector-sdk/building-connectors/ai-tools))
 - `evaluate-connector` is a scored, read-only quality gate. REQUIRED issues must be fixed before `deploy-connector`.
-- Deploy starts the connection **paused** — a human must promote it.
+- Deploy starts the connection **paused**, so a human must promote it.
 - Official recommendation: review AI-generated code before production.
 - Static checks cover secrets in state or logs, hardcoded secrets, pagination, retries (good-to-have), and exception handling.
 - Gap: no cloud-side test by the agent; no documented docs-drift monitor for custom SDK connectors in the pages fetched here.
@@ -259,7 +259,7 @@ Sources: [pricing recap](https://www.consultantsinabox.com/fivetran-consulting/f
 |---|---|---|
 | Pricing model | Usage-based **monthly active rows (MAR)** per connection; $5 base charge on connections between 1 and 1M MAR (Free plan exempt) | [fivetran.com/pricing](https://fivetran.com/pricing), [recap 21 Nov 2026](https://www.consultantsinabox.com/fivetran-consulting/fivetran-pricing) |
 | Free plan | 500,000 MAR for connections, 3,500 MAR for activations, 5,000 monthly model runs | same |
-| Standard examples (1–200 employees, vendor medians) | GA4 **$15.88**, Facebook Ads **$22.06**, Google Ads **$48.67**, Marketo **$424.54** per month | same |
+| Standard examples (1 to 200 employees, vendor medians) | GA4 **$15.88**, Facebook Ads **$22.06**, Google Ads **$48.67**, Marketo **$424.54** per month | same |
 | Enterprise / Business Critical | Custom | same |
 | Trial | 14-day connector trial (usage counts as free MAR during the trial), per the 1 Dec access note | [signup](https://fivetran.com/signup) |
 | Funding | **$853M** raised | [PitchBook](https://pitchbook.com/profiles/company/56374-48), [TrueUp](https://www.trueup.io/co/fivetran) |
@@ -267,7 +267,7 @@ Sources: [pricing recap](https://www.consultantsinabox.com/fivetran-consulting/f
 | Combined ARR | Reuters/TechTarget: combined company expected about **$600M** ARR (treat as reporting, not a filing) | landscape note |
 | Headcount | Conflicts: TrueUp **~1,300**; PitchBook **1,849** | same |
 | Connectors | **700+** managed | [pricing recap](https://www.consultantsinabox.com/fivetran-consulting/fivetran-pricing) |
-| GitHub | Tools repo public: [fivetran/connector_sdk_tools](https://github.com/fivetran/connector_sdk_tools). Star count **not pulled** as a headline metric (product is commercial). | — |
+| GitHub | Tools repo public: [fivetran/connector_sdk_tools](https://github.com/fivetran/connector_sdk_tools). Star count **not pulled** as a headline metric (product is commercial). | not listed |
 | G2 | **4.3 / 5** from **857** reviews | [G2](https://www.g2.com/products/fivetran/reviews?qs=pros-and-cons) |
 
 ### 10. Strengths (what to borrow)
@@ -313,7 +313,7 @@ Sources: [intro](https://dlthub.com/docs/hub/ai-harness/introduction), [pricing]
 
 Ad-hoc LLM codegen for pipelines is sloppy: secrets leak into chat, first runs pull too much data, and a pipeline that “runs” may still be wrong. dltHub’s problem statement is that agents can write pipelines, but humans must validate, and deterministic tooling must enforce the boundaries.
 
-Source: [intro — “Agents propose, humans validate”](https://dlthub.com/docs/hub/ai-harness/introduction).
+Source: [intro: “Agents propose, humans validate”](https://dlthub.com/docs/hub/ai-harness/introduction).
 
 ### 4. Solution and core features
 
@@ -327,12 +327,12 @@ Source: [intro — “Agents propose, humans validate”](https://dlthub.com/doc
 From the official REST API walkthrough ([docs](https://dlthub.com/docs/hub/ingestion/rest-api-source), [install](https://dlthub.com/docs/hub/ai-harness/installation)):
 
 1. Scaffold a workspace: `uvx dlthub-init@latest`. Init the agent (`dlthub ai init --agent cursor` / `claude` / `codex`) and install `rest-api-pipeline`.
-2. `/find-source` — describe the API (for example GitHub issues, or an internal fulfilment API). The assistant researches docs.
-3. `/create-rest-api-pipeline` — runs `dlt init`, reads docs, offers endpoints, writes a `RESTAPIConfig` pipeline. Starts with one endpoint, `dev_mode`, and `.add_limit(1)`.
-4. `setup-secrets` — assistant tells the user which credentials to add and where. It uses MCP tools and is instructed **not** to read `secrets.toml`. Recommended rule: “never ask for credentials in chat.”
-5. `/debug-pipeline` — run, inspect traces, iterate until the load into local DuckDB succeeds.
-6. `/validate-data` — a run without errors is not enough. Checklist: row counts (not just page 1), incremental cursor, schema, required business entities, types. Optional dashboard: `dlthub local pipeline show`.
-7. `/adjust-endpoint` — remove dev limits, confirm pagination, add incremental loading. `/new-endpoint` adds resources, tested individually. Then optionally install `dlthub-platform` to deploy, schedule, and monitor in production.
+2. `/find-source`: describe the API (for example GitHub issues, or an internal fulfilment API). The assistant researches docs.
+3. `/create-rest-api-pipeline`: runs `dlt init`, reads docs, offers endpoints, writes a `RESTAPIConfig` pipeline. Starts with one endpoint, `dev_mode`, and `.add_limit(1)`.
+4. `setup-secrets`: the assistant tells the user which credentials to add and where. It uses MCP tools and is instructed **not** to read `secrets.toml`. Recommended rule: “never ask for credentials in chat.”
+5. `/debug-pipeline`: run, inspect traces, iterate until the load into local DuckDB succeeds.
+6. `/validate-data`: a run without errors is not enough. Checklist: row counts (not just page 1), incremental cursor, schema, required business entities, types. Optional dashboard: `dlthub local pipeline show`.
+7. `/adjust-endpoint`: remove dev limits, confirm pagination, add incremental loading. `/new-endpoint` adds resources, tested individually. Then optionally install `dlthub-platform` to deploy, schedule, and monitor in production.
 
 **Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/dlthub_walkthrough.mp4` (source 4m52s; published walkthrough 4m39s after trimming a leftover opener). The AI harness is open-source / CLI-first, so this pass captured official docs and the hosted app after a Google sign-up (name and email only on the consent screen). No card was requested. The local `uvx` / skill run was not executed in this session.
 
@@ -348,14 +348,14 @@ From the official REST API walkthrough ([docs](https://dlthub.com/docs/hub/inges
 2. Default workspace is named **playground**. Settings that opened: General, Environment variables, Members, API keys, Deployment, Alerts; org General, Billing, Members, Workspaces.
 3. Environment variables: empty list, then a Secret-type row (name + value, eye icon) with **Changes pending** until an explicit **Save**. Import `.env` is offered. No secret was stored.
 4. Deployment UI: “No configuration found” / “No deployment found”; both sides tell you to run `$ dlthub deploy`. The web app deploys locally built pipelines; it does not author them in the browser.
-5. Billing: plan **Trial**, usage **0 of 30 credits**, “Trial organizations are not billed until they upgrade to a paid plan.” Expires shown as —.
+5. Billing: plan **Trial**, usage **0 of 30 credits**, “Trial organizations are not billed until they upgrade to a paid plan.” The expiry date was not shown.
 6. Skip onboarding / Finish setup opens **Set up your organization**, including **Data region** (the form showed Europe (eu1) `europe-west4` as a value). Copy: chosen once for the whole organization, “This cannot be changed later.” **Continue was not clicked**; the region remains **Not set**.
 
 **Safeguards observed.** Secrets hidden from the AI (docs + MCP rule). Limited first run and validate-data checklist (docs). In the app: secret env vars need an explicit Save; alerts for job-run failures and successes are **off** by default (no Slack connected). Inviting org members is blocked until the region is set. Workspace API keys: “API keys aren’t available for playground workspaces.”
 
 **Gated / paywalled.** 14-day trial / $30 credits, no card; billing starts only after upgrade. Playground API keys unavailable. Core app sections (Overview, pipelines, and so on) stay behind onboarding, and finishing onboarding requires the irreversible region choice, which was not made.
 
-**Screenshots:** 24 files in `screens/dlthub/` (`screens/dlthub/01_docs_ai_harness_install_top.webp` … `screens/dlthub/24_skip_onboarding_requires_org_region_setup.webp`). Key frames: `screens/dlthub/01_docs_ai_harness_install_top.webp`–`screens/dlthub/06_docs_rest_validate_data.webp` (docs install, REST scaffold, secrets, validate-data), `screens/dlthub/07_github_dlt_repo_stars_license.webp`, `screens/dlthub/11_app_onboarding_welcome.webp`, `screens/dlthub/14_settings_env_variables_secrets.webp`, `screens/dlthub/15_env_variable_row_secret_masked.webp`, `screens/dlthub/17_settings_deployment_cli_only.webp`, `screens/dlthub/18_settings_alerts.webp`, `screens/dlthub/19_org_billing_trial_30_credits.webp`, `screens/dlthub/20_org_members_region_gate.webp`, `screens/dlthub/21_org_general_region_unset_irreversible.webp`, `screens/dlthub/22_workspace_api_keys_gated_playground.webp`, `screens/dlthub/24_skip_onboarding_requires_org_region_setup.webp`.
+**Screenshots:** 24 files in `screens/dlthub/` (`screens/dlthub/01_docs_ai_harness_install_top.webp` … `screens/dlthub/24_skip_onboarding_requires_org_region_setup.webp`). Key frames: `screens/dlthub/01_docs_ai_harness_install_top.webp` to `screens/dlthub/06_docs_rest_validate_data.webp` (docs install, REST scaffold, secrets, validate-data), `screens/dlthub/07_github_dlt_repo_stars_license.webp`, `screens/dlthub/11_app_onboarding_welcome.webp`, `screens/dlthub/14_settings_env_variables_secrets.webp`, `screens/dlthub/15_env_variable_row_secret_masked.webp`, `screens/dlthub/17_settings_deployment_cli_only.webp`, `screens/dlthub/18_settings_alerts.webp`, `screens/dlthub/19_org_billing_trial_30_credits.webp`, `screens/dlthub/20_org_members_region_gate.webp`, `screens/dlthub/21_org_general_region_unset_irreversible.webp`, `screens/dlthub/22_workspace_api_keys_gated_playground.webp`, `screens/dlthub/24_skip_onboarding_requires_org_region_setup.webp`.
 
 ### 6. Technology
 
@@ -368,7 +368,7 @@ From the official REST API walkthrough ([docs](https://dlthub.com/docs/hub/inges
 
 - Hard rule: assistant must not read secret values; user edits `secrets.toml`; MCP sees shape, not values. ([REST API source](https://dlthub.com/docs/hub/ingestion/rest-api-source))
 - Limited first run (`dev_mode`, `.add_limit(1)`).
-- Validate-data checklist **before** calling the pipeline done — the most explicit “correctness is not a green run” gate in this set.
+- Validate-data checklist **before** calling the pipeline done, the most explicit “correctness is not a green run” gate in this set.
 - “Agents propose, humans validate, deterministic tooling enforces the boundaries.” ([intro](https://dlthub.com/docs/hub/ai-harness/introduction))
 - Paid plans: usage alerts, quality metrics, observability. Annual commitment adds separate dev / staging / production and tighter governance. ([pricing](https://dlthub.com/pricing))
 - Gap vs an IT-admin product: there is no non-developer UI; safety lives in the agent harness and local/dev limits, not a click-through sandbox promotion screen.
@@ -387,11 +387,11 @@ AI-native / agentic ELT. Open-source wedge (`dlt`) plus a hosted runtime billed 
 | Pay-as-you-go | **$10 per runtime hour**, all-in excl. VAT; no per-row, per-seat, or idle charge; 1 production workspace, unlimited users | same; [blog 24 Nov 2026](https://dlthub.com/blog/dlthub-pay-as-you-go) |
 | Vendor examples | ~**$80**/month (5 sources, mostly daily); ~**$800**/month (~20 pipelines, mixed cadence) | same |
 | Annual Commitment | Custom, volume discounts; recommended if usage is above about 120 hours/month | same |
-| Funding | CB Insights lists **$14.2M** raised, last **$8M**, Seed VC-II. A primary company press release was not re-fetched in this pass — treat as a database figure. Employees and valuation **not public**. | [CB Insights](https://www.cbinsights.com/company/dlthub) |
+| Funding | CB Insights lists **$14.2M** raised, last **$8M**, Seed VC-II. A primary company press release was not re-fetched in this pass, so treat it as a database figure. Employees and valuation **not public**. | [CB Insights](https://www.cbinsights.com/company/dlthub) |
 | OSS users (historical) | **3,000+** OSS users and **1.4M** monthly downloads as of **22 April 2025**. Current 2026 counts **not public** here. | [company blog](https://dlthub.com/blog/our-3000th-oss-customer) |
 | Sources in Context | **11,000+** | [REST API source](https://dlthub.com/docs/hub/ingestion/rest-api-source) |
 | GitHub | **6,160** stars on 30 Nov 2026, Apache-2.0 (`dlt-hub/dlt`) | [GitHub](https://github.com/dlt-hub/dlt) |
-| Review sites | No meaningful G2 rating found in this pass | — |
+| Review sites | No meaningful G2 rating found in this pass | not listed |
 
 ### 10. Strengths (what to borrow)
 
@@ -406,7 +406,7 @@ AI-native / agentic ELT. Open-source wedge (`dlt`) plus a hosted runtime billed 
 - The Harness assumes a developer and a coding agent. An IT admin cannot complete this flow in a GUI.
 - Hosted production is a commercial add-on on top of the OSS library; the Harness itself is licensed as part of the dltHub platform. ([docs licence note](https://dlthub.com/docs/hub/ingestion/rest-api-source))
 - Output is ELT tables, not users / usage / licence objects.
-- Quality still depends on the underlying agent following the rules — the harness instructs, it does not cryptographically prevent a model from misbehaving if the user overrides it.
+- Quality still depends on the underlying agent following the rules. The harness instructs, it does not cryptographically prevent a model from misbehaving if the user overrides it.
 
 ### 12. Lesson for CloudEagle
 
@@ -419,7 +419,7 @@ Make “agents propose, humans validate” the operating model: secrets never in
 
 | | |
 |---|---|
-| **Product** | **AIRO Connector Builder** — AI-generated custom connectors on the Connector SDK, in-app or via **AIRO Connect** (MCP) |
+| **Product** | **AIRO Connector Builder**, an AI-generated custom connectors on the Connector SDK, in-app or via **AIRO Connect** (MCP) |
 | **Company** | Workato (enterprise iPaaS / “Enterprise AI Control and Execution Platform”) |
 | **Launch** | Product Hub post dated **November 2026**. In-app Builder is for select customers; MCP path is for every workspace with AIRO enabled. |
 | **Pitch** | Describe the API and the business process; AIRO writes, validates, and releases Connector SDK code for connection, actions, triggers, and schemas, for you to review. |
@@ -429,7 +429,7 @@ Sources: [Product Hub, Nov 2026](https://www.workato.com/product-hub/scaling-ent
 ### 2. Target users and buyer
 
 **Users:** automation / integration specialists and enterprise developers who already live in Workato (recipes, Connector SDK privileges). MCP users work from Claude, Cursor, or similar.  
-**Buyer:** enterprise IT / operations / integration leaders buying Workato for automation and governed agents — not a standalone connector-builder SKU for SaaS management.
+**Buyer:** enterprise IT / operations / integration leaders buying Workato for automation and governed agents, not a standalone connector-builder SKU for SaaS management.
 
 ### 3. Problem it solves
 
@@ -457,7 +457,7 @@ Official sequence ([docs](https://docs.workato.com/en/airo/build/custom-connecto
 6. Test the connection (test block, typically a simple GET) and the actions/triggers in Workato.
 7. Save a version, then **release**. A saved version is not live in recipes until released. AIRO diffs against the previous release for breaking changes. Share across workspaces or publish to the Workato Community.
 
-**Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/workato_walkthrough.mp4` (3m15s, **partial**). the trial workspace on `app.trial.workato.com`, badge **Free**. No payment details entered. Banner: “You have 30 days left in your AIRO free trial … until Dec 30, 2026 — upgrade to PRO to keep using AIRO after your trial ends.”
+**Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/workato_walkthrough.mp4` (3m15s, **partial**). the trial workspace on `app.trial.workato.com`, badge **Free**. No payment details entered. Banner: “You have 30 days left in your AIRO free trial … until Dec 30, 2026. Upgrade to PRO to keep using AIRO after your trial ends.”
 
 **Workflow seen.**
 1. After a role question (Product selected), Home / Projects was empty. Nav includes AIRO (+ New chat), Enterprise MCP, Agent studio, Tools, Workspace admin, and Usage.
@@ -467,7 +467,7 @@ Official sequence ([docs](https://docs.workato.com/en/airo/build/custom-connecto
 5. Persistent warning: “Release your connector to use it in recipes,” with **Release latest version**. Versions listed Version 1, updated by the trial user, **Released on** blank. Share tab: “Release a version to share it.”
 6. Also opened: Recipe lifecycle management (export/import manifests); Workspace admin (collaborators, environment roles, settings). AIRO custom-connector docs were opened; the in-app AIRO builder (accept/reject diffs in chat) was **not** exercised.
 
-**Safeguards observed.** Explicit **release** gate: a saved version is not usable in recipes or shareable until released. Versions table records who updated a version and whether it was released. Test console keeps the API key in a connection field, not in the source. Workspace admin: Access control, environment roles (system roles Environment admin, Environment manager, Member). Settings sidebar showed General, Notifications, Workato AI, Tags, login methods, Error alerts, Network trace, Data retention, AWS IAM — **no Audit log** item in that list (docs still describe `(via AIRO)` audit labels; they were not visible in this trial UI).
+**Safeguards observed.** Explicit **release** gate: a saved version is not usable in recipes or shareable until released. Versions table records who updated a version and whether it was released. Test console keeps the API key in a connection field, not in the source. Workspace admin: Access control, environment roles (system roles Environment admin, Environment manager, Member). Settings sidebar showed General, Notifications, Workato AI, Tags, login methods, Error alerts, Network trace, Data retention, AWS IAM, and **no Audit log** item in that list (docs still describe `(via AIRO)` audit labels; they were not visible in this trial UI).
 
 **Gated / paywalled.** AIRO trial is time-boxed to 30 days, then Pro. Docs on the same day: “Building custom connectors with **AIRO Connect** is available in all workspaces with AIRO enabled,” but “Building custom connectors with **AIRO in Workato** is available to select customers. Contact your Customer Success Representative to enable it in your workspace.” The path used here was Connector SDK + template, not the in-app AIRO builder. Accept/reject of AI diffs is documented (review and confirm); it was not seen in the product UI on this pass.
 
@@ -506,18 +506,18 @@ Enterprise iPaaS and governed AI agents. Connector Builder exists so recipes and
 | Item | Figure | Source |
 |---|---|---|
 | Pricing model | **Quote only.** Editions listed in 2026 recaps: Standard, Business MCP, Enterprise MCP, Workato ONE. No official list price. | [AppsInsight 30 Nov 2026](https://appsinsight.co/apps/workato/), Workato pricing page (contact sales) |
-| Free / trial | Official docs and trial signup exist (“Start for free”; trial URL in the 1 Dec access note). Some third-party pricing pages say “no free plan” — they appear to describe paid editions. Do not invent a credit amount here beyond what Workato currently prints on the pricing page. | [docs](https://docs.workato.com/en/airo/build/custom-connectors), [trial signup](https://app.trial.workato.com/users/sign_up_trial) |
-| Funding | Last priced round: **$200M Series E at $5.7B**, Nov 2021. Total raised about **$415–441M** (databases disagree slightly). | [TrueUp](https://www.trueup.io/co/workato), TechCrunch via landscape note |
+| Free / trial | Official docs and trial signup exist (“Start for free”; trial URL in the 1 Dec access note). Some third-party pricing pages say “no free plan.” They appear to describe paid editions. Do not invent a credit amount here beyond what Workato currently prints on the pricing page. | [docs](https://docs.workato.com/en/airo/build/custom-connectors), [trial signup](https://app.trial.workato.com/users/sign_up_trial) |
+| Funding | Last priced round: **$200M Series E at $5.7B**, Nov 2021. Total raised about **$415 to 441M** (databases disagree slightly). | [TrueUp](https://www.trueup.io/co/workato), TechCrunch via landscape note |
 | Valuation | Last official priced **$5.7B** (Nov 2021). Secondary marks are lower and **not official**. | same |
 | Headcount | Conflicts: TrueUp **~1,100**; LeadWave **833**; one 2026 recap **1,348** | landscape note |
 | Connectors | Official: **17,000+**. Third-party “pre-built” count: **1,200+**. | [Product Hub](https://www.workato.com/product-hub/scaling-enterprise-connectivity-with-airo-connector-builder/), [AppsInsight](https://appsinsight.co/apps/workato/) |
 | G2 | **4.7 / 5**, **860** reviews on the Workato seller page (a May 2026 recap cited 751+) | [G2 seller](https://www.g2.com/sellers/workato) |
-| GitHub | Not a meaningful public-star product | — |
+| GitHub | Not a meaningful public-star product | not listed |
 
 ### 10. Strengths (what to borrow)
 
 - The written safeguard checklist: non-prod account, no secrets in prompts, review before release.
-- Build around a **PRD / business process**, not a raw OpenAPI dump — omit destructive actions by default.
+- Build around a **PRD / business process**, not a raw OpenAPI dump. Omit destructive actions by default.
 - Patch validation, risk flags, draft-vs-release, breaking-change diffs, and rollback.
 - Audit attribution for agent actions.
 
@@ -526,11 +526,11 @@ Enterprise iPaaS and governed AI agents. Connector Builder exists so recipes and
 - In-app Connector Builder is **select-customer** only; Free/trial users may be limited to docs or MCP. ([docs](https://docs.workato.com/en/airo/build/custom-connectors))
 - Pricing is opaque. Review and pricing sites repeatedly flag “contact sales” as buyer friction. ([AppsInsight](https://appsinsight.co/apps/workato/), [TechHarry review](https://www.techharry.com/2026/11/workato-review-workflow-automation.html))
 - Platform is recipe/agent automation. It will not become a system of record for licence utilisation.
-- API-token MCP connections act as the workspace owner with environment-wide AIRO tool access — a foot-gun the docs themselves warn about. ([AIRO Connect](https://docs.workato.com/airo/mcp))
+- API-token MCP connections act as the workspace owner with environment-wide AIRO tool access, a foot-gun the docs themselves warn about. ([AIRO Connect](https://docs.workato.com/airo/mcp))
 
 ### 12. Lesson for CloudEagle
 
-Adopt Workato’s enterprise language almost verbatim — non-prod credentials, no secrets in prompts, review the SDK, flag destructive operations, and require an explicit release — and add a PRD step so the connector is scoped to users, usage, and licences, not a raw API wrapper.
+Adopt Workato’s enterprise language almost verbatim: non-prod credentials, no secrets in prompts, review the SDK, flag destructive operations, and require an explicit release, and add a PRD step so the connector is scoped to users, usage, and licences, not a raw API wrapper.
 
 
 ## 5. Ampersand (Andi)
@@ -549,13 +549,13 @@ Sources: [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infr
 ### 2. Target users and buyer
 
 **Users:** engineers at B2B / AI-agent companies who must connect their product to each customer’s Salesforce, NetSuite, or similar system of record.  
-**Buyer:** CTOs and heads of engineering at those product companies — not IT admins building a company-internal SaaS inventory.
+**Buyer:** CTOs and heads of engineering at those product companies, not IT admins building a company-internal SaaS inventory.
 
 Source: [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infrastructure-for-enterprise-agents).
 
 ### 3. Problem it solves
 
-“Tripartite drift”: the provider API, the vendor’s integration code, and the customer’s customised Salesforce/NetSuite all change independently. Every customer becomes a new implementation (the post cites 1–2 months to understand one customer’s Salesforce). Unified or shallow connectors are not deep enough for systems of record that agents must **write back** to.
+“Tripartite drift”: the provider API, the vendor’s integration code, and the customer’s customised Salesforce/NetSuite all change independently. Every customer becomes a new implementation (the post cites 1 to 2 months to understand one customer’s Salesforce). Unified or shallow connectors are not deep enough for systems of record that agents must **write back** to.
 
 Source: [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infrastructure-for-enterprise-agents).
 
@@ -566,7 +566,7 @@ Source: [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infra
 - Runtime: managed auth, token refresh, retries, backfills, monitoring, per-customer installs.
 - Embeddable install UI (`InstallIntegration` in React).
 - Separate **projects** for development and production. ([quickstart](https://docs.ampersand.ai/quickstart))
-- **Andi (beta):** an AI agent that implements and maintains integrations against Ampersand’s infrastructure, configuration, observability, and validation — “not one-off integration code.” ([Series A](https://www.ampersand.ai/blog/series-a-integration-infrastructure-for-enterprise-agents))
+- **Andi (beta):** an AI agent that implements and maintains integrations against Ampersand’s infrastructure, configuration, observability, and validation: “not one-off integration code.” ([Series A](https://www.ampersand.ai/blog/series-a-integration-infrastructure-for-enterprise-agents))
 - Coding-agent / MCP setup is documented; a dedicated public Andi product guide was **not found** in this pass (Andi remains a blog/beta description). ([use with AI IDE](https://docs.ampersand.ai/use-with-ai-ide))
 
 ### 5. User workflow
@@ -574,19 +574,19 @@ Source: [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infra
 From the public quickstart (Salesforce example), which is the documented path; Andi’s own click-path is not fully documented publicly:
 
 1. Sign up (docs: create an account for free). Create an org and a **project** (use separate projects for dev and production). ([quickstart](https://docs.ampersand.ai/quickstart), [signup](https://dashboard.withampersand.com/sign-up))
-2. Create a provider app (for example a Salesforce Connected App) and store the client ID and secret in the Ampersand dashboard — not in source.
+2. Create a provider app (for example a Salesforce Connected App) and store the client ID and secret in the Ampersand dashboard, not in source.
 3. Create a destination (e.g. a webhook) for reads.
 4. Author `amp.yaml`: provider, Read objects and fields, Write objects, schedule, backfill, customer-mappable fields.
 5. `amp login` then `amp deploy <folder> --project=...`.
 6. Embed the install UI so each customer authenticates and maps fields.
-7. Operate via dashboard logs and notifications. Andi (beta, Growth plan and above per pricing) is intended to help implement and maintain this configuration over time — exact in-product steps **not public** in a product guide.
+7. Operate via dashboard logs and notifications. Andi (beta, Growth plan and above per pricing) is intended to help implement and maintain this configuration over time. Exact in-product steps **not public** in a product guide.
 
-**Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/ampersand_walkthrough.mp4` (source 6m40s; published walkthrough 6m26s after trimming a leftover opener). Google sign-up; no payment details entered. Claim-domain step offered the trial user’s email domain with **Skip for now** — domain claim was skipped.
+**Hands-on (free tier, 1 Dec 2026).** Recording: `recordings/ampersand_walkthrough.mp4` (source 6m40s; published walkthrough 6m26s after trimming a leftover opener). Google sign-up; no payment details entered. Claim-domain step offered the trial user’s email domain with **Skip for now**, so the domain claim was skipped.
 
 **Workflow seen.**
 1. Onboarding: create org, skip domain claim, create a project. Project name `the trial project`. Docs later recommend at least two projects (dev and prod); only this one was created.
 2. Project nav: Customers, Integrations, Project settings, API keys, JWT keys, Provider apps, Destinations, Notifications, **Ask Andi**, plus org Projects / Org settings / Users.
-3. Integrations was empty (“Time to deploy your first integration”), with a Salesforce demo video and a quickstart link — consistent with a CLI / `amp.yaml` deploy, not an in-browser builder.
+3. Integrations was empty (“Time to deploy your first integration”), with a Salesforce demo video and a quickstart link, consistent with a CLI / `amp.yaml` deploy, not an in-browser builder.
 4. **Ask Andi** (`…/andi`): “Ask for a connector” / “Which system do you want to integrate with?” Composer “Message Andi…”, plus suggested prompts (request a new connector; “What would my amp.yaml look like to read Notion pages?”; Salesforce custom objects; HubSpot read/write). Sidebar: “Couldn’t load your chats. Refresh to try again.” Chats “are recorded to improve the service.” No connector was generated in this session.
 5. Provider apps: create dialog for Provider, **Client ID**, **Client secret**, with copy that this is only for OAuth (or when the provider guide requires it) and **not** to reuse the same app across projects. Nothing was saved.
 6. API keys and JWT keys pages were empty (create actions available). Destinations and Customers/Installations were opened empty. Users: the trial user, Active, joined 1 Dec 2026; invite dialog exists. Docs opened: Use with AI IDE, Quickstart, and **Dev and prod environments**.
@@ -595,7 +595,7 @@ From the public quickstart (Salesforce example), which is the documented path; A
 
 **Gated / paywalled.** No in-product paywall was hit during this tour. First integration still requires a local/CLI deploy. Andi was opened but not run to a finished connector. Domain claim was skipped.
 
-**Screenshots:** 28 files in `screens/ampersand/` (`screens/ampersand/01_signup_page.png`–`screens/ampersand/12_after_project.png`, then `screens/ampersand/14_integrations.png`–`screens/ampersand/29_docs_dev_and_prod_environments.png`; no `13_`). Key frames: `screens/ampersand/09_claim_domain_skip_offered.png`, `screens/ampersand/11_create_project_filled.png`, `screens/ampersand/14_integrations.png`, `screens/ampersand/15_ask_andi.png`, `screens/ampersand/17_provider_app_create_dialog.png`, `screens/ampersand/18_api_keys.png`, `screens/ampersand/24_org_users_team.png`, `screens/ampersand/27_docs_use_with_ai_ide.png`, `screens/ampersand/28_docs_quickstart.png`, `screens/ampersand/29_docs_dev_and_prod_environments.png`.
+**Screenshots:** 28 files in `screens/ampersand/` (`screens/ampersand/01_signup_page.png` to `screens/ampersand/12_after_project.png`, then `screens/ampersand/14_integrations.png` to `screens/ampersand/29_docs_dev_and_prod_environments.png`; no `13_`). Key frames: `screens/ampersand/09_claim_domain_skip_offered.png`, `screens/ampersand/11_create_project_filled.png`, `screens/ampersand/14_integrations.png`, `screens/ampersand/15_ask_andi.png`, `screens/ampersand/17_provider_app_create_dialog.png`, `screens/ampersand/18_api_keys.png`, `screens/ampersand/24_org_users_team.png`, `screens/ampersand/27_docs_use_with_ai_ide.png`, `screens/ampersand/28_docs_quickstart.png`, `screens/ampersand/29_docs_dev_and_prod_environments.png`.
 
 ### 6. Technology
 
@@ -626,11 +626,11 @@ Deep integration infrastructure for **product companies and enterprise agents** 
 | Signup | Free self-serve account to start building | [docs](https://docs.ampersand.ai/quickstart), [sign-up](https://dashboard.withampersand.com/sign-up) |
 | Funding | **$15M Series A** led by Bessemer, 6 Oct 2026; **$20M** total raised | [Series A blog](https://www.ampersand.ai/blog/series-a-integration-infrastructure-for-enterprise-agents) |
 | Valuation, employees, customer count | **not public** (customers named, not counted) | same |
-| GitHub / G2 | No meaningful public star count or G2 rating found in this pass | — |
+| GitHub / G2 | No meaningful public star count or G2 rating found in this pass | not listed |
 
 ### 10. Strengths (what to borrow)
 
-- **AI on a deterministic harness**, not raw codegen — the single most important architectural idea for a safe builder.
+- **AI on a deterministic harness**, not raw codegen, the single most important architectural idea for a safe builder.
 - Config (`amp.yaml`) as the reviewable artefact; runtime owns auth, retries, and monitoring.
 - Explicit dev vs production projects.
 - Customer-specific field mapping as a first-class config concern (useful later for messy licence and usage fields).
@@ -638,7 +638,7 @@ Deep integration infrastructure for **product companies and enterprise agents** 
 ### 11. Weaknesses and user complaints
 
 - Public end-user reviews are scarce, so complaint themes are thin; absence of G2 is itself a maturity signal.
-- Andi is beta, and a dedicated product guide was not found — harder to evaluate the AI path than Airbyte, Fivetran, dltHub, or Workato.
+- Andi is beta, and a dedicated product guide was not found, so it is harder to evaluate the AI path than Airbyte, Fivetran, dltHub, or Workato.
 - Pricing is opaque and aimed at product companies, not IT buyers.
 - Depth is CRM/ERP for **their** customers, not users/usage/licence inventory for an IT estate.
 - Requires engineers and a CLI/YAML workflow.
@@ -652,7 +652,7 @@ Do not let the model emit one-off scripts against live tenants; have it fill a r
 
 ### 1. Snapshot
 
-**Merge** (merge.dev) is a **unified API** plus **Agent Handler**. Integrate once, get a normalised schema across HRIS, ATS, CRM, accounting, ticketing, file storage, knowledge, and chat. Founded 2020. One-line pitch: add a category of integrations through a single API; Merge maintains the connectors — it does not generate a new one from arbitrary docs. Sources: [merge.dev](https://www.merge.dev/pricing), [G2 product page, updated 27 Nov 2026](https://www.g2.com/products/merge-unified/reviews), [docs](https://docs.merge.dev/home.md).
+**Merge** (merge.dev) is a **unified API** plus **Agent Handler**. Integrate once, get a normalised schema across HRIS, ATS, CRM, accounting, ticketing, file storage, knowledge, and chat. Founded 2020. One-line pitch: add a category of integrations through a single API; Merge maintains the connectors. It does not generate a new one from arbitrary docs. Sources: [merge.dev](https://www.merge.dev/pricing), [G2 product page, updated 27 Nov 2026](https://www.g2.com/products/merge-unified/reviews), [docs](https://docs.merge.dev/home.md).
 
 ### 2. Target users and buyer
 
@@ -682,7 +682,7 @@ G2 FAQ themes: users want **broader coverage**, richer custom mapping, and bette
 
 ### 12. Lesson for CloudEagle
 
-Borrow Merge’s common model, scoped OAuth, redaction, and audit log — not its “we maintain a fixed catalogue” shape.
+Borrow Merge’s common model, scoped OAuth, redaction, and audit log, not its “we maintain a fixed catalogue” shape.
 
 ---
 
@@ -698,7 +698,7 @@ Product engineers embedding integrations or agent tool-calling in their own SaaS
 
 ### 4. Solution and core features
 
-Official pricing page (fetched 1 Dec 2026): auth with **1,500+** APIs and MCPs; **27,000+** pre-built tools, triggers, and syncs; custom tools; real-time webhooks; embeddable auth UI; logs; SOC 2 Type II. Isolated environments (dev / staging / prod). Self-hosting is an Enterprise feature; the core repo is Elastic License 2.0. Custom tools are code-first (extend templates), not a docs-URL builder. ([pricing](https://nango.dev/pricing), [customize tools](https://nango.dev/docs/guides/tools/customize-tools)). Note: the GitHub tagline recorded on 30 Nov 2026 said **1,600+** APIs — prefer the live pricing page’s 1,500+ / 27,000+ wording, and record the conflict.
+Official pricing page (fetched 1 Dec 2026): auth with **1,500+** APIs and MCPs; **27,000+** pre-built tools, triggers, and syncs; custom tools; real-time webhooks; embeddable auth UI; logs; SOC 2 Type II. Isolated environments (dev / staging / prod). Self-hosting is an Enterprise feature; the core repo is Elastic License 2.0. Custom tools are code-first (extend templates), not a docs-URL builder. ([pricing](https://nango.dev/pricing), [customize tools](https://nango.dev/docs/guides/tools/customize-tools)). Note: the GitHub tagline recorded on 30 Nov 2026 said **1,600+** APIs. Prefer the live pricing page’s 1,500+ / 27,000+ wording, and record the conflict.
 
 
 ### 5. User workflow (hands-on)
@@ -751,11 +751,11 @@ Reuse Nango’s isolated dev / staging / prod environments and managed OAuth pat
 
 ### 2. Target users and buyer
 
-IT, procurement, SAM, and FinOps at mid-market and enterprise (G2: strongest in 51–1,000 and 1,000+ employee firms). Named customers on G2’s product copy include AbbVie, Adobe, Atlassian, Hyatt, Intuit, Salesforce, and The Home Depot. Buyer is a CIO / CPO / Head of SAM — the same buyer CloudEagle wants.
+IT, procurement, SAM, and FinOps at mid-market and enterprise (G2: strongest in 51 to 1,000 and 1,000+ employee firms). Named customers on G2’s product copy include AbbVie, Adobe, Atlassian, Hyatt, Intuit, Salesforce, and The Home Depot. Buyer is a CIO / CPO / Head of SAM, the same buyer CloudEagle wants.
 
 ### 4. Solution and core features
 
-Five connection methods. As of 16 Sep 2026: **61 bespoke direct integrations** (licence usage and, for usage-priced tools, cost consumption). **Usage Connect** plus **Zybrary (30,000+ apps)** covers the long tail via admin reports / S3. SSO is a **usage proxy only** — Zylo says this plainly, and calls it the least reliable method across the category. MCP exposes Zylo data to assistants. No public AI connector builder. ([blog](https://zylo.com/blog/does-zylo-work-with-your-tech-stack))
+Five connection methods. As of 16 Sep 2026: **61 bespoke direct integrations** (licence usage and, for usage-priced tools, cost consumption). **Usage Connect** plus **Zybrary (30,000+ apps)** covers the long tail via admin reports / S3. SSO is a **usage proxy only**. Zylo says this plainly, and calls it the least reliable method across the category. MCP exposes Zylo data to assistants. No public AI connector builder. ([blog](https://zylo.com/blog/does-zylo-work-with-your-tech-stack))
 
 ### 8. Market and positioning
 
@@ -763,7 +763,7 @@ Direct SMAT competitor. Positions on **data depth over connector count**. Still 
 
 ### 9. Pricing and business numbers
 
-Pricing is **demo / quote only** — no public rate card found. ([book a demo](https://zylo.com/book-a-demo)). Funding: **$72.1M** raised, including **$31.5M Series C** (Nov 2022). ([CB Insights](https://www.cbinsights.com/company/zylo), [PR](https://www.prnewswire.com/news-releases/zylo-secures-31-5m-series-c-to-help-companies-reduce-saas-costs-and-operationalize-renewals-301688319.html)). Valuation **not public**. PitchBook employees **164** (other databases disagree). Direct integrations **61** (16 Sep 2026). G2: **4.7 / 5** from **53** reviews, last updated 4 Nov 2026. ([G2](https://www.g2.com/products/zylo/reviews)).
+Pricing is **demo or quote only**, with no public rate card found. ([book a demo](https://zylo.com/book-a-demo)). Funding: **$72.1M** raised, including **$31.5M Series C** (Nov 2022). ([CB Insights](https://www.cbinsights.com/company/zylo), [PR](https://www.prnewswire.com/news-releases/zylo-secures-31-5m-series-c-to-help-companies-reduce-saas-costs-and-operationalize-renewals-301688319.html)). Valuation **not public**. PitchBook employees **164** (other databases disagree). Direct integrations **61** (16 Sep 2026). G2: **4.7 / 5** from **53** reviews, last updated 4 Nov 2026. ([G2](https://www.g2.com/products/zylo/reviews)).
 
 ### 10. Strengths (what to borrow)
 
@@ -771,7 +771,7 @@ Honesty about data depth: licence usage vs consumption vs SSO-as-proxy. A genera
 
 ### 11. Weaknesses and user complaints
 
-G2 FAQ: most common go-live is **1–3 months**; users ask for **broader direct integrations**, more flexible reporting, and some report difficult onboarding or contract interactions. ([G2](https://www.g2.com/products/zylo/reviews)). Structurally, **61** direct APIs cannot cover a modern estate; the long tail leans on files and SSO. No AI docs-to-connector product. Access is demo-only.
+G2 FAQ: most common go-live is **1 to 3 months**; users ask for **broader direct integrations**, more flexible reporting, and some report difficult onboarding or contract interactions. ([G2](https://www.g2.com/products/zylo/reviews)). Structurally, **61** direct APIs cannot cover a modern estate; the long tail leans on files and SSO. No AI docs-to-connector product. Access is demo-only.
 
 ### 12. Lesson for CloudEagle
 
@@ -787,7 +787,7 @@ Compete on coverage *and* documented data depth: an AI builder is how to grow pa
 
 ### 2. Target users and buyer
 
-IT, security, and identity teams, typically mid-market (a 2026 review describes a 500–10,000 employee band). Buyer sits in IT/security, with finance on spend. Same competitive set as CloudEagle, with a stronger IGA slant.
+IT, security, and identity teams, typically mid-market (a 2026 review describes a 500 to 10,000 employee band). Buyer sits in IT/security, with finance on spend. Same competitive set as CloudEagle, with a stronger IGA slant.
 
 ### 4. Solution and core features
 
@@ -803,11 +803,11 @@ Closest SMAT peer on catalogue size (nearly 300 vs CloudEagle’s 500+). Now own
 
 ### 10. Strengths (what to borrow)
 
-Multi-method discovery (direct API is only one signal). Identity + spend in one platform — CloudEagle’s CMDB story should include human and non-human identities. High G2 volume relative to Zylo.
+Multi-method discovery (direct API is only one signal). Identity + spend in one platform. CloudEagle’s CMDB story should include human and non-human identities. High G2 volume relative to Zylo.
 
 ### 11. Weaknesses and user complaints
 
-Secondary review (Aug 2026): no published price, no free trial, module add-ons can escalate a quote; browser/desktop discovery agents have coverage gaps. ([Siit](https://www.siit.io/tools/trending/zluri-review)). No AI connector generator. New ownership may worry buyers who just watched Productiv disappear — this is a market context point, not a proven Zluri product defect. Access is not self-serve.
+Secondary review (Aug 2026): no published price, no free trial, module add-ons can escalate a quote; browser/desktop discovery agents have coverage gaps. ([Siit](https://www.siit.io/tools/trending/zluri-review)). No AI connector generator. New ownership may worry buyers who just watched Productiv disappear. This is a market context point, not a proven Zluri product defect. Access is not self-serve.
 
 ### 12. Lesson for CloudEagle
 
@@ -832,8 +832,8 @@ Ratings and stars are as of the dates in the sources (G2 pages fetched 1 Dec 202
 | **Kill switch / rollback** | Unpublish / stop sync (platform-level, not a dedicated builder kill switch) | Pause connection | Stop / undeploy pipeline | Chat-history rollback; unrelease | Logs; project isolation | Disconnect Linked Account | Disable connection / env | Vendor ops | Vendor ops |
 | **Public AI docs→connector?** | **Yes** (beta) | **Yes** (developer plugins) | **Yes** | **Yes** (MCP; in-app gated) | **Partial** (Andi beta) | No | No | No | No |
 | **Self-serve to try** | 14-day Cloud trial, no card; OSS. Builder may be offline on Cloud. | 14-day trial; SDK local | OSS + 14-day hosted, $30 credits, no card | Free/trial signup; in-app builder may be gated | Free signup | 3 Linked Accounts free | Free tier | Demo only | Invite / demo only |
-| **Pricing (public)** | Core free; Standard from $20/mo; Plus from $189/mo | Free MAR cap; then usage (examples ~$16–$425/connector/mo) | OSS free; hosted $10/hour | Quote only | Quote, by actions | $650/mo Launch after 3 free | Free; then $50/mo + usage | Quote only | Quote only |
-| **Funding / valuation** | $181M / val. not public | $853M / last $5.6B (2021) | $14.2M listed by CB Insights (unconfirmed vs press release) | ~$415–441M / last $5.7B (2021) | $20M / val. not public | $75M / $317M (2023) | $7.5M seed / val. not public | $72.1M / val. not public | Deal value not public |
+| **Pricing (public)** | Core free; Standard from $20/mo; Plus from $189/mo | Free MAR cap; then usage (examples ~$16 to $425/connector/mo) | OSS free; hosted $10/hour | Quote only | Quote, by actions | $650/mo Launch after 3 free | Free; then $50/mo + usage | Quote only | Quote only |
+| **Funding / valuation** | $181M / val. not public | $853M / last $5.6B (2021) | $14.2M listed by CB Insights (unconfirmed vs press release) | ~$415 to 441M / last $5.7B (2021) | $20M / val. not public | $75M / $317M (2023) | $7.5M seed / val. not public | $72.1M / val. not public | Deal value not public |
 | **Scale marker** | 700+ connectors; 22.5k GH stars; G2 4.4/80 | 700+ connectors; G2 4.3/857 | 6.2k GH stars; 11k+ Context sources | 17k+ connectors (official); G2 4.7/860 | Customers named, not counted | 260+ / 190+ (docs floor); G2 4.7/253 | 1,500+ APIs; 13.4k GH stars | 61 direct APIs; G2 4.7/53 | ~300 integrations; G2 4.6/177 |
 
 ### What hands-on use showed
@@ -853,9 +853,9 @@ These are gaps that **no player in this set solves well**, including the closest
 
 1. **Users, usage, and licence connectors are still hand-built.** Airbyte, Fivetran, dltHub, Workato, and Ampersand will help you talk to an API. None of them produce a reviewable connector whose job is “list users, measure usage, and explain licences and entitlements.” Zylo (61 direct APIs), Zluri (~300), Flexera/Snow (26 official SaaS connectors in the earlier landscape note), and CloudEagle (500+) still grow those catalogues with engineers, then stretch coverage with SSO, file drops, or browser/finance discovery. SSO is a **usage proxy**, as Zylo itself says.
 
-2. **The builder UX is built for developers, not IT admins.** Fivetran, dltHub, Ampersand, and Workato’s MCP path all assume a coding agent or an SDK. Airbyte is the only low-code form, and even that expects someone who can debug pagination and YAML. The CloudEagle buyer — IT and procurement — cannot be asked to run Claude Code.
+2. **The builder UX is built for developers, not IT admins.** Fivetran, dltHub, Ampersand, and Workato’s MCP path all assume a coding agent or an SDK. Airbyte is the only low-code form, and even that expects someone who can debug pagination and YAML. The CloudEagle buyer, IT and procurement, cannot be asked to run Claude Code.
 
-3. **Governance is uneven, and the builder itself can be dangerous.** dltHub’s secret hygiene (values hidden from the AI, limited first run, validation), Fivetran’s scored REQUIRED checks and paused-by-default deploy, Workato’s accept/reject-then-release-and-versions gate, Nango’s dev/prod environments with masked secrets and logs, and Ampersand’s separate dev/prod projects are all strong *pieces*. Nobody packages them as one admin-facing path: sandbox → mapping approval → code approval → production + kill switch + audit. The 1 Dec 2026 Airbyte walkthrough — Builder HTTP 403 during a major/partial Cloud outage, on top of the public Connector Builder RCE advisory — is the practical warning: generated or low-code connectors run with real credentials and must be treated as an attack surface.
+3. **Governance is uneven, and the builder itself can be dangerous.** dltHub’s secret hygiene (values hidden from the AI, limited first run, validation), Fivetran’s scored REQUIRED checks and paused-by-default deploy, Workato’s accept/reject-then-release-and-versions gate, Nango’s dev/prod environments with masked secrets and logs, and Ampersand’s separate dev/prod projects are all strong *pieces*. Nobody packages them as one admin-facing path: sandbox → mapping approval → code approval → production + kill switch + audit. The 1 Dec 2026 Airbyte walkthrough (Builder HTTP 403 during a major/partial Cloud outage, on top of the public Connector Builder RCE advisory) is the practical warning: generated or low-code connectors run with real credentials and must be treated as an attack surface.
 
 4. **Freshness when the docs change is unsolved as a product.** Vendors maintain their own catalogues. Custom / generated connectors are mostly fire-and-forget. There is no widely shipped “the Calendly docs changed, here is a diff, here is a failing contract test, approve or roll back” loop. Ampersand names the drift problem; Andi is still beta. dltHub’s background agents are the closest commercial hint, and they are aimed at pipeline maintenance, not SMAT contract tests.
 
@@ -863,7 +863,7 @@ These are gaps that **no player in this set solves well**, including the closest
 
 6. **Safe promotion to production is rare.** Local tests (Fivetran, dlt) and a Test panel (Airbyte) still hit real APIs if the user pastes production keys. Workato tells you to use a non-prod account; it cannot enforce that the account *is* non-prod. A true sandbox with synthetic or scoped data, followed by a human promotion, is still mostly a design, not a default.
 
-7. **The 2026 SMAT market made lock-in and catalogue risk salient.** Productiv shut down (customers notified 2 Aug 2026, shutdown 6 Aug 2026). Torii agreed to join Freshworks (12 Oct 2026). Zluri was acquired by Infotech (14–27 Oct 2026). Vendr joined Vertice (1 Jun 2026). Buyers now care who owns the connectors and whether the data can leave. A builder that emits reviewable, portable connectors is an answer; a black-box catalogue is not.
+7. **The 2026 SMAT market made lock-in and catalogue risk salient.** Productiv shut down (customers notified 2 Aug 2026, shutdown 6 Aug 2026). Torii agreed to join Freshworks (12 Oct 2026). Zluri was acquired by Infotech (14 to 27 Oct 2026). Vendr joined Vertice (1 Jun 2026). Buyers now care who owns the connectors and whether the data can leave. A builder that emits reviewable, portable connectors is an answer; a black-box catalogue is not.
 
 8. **Unified APIs and iPaaS will not become the system of record for renewals.** Merge, Nango, Workato, and Zapier-class tools automate or normalise other jobs. They will not, on their current trajectories, hold renewal-grade usage history for every long-tail app.
 
@@ -871,22 +871,22 @@ These are gaps that **no player in this set solves well**, including the closest
 
 ## 15. Opportunity for CloudEagle
 
-**Where the builder fits.** CloudEagle already claims **500+** direct integrations on a **$3.5M** raise and a small team (PitchBook **76** employees; LinkedIn **89** as of 25 Nov 2026) — broader direct coverage than Zylo’s 61 APIs or Zluri’s ~300, without a public AI builder today. ([CloudEagle blog, 8 Jul 2026](https://www.cloudeagle.ai/blogs/cloudeagle-ai-hits-500-integrations-what-full-stack-coverage-actually-unlocks), [CB Insights](https://www.cbinsights.com/company/cloudeagleai)). The assignment is the missing path on top of that library: paste any app’s API docs (Calendly as the prototype) → AI maps users and usage → human reviews the mapping and the code → run in a sandbox → promote to production → monitor, alert on doc drift, and kill-switch.
+**Where the builder fits.** CloudEagle already claims **500+** direct integrations on a **$3.5M** raise and a small team (PitchBook **76** employees; LinkedIn **89** as of 25 Nov 2026): broader direct coverage than Zylo’s 61 APIs or Zluri’s ~300, without a public AI builder today. ([CloudEagle blog, 8 Jul 2026](https://www.cloudeagle.ai/blogs/cloudeagle-ai-hits-500-integrations-what-full-stack-coverage-actually-unlocks), [CB Insights](https://www.cbinsights.com/company/cloudeagleai)). The assignment is the missing path on top of that library: paste any app’s API docs (Calendly as the prototype) → AI maps users and usage → human reviews the mapping and the code → run in a sandbox → promote to production → monitor, alert on doc drift, and kill-switch.
 
 **Why now.** The codegen idea is proven in ELT and iPaaS, so the assignment is credible, not science fiction. The SMAT peers have not applied it. The market just lost or absorbed several alternatives, so a durable, customer-owned connector path is timely. AI and usage-priced tools are multiplying faster than a 61- or 300-connector team can hand-write APIs.
 
 **How to win, given this teardown.** Do not compete with Airbyte or Workato on warehouse ELT or recipe automation. Compete on **SaaS-management objects** and **governance as the product**:
 
-- Borrow Airbyte’s paste-docs → review → test → publish screens — and treat its outage plus the Builder RCE advisory as an attack-surface warning (sandboxing, least-privilege scopes, a kill switch).
+- Borrow Airbyte’s paste-docs → review → test → publish screens, and treat its outage plus the Builder RCE advisory as an attack-surface warning (sandboxing, least-privilege scopes, a kill switch).
 - Borrow dltHub’s secrets hidden from the AI, limited first run (`dev_mode`, `add_limit(1)`), and validate-before-done checklist.
 - Borrow Fivetran’s scored REQUIRED checks and paused-by-default promotion (a human must unpause).
-- Borrow Workato’s accept/reject of AI changes, explicit release gate, and version history — plus its non-prod / no-secrets language and PRD habit (only users, usage, licences — no destructive wrappers).
+- Borrow Workato’s accept/reject of AI changes, explicit release gate, and version history, plus its non-prod / no-secrets language and PRD habit (only users, usage, licences, and no destructive wrappers).
 - Borrow Ampersand’s deterministic harness and separate dev vs prod projects.
 - Borrow Nango’s isolated dev/prod environments, masked secrets, and logs.
-- Borrow Merge’s common model, scopes, redaction, and audit log — applied to SMAT objects.
+- Borrow Merge’s common model, scopes, redaction, and audit log, applied to SMAT objects.
 - Borrow Zylo’s honesty about data depth, and clear that bar in every generated connector.
 
-**AI-native CMDB tie-in.** An AI-native CMDB — a live inventory of apps, human and non-human identities, usage, and spend — only works if every app can be connected quickly and safely. The builder is how data flows into that CMDB. Unified APIs and iPaaS remain complementary (MCP out, perhaps a common model in). They are not the system of record. CloudEagle should own the SMAT object model and the promotion / audit / kill-switch layer, and treat client codegen, pagination, and MCP as borrowed machinery.
+**AI-native CMDB tie-in.** An AI-native CMDB, a live inventory of apps, human and non-human identities, usage, and spend, only works if every app can be connected quickly and safely. The builder is how data flows into that CMDB. Unified APIs and iPaaS remain complementary (MCP out, perhaps a common model in). They are not the system of record. CloudEagle should own the SMAT object model and the promotion / audit / kill-switch layer, and treat client codegen, pagination, and MCP as borrowed machinery.
 
 That is the whitespace: **an AI builder for users, usage, and licences, safe enough for an IT admin, feeding an AI-native CMDB.**
 

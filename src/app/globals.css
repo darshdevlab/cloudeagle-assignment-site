@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand v2.0 — palette C Marigold Butter. Large surfaces are white; butter is small panels only. Never yellow text on light grounds. */
+/* Brand v2.0: palette C Marigold Butter. Large surfaces are white; butter is small panels only. Never yellow text on light grounds. */
 :root, [data-theme="light"] {
   --bg: #FFFFFF;
   --surface: #FFFFFF;
@@ -239,7 +239,7 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
 }
 
 
-/* Light / dark mark swap — both assets are in the DOM so the correct one is ready before hydration. */
+/* Light / dark mark swap: both assets are in the DOM so the correct one is ready before hydration. */
 [data-theme="light"] .mark-on-dark,
 [data-theme="dark"] .mark-on-light { display: none; }
 [data-theme="light"] .mark-on-light,
@@ -671,7 +671,7 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
     max-width: clamp(112px, 18vh, 152px);
   }
 }
-/* Intro at 1920+: title 72–88px, photo 220–260px, body 18px. */
+/* Intro at 1920+: title 72 to 88px, photo 220 to 260px, body 18px. */
 @media (min-width: 1920px) {
   .intro-screen-inner { max-width: min(100%, 90rem); padding: 80px 24px 32px; }
   .intro-title { font-size: clamp(72px, 4.2vw, 88px); }
@@ -687,7 +687,7 @@ html[data-tour-active] [data-tour="sidebar"] a:not([aria-current="page"]):focus 
   .intro-review { min-height: 56px; padding: 0 40px; font-size: 18px; }
 }
 
-/* responsive: shell — large monitors.
+/* responsive: shell on large monitors.
    The page column uses --page-max so tables, tiles and galleries can fill it.
    Body copy uses --content-max so line length stays readable. */
 #site { margin-left: auto; margin-right: auto; max-width: min(100%, var(--site-max)); }
@@ -2001,7 +2001,7 @@ aside .sidebar-col {
 .prd-sub-first { margin-top: 0; }
 .prd-sub { scroll-margin-top: 5rem; }
 
-/* PRD sections 5–9 (generated connector) and the section 4 placeholder */
+/* PRD sections 5 to 9 (generated connector) and section 4 */
 .prd-placeholder { margin: 0; padding: 1.4rem 1.5rem 1.55rem; border: 1px dashed var(--border); border-radius: 14px; background: var(--surface-tint); max-width: var(--content-max); }
 .prd-placeholder-title { margin: 0.7rem 0 0.45rem; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
 .prd-placeholder p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }

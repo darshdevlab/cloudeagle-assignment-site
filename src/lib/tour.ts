@@ -21,7 +21,7 @@ export const FULL_TOUR_STEPS: TourStep[] = [
     selector: '[data-tour="sidebar"]',
     drawer: true,
     title: "Ten sections",
-    body: "The sidebar lists ten sections, from About me and Start here through competitor analysis to metrics and the roadmap. I researched and trialled these products on 30 Nov – 1 Dec 2026 (IST).",
+    body: "The sidebar lists ten sections, from About me and Start here through competitor analysis to metrics and the roadmap. I researched and trialled these products on 30 Nov to 1 Dec 2026 (IST).",
   },
   {
     id: "start-answer",
@@ -35,7 +35,7 @@ export const FULL_TOUR_STEPS: TourStep[] = [
     route: "/competitors",
     selector: '[data-tour="competitor-index"]',
     title: "Competitor analysis",
-    body: "Six products tried hands-on on a free tier on 1 December 2026, plus three adjacent tools — Merge, Zylo and Zluri — for market context. Every claim has a source URL or a dated observation.",
+    body: "Six products tried hands-on on a free tier on 1 December 2026, plus three adjacent tools (Merge, Zylo and Zluri) for market context. Every claim has a source URL or a dated observation.",
   },
   {
     id: "fivetran-lesson",

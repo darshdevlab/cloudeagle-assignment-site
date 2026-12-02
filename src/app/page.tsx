@@ -38,7 +38,7 @@ export default function AboutMe() {
   return (
     <div className="about-page px-6 pb-12 pt-8 lg:px-0 lg:pb-14 lg:pl-16 lg:pr-8 lg:pt-[72px]">
       <div className="w-full min-w-0 max-w-[960px]">
-        {/* Identity — photo and name open the site on the intro screen above this shell */}
+        {/* Identity: photo and name open the site on the intro screen above this shell */}
         <div>
           <p className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
             About me
@@ -105,7 +105,7 @@ export default function AboutMe() {
           </aside>
         </div>
 
-        {/* Row 3: tour tiles. Meta line omitted — a duration for the tour would be a guess. */}
+        {/* Row 3: tour tiles. Meta line omitted, because a duration for the tour would be a guess. */}
         <section className="mt-8 lg:mt-12" aria-labelledby="tour-tiles-label">
           <p id="tour-tiles-label" className="font-mono text-[12px] font-medium uppercase leading-none tracking-[0.12em] text-muted">
             What’s inside the tour

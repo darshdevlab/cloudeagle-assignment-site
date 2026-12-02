@@ -6,18 +6,33 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/deliverables",
+      "destination": "/prd",
+      "statusCode": 308
+    },
+    {
+      "source": "/deliverables.txt",
+      "destination": "/prd",
+      "statusCode": 308
+    },
+    {
+      "source": "/deliverables.html",
+      "destination": "/prd",
+      "statusCode": 308
+    },
+    {
       "source": "/solution-and-deliverables",
-      "destination": "/deliverables",
+      "destination": "/prd",
       "statusCode": 308
     },
     {
       "source": "/solution-and-deliverables.txt",
-      "destination": "/deliverables",
+      "destination": "/prd",
       "statusCode": 308
     },
     {
       "source": "/solution-and-deliverables.html",
-      "destination": "/deliverables",
+      "destination": "/prd",
       "statusCode": 308
     },
     {

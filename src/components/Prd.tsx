@@ -40,7 +40,7 @@ export function PrdContents() {
     <nav id="contents" aria-labelledby="contents-h" className="prd-contents scroll-mt-24">
       <div className="prd-contents-top">
         <h2 id="contents-h" className="overview-kicker">Contents: 24 sections</h2>
-        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1–9 <span className="prd-tag prd-tag-next">Coming next</span> 10 onwards</p>
+        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1 to 9 <span className="prd-tag prd-tag-next">Coming next</span> 10 onwards</p>
       </div>
       <ol className="prd-contents-list">
         {PRD_SECTIONS.map((s) => {
