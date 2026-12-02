@@ -2015,3 +2015,63 @@ aside .sidebar-col {
   .prd-code code { font-size: 13.5px; }
   .prd-gen-block { max-width: min(var(--content-max), 70ch); }
 }
+
+/* PRD section 4: solution flows, agents, numbered step cards. */
+.prd-flow { margin: 0; max-width: var(--wide-max); min-width: 0; }
+.prd-flow .prd-h3 { margin-bottom: 0.7rem; }
+.prd-flow-intro { margin: 0 0 1rem; max-width: var(--content-max); font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.prd-flow-fig { margin: 0; min-width: 0; max-width: 100%; }
+.prd-flow-zoom { max-width: 100%; min-width: 0; }
+.prd-flow-zoom img { max-width: 100%; height: auto; }
+/* FigJam diagrams should stay at their authored contrast in both themes. */
+[data-theme="dark"] .prd-flow-zoom img,
+[data-theme="dark"] .prd-flow-light img { filter: none; }
+.prd-flow-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 12.5rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface-tint);
+  color: var(--muted);
+  text-align: center;
+}
+.prd-flow-missing-title { margin: 0.45rem 0 0; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--text); }
+.prd-flow-missing-file { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 36ch; text-wrap: pretty; }
+.prd-flow-actions { margin: 0.85rem 0 0; }
+.prd-agents { margin: 1.5rem 0 0; min-width: 0; }
+.prd-agents-title { margin: 0 0 0.85rem; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--text); }
+.prd-agents-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; min-width: 0; }
+.prd-agent { margin: 0; padding: 0.95rem 1rem 1.05rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
+.prd-agent-name { margin: 0; font-weight: 650; font-size: 15.5px; letter-spacing: -0.01em; color: var(--text); }
+.prd-agent-family { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 0.65rem; margin: 0.25rem 0 0.7rem; }
+.prd-agent-fam { display: inline-flex; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-tint); font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); }
+.prd-agent-model { font-size: 13px; color: var(--muted); }
+.prd-agent-row, .prd-step-row { display: grid; grid-template-columns: 7.2rem 1fr; gap: 0.55rem 0.85rem; margin: 0 0 0.45rem; font-size: 14.5px; line-height: 1.5; color: var(--text); text-wrap: pretty; min-width: 0; }
+.prd-agent-row:last-child, .prd-step-row:last-child { margin-bottom: 0; }
+.prd-step-k { margin: 0.15rem 0 0; font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.prd-steps { list-style: none; margin: 1.15rem 0 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; min-width: 0; }
+.prd-step { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 0.9rem; margin: 0; padding: 0.95rem 1rem 1.05rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
+.prd-step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.85rem; height: 1.85rem; margin-top: 0.1rem; border-radius: 999px; background: var(--surface-tint); border: 1px solid var(--border); font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 12px; font-weight: 600; color: var(--text); }
+.prd-step-body { min-width: 0; }
+@media (max-width: 479px) {
+  .prd-agent-row, .prd-step-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  .prd-step-k { margin: 0; }
+}
+@container (min-width: 640px) {
+  .prd-agents-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 880px) {
+  .prd-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 1100px) {
+  .prd-agents-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1920px) {
+  .prd-flow-intro { font-size: 17px; }
+  .prd-agent, .prd-step { padding: 1.05rem 1.15rem 1.15rem; }
+}

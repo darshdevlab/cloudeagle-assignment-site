@@ -40,11 +40,11 @@ export function PrdContents() {
     <nav id="contents" aria-labelledby="contents-h" className="prd-contents scroll-mt-24">
       <div className="prd-contents-top">
         <h2 id="contents-h" className="overview-kicker">Contents: 24 sections</h2>
-        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1–3 and 5–9 <span className="prd-tag prd-tag-next">Coming next</span> 4, then 10 onwards</p>
+        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1–9 <span className="prd-tag prd-tag-next">Coming next</span> 10 onwards</p>
       </div>
       <ol className="prd-contents-list">
         {PRD_SECTIONS.map((s) => {
-          const onPage = s.ready || s.id === "solution-workflow";
+          const onPage = s.ready;
           const row = (
             <>
               <span className="num prd-c-n">{String(s.n).padStart(2, "0")}</span>
@@ -280,24 +280,6 @@ export function PrdProblem() {
         <span className="overview-kicker">What changes</span>
         <span className="overview-takeaway-text">{JOURNEY_CLOSE}</span>
       </p>
-    </section>
-  );
-}
-
-
-export function PrdSolutionPlaceholder() {
-  const sec = PRD_SECTIONS.find((s) => s.id === "solution-workflow")!;
-  return (
-    <section id={sec.id} aria-labelledby={`${sec.id}-h`} className="prd-section scroll-mt-24">
-      <header className="prd-head">
-        <p className="ca-kicker"><span className="num">Section {sec.n}</span></p>
-        <h2 id={`${sec.id}-h`} className="display">{sec.title}</h2>
-      </header>
-      <div className="prd-placeholder">
-        <span className="prd-tag prd-tag-next">Coming next</span>
-        <p className="prd-placeholder-title">Solution workflow (Figma), coming next</p>
-        <p>The screens and the end-to-end user flow will be designed in Figma and written up here. This section is a placeholder so the numbering stays stable.</p>
-      </div>
     </section>
   );
 }

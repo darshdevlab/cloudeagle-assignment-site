@@ -1,13 +1,14 @@
 import { GEN_SUBS } from "@/lib/prd-generated";
 /**
- * PRD page copy (sections 1 to 3 written; 4 is a Figma placeholder; 5 to 9 written).
+ * PRD page copy (sections 1 to 9 written; 10 onwards come next).
  * Every fact comes from the assignment brief, plan.md, model-choice-and-hld.md, teardown.md or competitors.md
- * (researched 30 Nov to 2 Dec 2026, IST). Estimates are labelled as estimates. Nothing here is invented.
+ * (researched 30 Nov to 2 Dec 2026, IST), the Nest roster and HLD, and the FigJam mermaid in
+ * cloudeagle/figjam/subflows. Estimates are labelled as estimates. Nothing here is invented.
  */
 
 export const PRD_TITLE = "PRD: Nest by cloudeagle.ai";
 export const PRD_SUBTITLE =
-  "The product requirements for the AI-Generated Integration Builder. Sections 1 to 3 and 5 to 9 are written. Section 4, the solution workflow in Figma, and sections 10 onwards come next.";
+  "The product requirements for the AI-Generated Integration Builder. Sections 1 to 9 are written. Sections 10 onwards come next.";
 
 export type PrdSection = { n: number; id: string; title: string; ready: boolean };
 
@@ -15,7 +16,7 @@ export const PRD_SECTIONS: PrdSection[] = [
   { n: 1, id: "summary", title: "Summary", ready: true },
   { n: 2, id: "competitor-insight", title: "Competitor insight, comparison and open problems", ready: true },
   { n: 3, id: "problem-and-context", title: "Problem and context", ready: true },
-  { n: 4, id: "solution-workflow", title: "Solution workflow (Figma)", ready: false },
+  { n: 4, id: "solution-workflow", title: "Solution", ready: true },
   { n: 5, id: "auth-setup", title: "Auth setup", ready: true },
   { n: 6, id: "users-and-usage", title: "Code to retrieve users and usage data", ready: true },
   { n: 7, id: "error-handling", title: "Error handling", ready: true },
@@ -235,6 +236,15 @@ export type PrdSub = { n: string; id: string; title: string };
 
 export const PRD_SUBS: Record<number, PrdSub[]> = {
   ...GEN_SUBS,
+  4: [
+    { n: "4.0", id: "solution-overview", title: "Solution overview" },
+    { n: "4.1", id: "user-gets-in", title: "User gets in" },
+    { n: "4.2", id: "docs-and-spec", title: "Reading the docs and the spec" },
+    { n: "4.3", id: "build-test-fix", title: "Build, test and fix loop" },
+    { n: "4.4", id: "gates-and-review", title: "Automatic gates and optional human review" },
+    { n: "4.5", id: "prod-monitor-rollback", title: "Production sync, monitoring and rollback" },
+    { n: "4.6", id: "failure-kill-switch", title: "Failure handling and kill switch" },
+  ],
   1: [
     { n: "1.1", id: "summary-at-a-glance", title: "Nest at a glance" },
     { n: "1.2", id: "what-and-why", title: "What we build and why" },
