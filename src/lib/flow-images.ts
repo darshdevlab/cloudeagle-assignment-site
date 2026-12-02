@@ -7,14 +7,17 @@ export type FlowImageMeta = {
   height: number;
 };
 
-/** Build-time lookup for /public/prd/flows/*.png (or jpg/webp). Missing files are expected until FigJam exports are attached. */
-export function getFlowImage(file: string): FlowImageMeta | null {
-  const abs = join(process.cwd(), "public", "prd", "flows", file);
+/** Public folder for FigJam exports on the Solution and Deliverables page. */
+export const SOLUTION_FLOWS_DIR = "solution-and-deliverables/flows";
+
+/** Build-time lookup for files under /public. Missing 4-1.png–4-6.png are expected until those exports are attached. */
+export function getFlowImage(file: string, dir = SOLUTION_FLOWS_DIR): FlowImageMeta | null {
+  const abs = join(process.cwd(), "public", dir, file);
   if (!existsSync(abs)) return null;
   const buf = readFileSync(abs);
   const dim = readDim(buf);
   return {
-    src: `/prd/flows/${file}`,
+    src: `/${dir}/${file}`,
     width: dim?.w ?? 1600,
     height: dim?.h ?? 900,
   };

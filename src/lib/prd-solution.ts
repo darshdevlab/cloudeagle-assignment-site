@@ -2,8 +2,9 @@
  * PRD section 4 (Solution). Copy follows the FigJam mermaid in
  * /workspace/cloudeagle/figjam/subflows (4.1–4.6) and the 4.0 overview brief.
  * Agent roles, model families and access come from the Nest roster and HLD.
- * Human review is optional and configurable. Diagrams are attached later as
- * /prd/flows/4-0.png through 4-6.png.
+ * Human review is optional and configurable. Diagrams live at
+ * /solution-and-deliverables/flows/4-0.png through 4-6.png.
+ * 4-0.png is the existing FigJam overview; 4-1.png–4-6.png are attached later.
  */
 
 export const FIGJAM_BOARD_URL = "https://www.figma.com/board/2x6AGIHovsYTRY3uf4Zmjz";
@@ -401,3 +402,58 @@ export const SOLUTION_FLOWS: SolutionFlow[] = [
     ],
   },
 ];
+
+export const SOLUTION_PAGE_TITLE = "Solution and Deliverables";
+export const SOLUTION_PAGE_SUBTITLE =
+  "The end-to-end Nest workflow, from sign-in through optional review, production and rollback, and where the assignment’s three deliverables live.";
+
+export const DELIVERABLES_INTRO =
+  "CloudEagle asked for three deliverables: a Figma design, safeguards, and a prototype with a model choice. This is where they live so far. Nothing here is a live demo login.";
+
+export type DeliverableLink = { href: string; label: string; external?: boolean };
+
+export type SolutionDeliverable = {
+  n: string;
+  title: string;
+  body: string;
+  status?: string;
+  links: DeliverableLink[];
+};
+
+export const SOLUTION_DELIVERABLES: SolutionDeliverable[] = [
+  {
+    n: "1",
+    title: "Figma design",
+    body: "How the front end will look, and the user flows behind the application. The workflow diagrams on this page come from the FigJam board. The screen design lives in the Figma prototype file r3bWwQsnFIF5L3UF35MJbn.",
+    links: [
+      { href: "https://www.figma.com/design/r3bWwQsnFIF5L3UF35MJbn", label: "Open the Figma prototype file", external: true },
+      { href: FIGJAM_BOARD_URL, label: "Open the workflow board in FigJam", external: true },
+    ],
+  },
+  {
+    n: "2",
+    title: "Safeguards",
+    body: "Generated code runs in a Vercel Sandbox first, GET-only and read-only, with tokens held by the Tool Gateway. Automatic gates decide by default; human review is optional and configurable. A kill switch can stop a run and deny all sandboxes. Auth, error handling and logging for the generated connector are in the PRD; the longer safeguards and harnessing write-up is still coming there.",
+    links: [
+      { href: "#gates-and-review", label: "4.4 Automatic gates and optional review" },
+      { href: "#failure-kill-switch", label: "4.6 Failure handling and kill switch" },
+      { href: "/prd#auth-setup", label: "PRD: Auth setup" },
+      { href: "/prd#error-handling", label: "PRD: Error handling" },
+      { href: "/prd#logging", label: "PRD: Logging" },
+      { href: "/prd#safeguards-and-harnessing", label: "PRD: Safeguards and harnessing (coming next)" },
+    ],
+  },
+  {
+    n: "3",
+    title: "Prototype and model choice",
+    body: "The Nest prototype uses Calendly as the worked example. It is in preview / in progress. A demo login is not published here. Which model each agent uses, and why, will be written in the PRD’s AI model and choice section. The roster in 4.0 already lists each agent’s model family.",
+    status: "Preview / in progress",
+    links: [
+      { href: "/prd#ai-model-and-choice", label: "PRD: AI model and choice (coming next)" },
+      { href: "#solution-overview", label: "Agents at a glance" },
+    ],
+  },
+];
+
+export const PRD_SOLUTION_POINTER =
+  "The solution workflow — the overview, the agents, and steps 4.0 to 4.6 — and the assignment deliverables now live on their own page, after this PRD.";

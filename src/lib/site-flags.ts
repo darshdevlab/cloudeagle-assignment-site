@@ -24,8 +24,11 @@ export const OVERVIEW_HREF = "/start";
 /** Second page of the trimmed site. Not under /competitors, which stays hidden and 308-redirected. */
 export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
 
-/** Third page of the trimmed site: the PRD (sections 1 to 3 written so far). */
+/** Third page of the trimmed site: the PRD. */
 export const PRD_HREF = "/prd";
+
+/** Fourth page of the trimmed site: Solution and Deliverables. Not /solution, which stays hidden and 308-redirected. */
+export const SOLUTION_HREF = "/solution-and-deliverables";
 
 /** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */
 export const CA_WALKTHROUGH_HREF = `${COMPETITOR_ANALYSIS_HREF}/walkthrough`;
@@ -43,6 +46,7 @@ export const VISIBLE_ROUTES: readonly string[] = [
   CA_COMPETITORS_HREF,
   CA_GAP_HREF,
   PRD_HREF,
+  SOLUTION_HREF,
   ...CA_PRODUCT_SLUGS.map(caProductHref),
 ];
 

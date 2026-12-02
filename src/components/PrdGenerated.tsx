@@ -26,7 +26,7 @@ export default function PrdGenerated() {
               <p className="prd-gen-body">{sub.body}</p>
             </div>
           ))}
-          <div id={sec.n === 5 ? "auth-example" : sec.n === 6 ? "usage-example" : sec.n === 7 ? "errors-example" : sec.n === 8 ? "pagination-example" : "logging-example"} className="prd-gen-block scroll-mt-24">
+          <div id={sec.n === 4 ? "auth-example" : sec.n === 5 ? "usage-example" : sec.n === 6 ? "errors-example" : sec.n === 7 ? "pagination-example" : "logging-example"} className="prd-gen-block scroll-mt-24">
             <h3 className="prd-h3 prd-sub">
               <span className="num prd-sub-n">{sec.n}.5</span>
               <span>Example</span>

@@ -2075,3 +2075,34 @@ aside .sidebar-col {
   .prd-flow-intro { font-size: 17px; }
   .prd-agent, .prd-step { padding: 1.05rem 1.15rem 1.15rem; }
 }
+
+/* Wide FigJam overviews (e.g. 4-0 at 2400×424): pan inside the figure so the page does not overflow. */
+.prd-flow-pan { max-width: 100%; min-width: 0; }
+.prd-flow-pan-hint { margin: 0 0 0.45rem; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.prd-flow-pan-scroll { overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+.prd-flow-pan-scroll .prd-flow-zoom { width: max-content; max-width: none; min-width: 100%; }
+.prd-flow-pan-scroll .prd-flow-zoom img { width: auto; max-width: none; height: auto; min-width: min(2400px, 72rem); }
+
+/* PRD pointer to the Solution and Deliverables page. */
+.prd-sol-pointer { margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--border); max-width: var(--wide-max); min-width: 0; }
+.prd-sol-pointer-line { margin: 0 0 1rem; max-width: var(--content-max); font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.prd-sol-pointer-actions { margin: 0.85rem 0 0; display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+/* Deliverables mapping on the Solution page. */
+.prd-deliv { margin: 2.75rem 0 0; max-width: var(--wide-max); min-width: 0; }
+.prd-deliv-intro { margin: 0 0 1rem; max-width: var(--content-max); font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.prd-deliv-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: 1fr; min-width: 0; }
+.prd-deliv-card { margin: 0; padding: 1rem 1.1rem 1.15rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
+.prd-deliv-k { margin: 0 0 0.35rem; font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.prd-deliv-card h3 { margin: 0 0 0.45rem; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--text); }
+.prd-deliv-card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
+.prd-deliv-card p + p { margin-top: 0.45rem; }
+.prd-deliv-links { margin: 0.7rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.prd-tag-progress { border-style: solid; }
+@container (min-width: 880px) {
+  .prd-deliv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.prd-sol-body { margin: 0; padding: 0; max-width: var(--wide-max); min-width: 0; }
+.prd-sol-body > .prd-lede { margin-top: 0; }
+.prd-sol-body > .prd-flow:first-of-type .prd-h3 { margin-top: 1.5rem; }

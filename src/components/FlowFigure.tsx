@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * Responsive figure for a FigJam export at /prd/flows/4-X.png.
+ * Responsive figure for a FigJam export at /solution-and-deliverables/flows/4-X.png.
  * Missing files show a 'Diagram loading' placeholder (expected until the board is exported).
  * Present files open a native <dialog> lightbox, same pattern as ZoomShot.
  */
@@ -47,8 +47,12 @@ export default function FlowFigure({ file, alt, caption, image }: Props) {
     );
   }
 
+  const pan = image.width / image.height >= 3;
+
   return (
-    <figure className="prd-flow-fig">
+    <figure className={`prd-flow-fig${pan ? " prd-flow-pan" : ""}`}>
+      {pan ? <p className="prd-flow-pan-hint">Scroll sideways to see the full diagram, or enlarge it.</p> : null}
+      <div className={pan ? "prd-flow-pan-scroll" : undefined}>
       <button
         ref={triggerRef}
         type="button"
@@ -71,6 +75,7 @@ export default function FlowFigure({ file, alt, caption, image }: Props) {
           <span className="sr-only"> (opens the full diagram in a dialog)</span>
         </span>
       </button>
+      </div>
       <figcaption className="sr-only">{caption}</figcaption>
 
       {open && (
