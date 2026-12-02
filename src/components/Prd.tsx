@@ -131,19 +131,20 @@ export function PrdSummary() {
         <figure className="prd-arch-fig">
           <a href="/prd/nest-architecture.jpg" target="_blank" rel="noreferrer" aria-label="Open the architecture diagram full size in a new tab">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/prd/nest-architecture.jpg" width={1280} height={720} alt={ARCH_ALT} decoding="async" />
+            <img src="/prd/nest-architecture.jpg" width={1280} height={210} alt={ARCH_ALT} decoding="async" />
           </a>
-          <figcaption>High-level flow of Nest, from a docs URL to a monitored production connector. Select the image to open it full size.</figcaption>
+          <figcaption>The Nest flow, left to right. Optional human review is the dashed step: it is skipped unless a check fails, a threshold trips, or the customer turns it on. Select the image to open it full size.</figcaption>
         </figure>
         <ol className="prd-arch-steps" aria-label="How to read the diagram">
           {ARCH_STEPS.map((s, i) => (
-            <li key={s.t}>
+            <li key={s.t} className={s.optional ? "prd-arch-optional" : undefined}>
               <span className="num prd-arch-n" aria-hidden="true">{i + 1}</span>
-              <span><strong>{s.t}.</strong> {s.d}</span>
+              <span className="prd-arch-t">{s.t}{s.optional && <> <span className="prd-tag prd-tag-next">Optional</span></>}</span>
+              <span className="prd-arch-d">{s.d}</span>
             </li>
           ))}
-          <li className="prd-arch-note"><ShieldCheck size={16} strokeWidth={ICON_STROKE} aria-hidden="true" /><span>{ARCH_NOTE}</span></li>
         </ol>
+        <p className="prd-arch-note"><ShieldCheck size={16} strokeWidth={ICON_STROKE} aria-hidden="true" /><span>{ARCH_NOTE}</span></p>
       </div>
     </section>
   );
@@ -262,6 +263,7 @@ export function PrdProblem() {
 
       <SubHead section={3} n="3.3" />
       <p className="ca-note prd-note prd-journey-note">{JOURNEY_NOTE}</p>
+      <p className="ca-note prd-journey-hint">Scroll or swipe sideways to see all seven steps.</p>
       <ol className="prd-journey" aria-label="Current-state user journey, seven steps">
         {JOURNEY.map((s) => (
           <li key={s.n} className="prd-jstep">
