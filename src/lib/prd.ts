@@ -1,12 +1,13 @@
+import { GEN_SUBS } from "@/lib/prd-generated";
 /**
- * PRD page copy (sections 1 to 3).
+ * PRD page copy (sections 1 to 3 written; 4 is a Figma placeholder; 5 to 9 written).
  * Every fact comes from the assignment brief, plan.md, model-choice-and-hld.md, teardown.md or competitors.md
  * (researched 30 Nov to 2 Dec 2026, IST). Estimates are labelled as estimates. Nothing here is invented.
  */
 
 export const PRD_TITLE = "PRD: Nest by cloudeagle.ai";
 export const PRD_SUBTITLE =
-  "The product requirements for the AI-Generated Integration Builder. Sections 1 to 3 are written. Sections 4 to 18 come next.";
+  "The product requirements for the AI-Generated Integration Builder. Sections 1 to 3 and 5 to 9 are written. Section 4, the solution workflow in Figma, and sections 10 onwards come next.";
 
 export type PrdSection = { n: number; id: string; title: string; ready: boolean };
 
@@ -14,21 +15,27 @@ export const PRD_SECTIONS: PrdSection[] = [
   { n: 1, id: "summary", title: "Summary", ready: true },
   { n: 2, id: "competitor-insight", title: "Competitor insight, comparison and open problems", ready: true },
   { n: 3, id: "problem-and-context", title: "Problem and context", ready: true },
-  { n: 4, id: "goals-and-non-goals", title: "Goals and non-goals", ready: false },
-  { n: 5, id: "assumptions", title: "Assumptions", ready: false },
-  { n: 6, id: "user-persona", title: "User persona", ready: false },
-  { n: 7, id: "user-journey", title: "User journey", ready: false },
-  { n: 8, id: "solution-summary", title: "Solution summary", ready: false },
-  { n: 9, id: "architecture-overview", title: "Architecture overview", ready: false },
-  { n: 10, id: "functional-requirements", title: "Functional requirements", ready: false },
-  { n: 11, id: "infra-setup", title: "Infra setup", ready: false },
-  { n: 12, id: "ai-model-and-choice", title: "AI model and choice", ready: false },
-  { n: 13, id: "safeguards-and-harnessing", title: "Safeguards and harnessing", ready: false },
-  { n: 14, id: "edge-cases-and-failure-handling", title: "Edge cases and failure handling", ready: false },
-  { n: 15, id: "other-constraints", title: "Other constraints", ready: false },
-  { n: 16, id: "release-criteria", title: "Release criteria", ready: false },
-  { n: 17, id: "metrics", title: "Metrics: success, growth, improvement and failure", ready: false },
-  { n: 18, id: "rollout-plan", title: "Rollout plan", ready: false },
+  { n: 4, id: "solution-workflow", title: "Solution workflow (Figma)", ready: false },
+  { n: 5, id: "auth-setup", title: "Auth setup", ready: true },
+  { n: 6, id: "users-and-usage", title: "Code to retrieve users and usage data", ready: true },
+  { n: 7, id: "error-handling", title: "Error handling", ready: true },
+  { n: 8, id: "pagination", title: "Pagination", ready: true },
+  { n: 9, id: "logging", title: "Logging", ready: true },
+  { n: 10, id: "goals-and-non-goals", title: "Goals and non-goals", ready: false },
+  { n: 11, id: "assumptions", title: "Assumptions", ready: false },
+  { n: 12, id: "user-persona", title: "User persona", ready: false },
+  { n: 13, id: "user-journey", title: "User journey", ready: false },
+  { n: 14, id: "solution-summary", title: "Solution summary", ready: false },
+  { n: 15, id: "architecture-overview", title: "Architecture overview", ready: false },
+  { n: 16, id: "functional-requirements", title: "Functional requirements", ready: false },
+  { n: 17, id: "infra-setup", title: "Infra setup", ready: false },
+  { n: 18, id: "ai-model-and-choice", title: "AI model and choice", ready: false },
+  { n: 19, id: "safeguards-and-harnessing", title: "Safeguards and harnessing", ready: false },
+  { n: 20, id: "edge-cases-and-failure-handling", title: "Edge cases and failure handling", ready: false },
+  { n: 21, id: "other-constraints", title: "Other constraints", ready: false },
+  { n: 22, id: "release-criteria", title: "Release criteria", ready: false },
+  { n: 23, id: "metrics", title: "Metrics: success, growth, improvement and failure", ready: false },
+  { n: 24, id: "rollout-plan", title: "Rollout plan", ready: false },
 ];
 
 /* ---------------------------------------------------------------- 1. Summary */
@@ -227,6 +234,7 @@ export const JOURNEY_CLOSE =
 export type PrdSub = { n: string; id: string; title: string };
 
 export const PRD_SUBS: Record<number, PrdSub[]> = {
+  ...GEN_SUBS,
   1: [
     { n: "1.1", id: "summary-at-a-glance", title: "Nest at a glance" },
     { n: "1.2", id: "what-and-why", title: "What we build and why" },

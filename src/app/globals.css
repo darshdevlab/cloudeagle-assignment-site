@@ -2000,3 +2000,18 @@ aside .sidebar-col {
 .prd-sub-n { flex: none; display: inline-flex; padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-tint); font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text); transform: translateY(-0.12em); }
 .prd-sub-first { margin-top: 0; }
 .prd-sub { scroll-margin-top: 5rem; }
+
+/* PRD sections 5–9 (generated connector) and the section 4 placeholder */
+.prd-placeholder { margin: 0; padding: 1.4rem 1.5rem 1.55rem; border: 1px dashed var(--border); border-radius: 14px; background: var(--surface-tint); max-width: var(--content-max); }
+.prd-placeholder-title { margin: 0.7rem 0 0.45rem; font-family: var(--font-fraunces), Georgia, serif; font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); }
+.prd-placeholder p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.prd-gen-intro { max-width: var(--content-max); margin: 2.5rem 0 0; font-size: 1.05rem; line-height: 1.55; color: var(--text); text-wrap: pretty; }
+.prd-gen-block { margin-top: 0.25rem; max-width: var(--content-max); }
+.prd-gen-block .prd-h3 { margin-top: 1.75rem; }
+.prd-gen-body { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.prd-code { margin: 0.7rem 0 0; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-tint); overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
+.prd-code code { display: block; width: max-content; min-width: 100%; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; color: var(--text); white-space: pre; tab-size: 2; word-break: normal; overflow-wrap: normal; text-wrap: nowrap; }
+@media (min-width: 1920px) {
+  .prd-code code { font-size: 13.5px; }
+  .prd-gen-block { max-width: min(var(--content-max), 70ch); }
+}

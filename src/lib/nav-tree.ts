@@ -53,10 +53,16 @@ export function navTree(): TreeNode[] {
       title: "PRD",
       href: PRD_HREF,
       children: [
-        { id: "prd-contents", title: "Contents (18 sections)", href: `${PRD_HREF}#contents` },
+        { id: "prd-contents", title: "Contents (24 sections)", href: `${PRD_HREF}#contents` },
         { id: "prd-summary", title: "1. Summary", href: `${PRD_HREF}#summary` },
         { id: "prd-competitors", title: "2. Competitor insight", href: `${PRD_HREF}#competitor-insight` },
         { id: "prd-problem", title: "3. Problem and context", href: `${PRD_HREF}#problem-and-context` },
+        { id: "prd-solution", title: "4. Solution workflow (Figma)", href: `${PRD_HREF}#solution-workflow` },
+        { id: "prd-auth", title: "5. Auth setup", href: `${PRD_HREF}#auth-setup` },
+        { id: "prd-usage", title: "6. Users and usage", href: `${PRD_HREF}#users-and-usage` },
+        { id: "prd-errors", title: "7. Error handling", href: `${PRD_HREF}#error-handling` },
+        { id: "prd-pagination", title: "8. Pagination", href: `${PRD_HREF}#pagination` },
+        { id: "prd-logging", title: "9. Logging", href: `${PRD_HREF}#logging` },
       ],
     },
   ];
