@@ -13,7 +13,7 @@ type Props = {
 
 /**
  * Responsive figure for a FigJam export at /prd/flows/4-X.png.
- * Missing files show a 'Diagram loading' placeholder (expected until the board is exported).
+ * Missing files show a 'Diagram loading' placeholder.
  * Present files open a native <dialog> lightbox, same pattern as ZoomShot.
  */
 export default function FlowFigure({ file, alt, caption, image }: Props) {

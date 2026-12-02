@@ -4,13 +4,13 @@
  * Agent roles, model families and access come from the Nest roster and HLD.
  * Human review is optional and configurable. Diagrams live at
  * /prd/flows/4-0.png through 4-6.png.
- * 4-0.png is the existing FigJam overview; 4-1.png to 4-6.png are attached later.
+ * 4-0.png is the existing FigJam overview. 4-1.png to 4-6.png are the step-by-step flow exports.
  */
 
 export const FIGJAM_BOARD_URL = "https://www.figma.com/board/2x6AGIHovsYTRY3uf4Zmjz";
 
 export const SOLUTION_LEDE =
-  "This section starts with the options we considered, then the path we chose: agents, a sandbox, and automatic gates, with human review optional. The step-by-step flows are written now. The overview diagram is in place; the other FigJam diagrams attach later as image files.";
+  "This section starts with the options we considered, then the path we chose: agents, a sandbox, and automatic gates, with human review optional. The step-by-step flows and their FigJam diagrams are in place, from the overview through 4.1 to 4.6.";
 
 export type FlowImageFile = "4-0.png" | "4-1.png" | "4-2.png" | "4-3.png" | "4-4.png" | "4-5.png" | "4-6.png";
 
