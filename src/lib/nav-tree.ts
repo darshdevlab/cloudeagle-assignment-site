@@ -1,4 +1,4 @@
-import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, OVERVIEW_HREF, caProductHref } from "./site-flags";
+import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
@@ -45,6 +45,18 @@ export function navTree(): TreeNode[] {
           children: CA_PRODUCT_SLUGS.map((slug) => ({ id: `ca-${slug}`, title: PRODUCT_NAMES[slug], href: caProductHref(slug) })),
         },
         { id: "ca-gap", n: "2.3", title: "Conclusion: the gap", href: CA_GAP_HREF },
+      ],
+    },
+    {
+      id: "prd",
+      n: "03",
+      title: "PRD",
+      href: PRD_HREF,
+      children: [
+        { id: "prd-contents", title: "Contents (18 sections)", href: `${PRD_HREF}#contents` },
+        { id: "prd-summary", title: "1. Summary", href: `${PRD_HREF}#summary` },
+        { id: "prd-competitors", title: "2. Competitor insight", href: `${PRD_HREF}#competitor-insight` },
+        { id: "prd-problem", title: "3. Problem and context", href: `${PRD_HREF}#problem-and-context` },
       ],
     },
   ];
