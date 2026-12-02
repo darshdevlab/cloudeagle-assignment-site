@@ -3,7 +3,7 @@ import { ArrowRight, Code, FlaskConical, Layers, ShieldCheck, Target, Users } fr
 import {
   ARCH_ALT, ARCH_NOTE, ARCH_STEPS, BRIEF_QUOTE, CALENDLY_FACTS, COMP_LEAD, COMP_ROWS, COMP_ROW_NOTE, GLANCE, GOALS, JOURNEY,
   JOURNEY_CLOSE, JOURNEY_NOTE, KEY_BETS, OPEN_PROBLEMS, OPPORTUNITY_BODY, OPPORTUNITY_HEAD, PAIN, PRD_SECTIONS, SUMMARY_ONE_LINE,
-  TARGET_USERS, WHAT_WE_BUILD, WHY_WE_BUILD, type Glance,
+  TARGET_USERS, WHAT_WE_BUILD, WHY_WE_BUILD, sub, type Glance,
 } from "@/lib/prd";
 import { CA_GAP_HREF, COMPETITOR_ANALYSIS_HREF, caProductHref } from "@/lib/site-flags";
 
@@ -17,6 +17,16 @@ function SectionHead({ n, id, title, lede }: { n: number; id: string; title: str
       <h2 id={`${id}-h`} className="display">{title}</h2>
       {lede && <p className="prd-lede">{lede}</p>}
     </header>
+  );
+}
+
+function SubHead({ section, n, extra }: { section: number; n: string; extra?: string }) {
+  const x = sub(section, n);
+  return (
+    <h3 id={x.id} className={`prd-h3 prd-sub ${extra ?? ""}`}>
+      <span className="num prd-sub-n">{x.n}</span>
+      <span>{x.title}</span>
+    </h3>
   );
 }
 
@@ -60,6 +70,7 @@ export function PrdSummary() {
   return (
     <section id={sec.id} aria-labelledby={`${sec.id}-h`} className="prd-section scroll-mt-24">
       <SectionHead n={sec.n} id={sec.id} title={sec.title} />
+      <SubHead section={1} n="1.1" extra="prd-sub-first" />
       <p className="overview-takeaway prd-oneline">
         <span className="overview-kicker">Nest in one line</span>
         <span className="overview-takeaway-text">{SUMMARY_ONE_LINE}</span>
@@ -79,28 +90,33 @@ export function PrdSummary() {
         })}
       </ul>
 
+      <SubHead section={1} n="1.2" />
       <div className="prd-blocks">
         <div className="prd-block">
-          <h3>What we build</h3>
+          <h4>What we build</h4>
           {WHAT_WE_BUILD.map((t) => <p key={t}>{t}</p>)}
         </div>
         <div className="prd-block">
-          <h3>Why we build it</h3>
+          <h4>Why we build it</h4>
           {WHY_WE_BUILD.map((t) => <p key={t}>{t}</p>)}
         </div>
+      </div>
+
+      <SubHead section={1} n="1.3" />
+      <div className="prd-blocks">
         <div className="prd-block">
-          <h3>Goals</h3>
+          <h4>Goals</h4>
           <ol className="prd-ol">{GOALS.map((t) => <li key={t}>{t}</li>)}</ol>
         </div>
         <div className="prd-block">
-          <h3>Target users</h3>
+          <h4>Target users</h4>
           <ul className="prd-ul">
             {TARGET_USERS.map((u) => <li key={u.who}><strong>{u.who}.</strong> {u.why}</li>)}
           </ul>
         </div>
       </div>
 
-      <h3 className="prd-h3">Key bets</h3>
+      <SubHead section={1} n="1.4" />
       <ol className="prd-bets">
         {KEY_BETS.map((b, i) => (
           <li key={b.t}>
@@ -110,7 +126,7 @@ export function PrdSummary() {
         ))}
       </ol>
 
-      <h3 className="prd-h3" id="architecture-image">Architecture at a glance</h3>
+      <SubHead section={1} n="1.5" />
       <div className="prd-arch">
         <figure className="prd-arch-fig">
           <a href="/prd/nest-architecture.jpg" target="_blank" rel="noreferrer" aria-label="Open the architecture diagram full size in a new tab">
@@ -144,7 +160,7 @@ export function PrdCompetitors() {
         <Link href={CA_GAP_HREF} className="prd-btn">See the gap table <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
 
-      <h3 className="prd-h3">How each one handles AI connector building</h3>
+      <SubHead section={2} n="2.1" />
       <div className="prd-table-wrap" role="region" aria-label="Competitor comparison">
         <table className="prd-table">
           <caption className="sr-only">Competitor comparison: who builds connectors with AI, who it is for, and what I found.</caption>
@@ -192,7 +208,7 @@ export function PrdCompetitors() {
       </ul>
       <p className="ca-note prd-note">{COMP_ROW_NOTE}</p>
 
-      <h3 className="prd-h3">Open problems nobody solves</h3>
+      <SubHead section={2} n="2.2" />
       <ol className="prd-problems">
         {OPEN_PROBLEMS.map((p) => (
           <li key={p.t}>
@@ -202,6 +218,7 @@ export function PrdCompetitors() {
         ))}
       </ol>
 
+      <SubHead section={2} n="2.3" />
       <div className="prd-opportunity">
         <span className="overview-kicker">{OPPORTUNITY_HEAD}</span>
         <p className="prd-opp-text">{OPPORTUNITY_BODY}</p>
@@ -221,7 +238,7 @@ export function PrdProblem() {
         <footer>CloudEagle&rsquo;s assignment brief</footer>
       </blockquote>
 
-      <h3 className="prd-h3">Today&rsquo;s pain</h3>
+      <SubHead section={3} n="3.1" />
       <ol className="prd-pain">
         {PAIN.map((p, i) => (
           <li key={p.t} className="prd-pain-card">
@@ -233,8 +250,9 @@ export function PrdProblem() {
         ))}
       </ol>
 
+      <SubHead section={3} n="3.2" />
       <div className="prd-calendly">
-        <p className="overview-kicker">Why every app is different: Calendly, the demo app</p>
+        <p className="overview-kicker">Calendly, the demo app</p>
         <dl>
           {CALENDLY_FACTS.map((f) => (
             <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
@@ -242,7 +260,7 @@ export function PrdProblem() {
         </dl>
       </div>
 
-      <h3 className="prd-h3" id="current-state-journey">Current-state user journey</h3>
+      <SubHead section={3} n="3.3" />
       <p className="ca-note prd-note prd-journey-note">{JOURNEY_NOTE}</p>
       <ol className="prd-journey" aria-label="Current-state user journey, seven steps">
         {JOURNEY.map((s) => (

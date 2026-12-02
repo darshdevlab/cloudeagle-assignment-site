@@ -31,7 +31,7 @@ export default function Toc({ toc }: { toc: TocEntry[] }) {
           {toc.map((t) => (
             <li key={t.id}>
               <a href={`#${t.id}`} aria-current={active === t.id ? "location" : undefined}
-                className={`-ml-px grid grid-cols-[24px_1fr] border-l-2 py-[7px] pl-3 pr-1 ${t.depth > 2 ? "pl-7" : ""} ${active === t.id ? "border-accent font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}>
+                className={`-ml-px grid grid-cols-[28px_1fr] border-l-2 py-[7px] pl-3 pr-1 ${t.depth > 2 ? "pl-7" : ""} ${active === t.id ? "border-accent font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}>
                 <span className="num text-[12px] text-ink-3">{t.num ?? ""}</span><span>{t.title}</span>
               </a>
             </li>
@@ -72,7 +72,7 @@ export function MobileToc({ toc }: { toc: TocEntry[] }) {
       </summary>
       <ol className="border-t border-rule px-2 py-2 text-[14.5px]">
         {toc.map((t) => (
-          <li key={t.id}><a href={`#${t.id}`} onClick={() => close()} className="grid min-h-[44px] grid-cols-[30px_1fr] items-center rounded px-2 text-ink-2 hover:bg-sunk hover:text-ink">
+          <li key={t.id}><a href={`#${t.id}`} onClick={() => close()} className={`grid min-h-[44px] grid-cols-[34px_1fr] items-center rounded px-2 hover:bg-sunk hover:text-ink ${t.depth > 2 ? "ml-5 text-ink-2" : "font-medium text-ink"}`}>
             <span className="num text-[12px] text-ink-3">{t.num ?? "·"}</span>{t.title}</a></li>
         ))}
       </ol>

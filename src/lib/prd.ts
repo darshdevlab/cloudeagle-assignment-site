@@ -218,3 +218,29 @@ export const JOURNEY: JStep[] = [
 
 export const JOURNEY_CLOSE =
   "What Nest changes: steps 4 to 7 move from engineers to agents, with a person approving at each gate, and steps 2 and 3 become self-serve.";
+
+/* ---------------------------------------------------------------- Numbered sub-sections (one page, in-page anchors) */
+
+export type PrdSub = { n: string; id: string; title: string };
+
+export const PRD_SUBS: Record<number, PrdSub[]> = {
+  1: [
+    { n: "1.1", id: "summary-at-a-glance", title: "Nest at a glance" },
+    { n: "1.2", id: "what-and-why", title: "What we build and why" },
+    { n: "1.3", id: "goals-and-users", title: "Goals and target users" },
+    { n: "1.4", id: "key-bets", title: "Key bets" },
+    { n: "1.5", id: "architecture-at-a-glance", title: "Architecture at a glance" },
+  ],
+  2: [
+    { n: "2.1", id: "competitor-comparison", title: "How each one handles AI connector building" },
+    { n: "2.2", id: "open-problems", title: "Open problems nobody solves" },
+    { n: "2.3", id: "cloudeagle-opportunity", title: "CloudEagle’s opportunity" },
+  ],
+  3: [
+    { n: "3.1", id: "todays-pain", title: "Today’s pain" },
+    { n: "3.2", id: "why-every-app-differs", title: "Why every app is different" },
+    { n: "3.3", id: "current-state-journey", title: "Current-state user journey" },
+  ],
+};
+
+export const sub = (section: number, n: string) => PRD_SUBS[section].find((s) => s.n === n)!;
