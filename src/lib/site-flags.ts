@@ -27,7 +27,9 @@ export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
 /** Third page of the trimmed site: the PRD. */
 export const PRD_HREF = "/prd";
 
-/** Fourth page of the trimmed site: Solution and Deliverables. Not /solution, which stays hidden and 308-redirected. */
+/** Fourth page of the trimmed site: Deliverables. Not /solution, which stays hidden and 308-redirected. */
+export const DELIVERABLES_HREF = "/deliverables";
+/** Previous path for the fourth page; vercel.json 308s it to DELIVERABLES_HREF. */
 export const SOLUTION_HREF = "/solution-and-deliverables";
 
 /** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */
@@ -46,6 +48,7 @@ export const VISIBLE_ROUTES: readonly string[] = [
   CA_COMPETITORS_HREF,
   CA_GAP_HREF,
   PRD_HREF,
+  DELIVERABLES_HREF,
   SOLUTION_HREF,
   ...CA_PRODUCT_SLUGS.map(caProductHref),
 ];

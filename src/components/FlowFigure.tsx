@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * Responsive figure for a FigJam export at /solution-and-deliverables/flows/4-X.png.
+ * Responsive figure for a FigJam export at /prd/flows/4-X.png.
  * Missing files show a 'Diagram loading' placeholder (expected until the board is exported).
  * Present files open a native <dialog> lightbox, same pattern as ZoomShot.
  */

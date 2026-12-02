@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight, Code, FlaskConical, Layers, ShieldCheck, Target, Users } from "lucide-react";
 import {
@@ -6,10 +5,7 @@ import {
   JOURNEY_CLOSE, JOURNEY_NOTE, KEY_BETS, OPEN_PROBLEMS, OPPORTUNITY_BODY, OPPORTUNITY_HEAD, PAIN, PRD_SECTIONS, SUMMARY_ONE_LINE,
   TARGET_USERS, WHAT_WE_BUILD, WHY_WE_BUILD, sub, type Glance,
 } from "@/lib/prd";
-import { CA_GAP_HREF, COMPETITOR_ANALYSIS_HREF, SOLUTION_HREF, caProductHref } from "@/lib/site-flags";
-import FlowFigure from "@/components/FlowFigure";
-import { getFlowImage } from "@/lib/flow-images";
-import { PRD_SOLUTION_POINTER } from "@/lib/prd-solution";
+import { CA_GAP_HREF, COMPETITOR_ANALYSIS_HREF, caProductHref } from "@/lib/site-flags";
 
 const ICONS: Record<Glance["icon"], typeof Code> = { code: Code, scale: Layers, users: Users, shield: ShieldCheck, demo: FlaskConical, target: Target };
 const ICON_STROKE = 1.75;
@@ -43,8 +39,8 @@ export function PrdContents() {
   return (
     <nav id="contents" aria-labelledby="contents-h" className="prd-contents scroll-mt-24">
       <div className="prd-contents-top">
-        <h2 id="contents-h" className="overview-kicker">Contents: 23 sections</h2>
-        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1–8 <span className="prd-tag prd-tag-next">Coming next</span> 9 onwards</p>
+        <h2 id="contents-h" className="overview-kicker">Contents: 24 sections</h2>
+        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1–9 <span className="prd-tag prd-tag-next">Coming next</span> 10 onwards</p>
       </div>
       <ol className="prd-contents-list">
         {PRD_SECTIONS.map((s) => {
@@ -56,26 +52,11 @@ export function PrdContents() {
               {s.ready ? <span className="prd-tag prd-tag-ready">Written</span> : <span className="prd-tag prd-tag-next">Coming next</span>}
             </>
           );
-          const item = (
+          return (
             <li key={s.n} className={s.ready ? "prd-c-ready" : "prd-c-next"}>
               {onPage ? <a href={`#${s.id}`} className="prd-c-row">{row}</a> : <span className="prd-c-row">{row}</span>}
             </li>
           );
-          if (s.n === 3) {
-            return (
-              <Fragment key="after-3">
-                {item}
-                <li className="prd-c-ready">
-                  <a href={SOLUTION_HREF} className="prd-c-row">
-                    <span className="num prd-c-n" aria-hidden="true">→</span>
-                    <span className="prd-c-t">Solution and Deliverables (own page)</span>
-                    <span className="prd-tag prd-tag-ready">Written</span>
-                  </a>
-                </li>
-              </Fragment>
-            );
-          }
-          return item;
         })}
       </ol>
     </nav>
@@ -300,30 +281,5 @@ export function PrdProblem() {
         <span className="overview-takeaway-text">{JOURNEY_CLOSE}</span>
       </p>
     </section>
-  );
-}
-
-/** A one-line pointer, plus the 4.0 overview, sitting where Solution used to be in the PRD. */
-export function PrdSolutionPointer() {
-  const image = getFlowImage("4-0.png");
-  return (
-    <aside id="solution-and-deliverables" aria-labelledby="solution-and-deliverables-h" className="prd-sol-pointer scroll-mt-24">
-      <h2 id="solution-and-deliverables-h" className="prd-h3 prd-sub">
-        <span>Solution and Deliverables</span>
-      </h2>
-      <p className="prd-sol-pointer-line">
-        {PRD_SOLUTION_POINTER}{" "}
-        <a href={SOLUTION_HREF}>Open Solution and Deliverables</a>.
-      </p>
-      <FlowFigure
-        file="4-0.png"
-        alt="End-to-end Nest workflow: sign-in, Orchestrator, Doc Reader, Architect, Developer, Tester in a Vercel Sandbox, QA, automatic gates, optional human review, DevOps, production runner, Neon data, dashboard, Monitor with rollback, and the Tool Gateway."
-        caption="4.0 Solution overview"
-        image={image}
-      />
-      <p className="prd-sol-pointer-actions">
-        <a href={SOLUTION_HREF} className="prd-btn">Open the Solution and Deliverables page</a>
-      </p>
-    </aside>
   );
 }

@@ -7,8 +7,8 @@ export type FlowImageMeta = {
   height: number;
 };
 
-/** Public folder for FigJam exports on the Solution and Deliverables page. */
-export const SOLUTION_FLOWS_DIR = "solution-and-deliverables/flows";
+/** Public folder for FigJam exports used by PRD section 4 and the Deliverables overview. */
+export const SOLUTION_FLOWS_DIR = "prd/flows";
 
 /** Build-time lookup for files under /public. Missing 4-1.png–4-6.png are expected until those exports are attached. */
 export function getFlowImage(file: string, dir = SOLUTION_FLOWS_DIR): FlowImageMeta | null {

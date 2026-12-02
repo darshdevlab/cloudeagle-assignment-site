@@ -1,4 +1,4 @@
-import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, OVERVIEW_HREF, PRD_HREF, SOLUTION_HREF, caProductHref } from "./site-flags";
+import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
@@ -53,32 +53,34 @@ export function navTree(): TreeNode[] {
       title: "PRD",
       href: PRD_HREF,
       children: [
-        { id: "prd-contents", title: "Contents (23 sections)", href: `${PRD_HREF}#contents` },
+        { id: "prd-contents", title: "Contents (24 sections)", href: `${PRD_HREF}#contents` },
         { id: "prd-summary", title: "1. Summary", href: `${PRD_HREF}#summary` },
         { id: "prd-competitors", title: "2. Competitor insight", href: `${PRD_HREF}#competitor-insight` },
         { id: "prd-problem", title: "3. Problem and context", href: `${PRD_HREF}#problem-and-context` },
-        { id: "prd-solution-pointer", title: "Solution and Deliverables", href: SOLUTION_HREF },
-        { id: "prd-auth", title: "4. Auth setup", href: `${PRD_HREF}#auth-setup` },
-        { id: "prd-usage", title: "5. Users and usage", href: `${PRD_HREF}#users-and-usage` },
-        { id: "prd-errors", title: "6. Error handling", href: `${PRD_HREF}#error-handling` },
-        { id: "prd-pagination", title: "7. Pagination", href: `${PRD_HREF}#pagination` },
-        { id: "prd-logging", title: "8. Logging", href: `${PRD_HREF}#logging` },
+        { id: "prd-solution", title: "4. Solution deep dive", href: `${PRD_HREF}#solution-deep-dive` },
+        { id: "prd-brainstorming", title: "4.0 Solution brainstorming", href: `${PRD_HREF}#solution-brainstorming` },
+        { id: "prd-user-gets-in", title: "4.1 User gets in", href: `${PRD_HREF}#user-gets-in` },
+        { id: "prd-docs-and-spec", title: "4.2 Docs and the spec", href: `${PRD_HREF}#docs-and-spec` },
+        { id: "prd-build-test-fix", title: "4.3 Build, test and fix", href: `${PRD_HREF}#build-test-fix` },
+        { id: "prd-gates-and-review", title: "4.4 Gates and optional review", href: `${PRD_HREF}#gates-and-review` },
+        { id: "prd-prod-monitor", title: "4.5 Sync, monitor, rollback", href: `${PRD_HREF}#prod-monitor-rollback` },
+        { id: "prd-failure-kill", title: "4.6 Failure and kill switch", href: `${PRD_HREF}#failure-kill-switch` },
+        { id: "prd-auth", title: "5. Auth setup", href: `${PRD_HREF}#auth-setup` },
+        { id: "prd-usage", title: "6. Users and usage", href: `${PRD_HREF}#users-and-usage` },
+        { id: "prd-errors", title: "7. Error handling", href: `${PRD_HREF}#error-handling` },
+        { id: "prd-pagination", title: "8. Pagination", href: `${PRD_HREF}#pagination` },
+        { id: "prd-logging", title: "9. Logging", href: `${PRD_HREF}#logging` },
       ],
     },
     {
-      id: "solution-and-deliverables",
+      id: "deliverables",
       n: "04",
-      title: "Solution and Deliverables",
-      href: SOLUTION_HREF,
+      title: "Deliverables",
+      href: DELIVERABLES_HREF,
       children: [
-        { id: "sol-overview", title: "4.0 Solution overview", href: `${SOLUTION_HREF}#solution-overview` },
-        { id: "sol-user-gets-in", title: "4.1 User gets in", href: `${SOLUTION_HREF}#user-gets-in` },
-        { id: "sol-docs-and-spec", title: "4.2 Docs and the spec", href: `${SOLUTION_HREF}#docs-and-spec` },
-        { id: "sol-build-test-fix", title: "4.3 Build, test and fix", href: `${SOLUTION_HREF}#build-test-fix` },
-        { id: "sol-gates-and-review", title: "4.4 Gates and optional review", href: `${SOLUTION_HREF}#gates-and-review` },
-        { id: "sol-prod-monitor", title: "4.5 Sync, monitor, rollback", href: `${SOLUTION_HREF}#prod-monitor-rollback` },
-        { id: "sol-failure-kill", title: "4.6 Failure and kill switch", href: `${SOLUTION_HREF}#failure-kill-switch` },
-        { id: "sol-deliverables", title: "Deliverables", href: `${SOLUTION_HREF}#deliverables` },
+        { id: "del-figma", title: "4.1 Figma design", href: `${DELIVERABLES_HREF}#figma-design` },
+        { id: "del-safeguards", title: "4.2 Safeguards", href: `${DELIVERABLES_HREF}#safeguards` },
+        { id: "del-prototype", title: "4.3 Prototype and model", href: `${DELIVERABLES_HREF}#prototype-and-model` },
       ],
     },
   ];

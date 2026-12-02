@@ -3,14 +3,14 @@
  * /workspace/cloudeagle/figjam/subflows (4.1–4.6) and the 4.0 overview brief.
  * Agent roles, model families and access come from the Nest roster and HLD.
  * Human review is optional and configurable. Diagrams live at
- * /solution-and-deliverables/flows/4-0.png through 4-6.png.
+ * /prd/flows/4-0.png through 4-6.png.
  * 4-0.png is the existing FigJam overview; 4-1.png–4-6.png are attached later.
  */
 
 export const FIGJAM_BOARD_URL = "https://www.figma.com/board/2x6AGIHovsYTRY3uf4Zmjz";
 
 export const SOLUTION_LEDE =
-  "How Nest turns a docs URL into a sandbox-tested connector that is promoted by automatic checks, with human review optional, then synced, monitored and rolled back if it drifts. The step-by-step flows are written now; the FigJam diagrams attach later as image files.";
+  "This section starts with the options we considered, then the path we chose: agents, a sandbox, and automatic gates, with human review optional. The step-by-step flows are written now. The overview diagram is in place; the other FigJam diagrams attach later as image files.";
 
 export type FlowImageFile = "4-0.png" | "4-1.png" | "4-2.png" | "4-3.png" | "4-4.png" | "4-5.png" | "4-6.png";
 
@@ -403,57 +403,122 @@ export const SOLUTION_FLOWS: SolutionFlow[] = [
   },
 ];
 
-export const SOLUTION_PAGE_TITLE = "Solution and Deliverables";
-export const SOLUTION_PAGE_SUBTITLE =
-  "The end-to-end Nest workflow, from sign-in through optional review, production and rollback, and where the assignment’s three deliverables live.";
+export const FIGMA_DESIGN_URL = "https://www.figma.com/design/r3bWwQsnFIF5L3UF35MJbn";
+export const NEST_PREVIEW_URL = "https://nest-darsh-s-team.vercel.app";
+
+export const OVERVIEW_INTRO =
+  "The path we chose, end to end: an admin signs in, pastes a docs URL and a read-only token, and chooses a review policy. The Orchestrator then runs Doc Reader, Architect, Developer, Tester (in a Vercel Sandbox), and QA. Automatic gates decide; human review is optional and only pulled in when a gate fails, a risk threshold trips, or the customer turned review on. DevOps promotes a production runner. Sync lands in Neon and the dashboard. The Monitor watches and can roll back. Every tool call goes through the Tool Gateway.";
+
+export const OVERVIEW_ALT =
+  "End-to-end Nest workflow: sign-in, Orchestrator, Doc Reader, Architect, Developer, Tester in a Vercel Sandbox, QA, automatic gates, optional human review, DevOps, production runner, Neon data, dashboard, Monitor with rollback, and the Tool Gateway.";
+
+/** 4.1 to 4.6 on the PRD. 4.0 is the brainstorming block, then this overview. */
+export const SOLUTION_DETAIL_FLOWS = SOLUTION_FLOWS.filter((f) => f.n !== "4.0");
+
+export const BRAINSTORM_INTRO =
+  "Three ways to generate a CloudEagle integration were on the table. The teardowns, the brief and the HLD decided it: we did not want a builder an IT admin cannot finish, or a single model call that has to be trusted as a gate.";
+
+export type BrainstormOption = {
+  n: string;
+  title: string;
+  what: string;
+  pros: string;
+  cons: string;
+  chosen?: boolean;
+};
+
+export const BRAINSTORM_OPTIONS: BrainstormOption[] = [
+  {
+    n: "A",
+    title: "A template or low-code builder",
+    what: "A form or template UI in which a person fills in auth, endpoints and pagination, perhaps with an assistant pre-filling from a docs URL or an OpenAPI file. Airbyte’s Connector Builder is the closest published analogue: a low-code UI whose AI Assistant (beta) can read docs and pre-fill auth, pagination and streams, with human review and a test required. If CloudEagle had wanted workflows rather than reviewable connector code, an iPaaS runtime (for example Workato) would sit in this family.",
+    pros: "A person stays in the loop, and the pattern already exists in the market. Airbyte is the most direct open-source analogue I walked through.",
+    cons: "Among the builders I tried, Airbyte is the only low-code form, and it still expects someone who can debug pagination and YAML. The CloudEagle buyer is an IT or procurement admin, not a data engineer, and cannot be asked to run a coding agent. iPaaS output is a recipe, not a users, usage and licences connector. Generated or low-code connectors also run with real credentials: they are an attack surface, as the public Connector Builder RCE advisory and the 1 Dec 2026 HTTP 403 during an Airbyte Cloud outage made clear.",
+  },
+  {
+    n: "B",
+    title: "One LLM call that writes the code",
+    what: "Paste a docs URL and one model returns a structured connector spec plus a client: auth, users and usage, pagination, errors and logging. A person reviews the diff, then the package runs in a sandbox. That was the shape of the first prototype sketch in the plan: one generator, a review, a sandbox, no production calls.",
+    pros: "It is the shortest path to a working package, and the codegen idea is already proven in ELT and iPaaS, so the assignment is not science fiction.",
+    cons: "A single model’s opinion is not a gate. Nest’s rule is that models propose and deterministic code decides (schema, tests, GET-only, no secrets, canary). The Developer, Tester and QA sit on three different model families on purpose, so one model’s blind spot is not repeated. API docs are untrusted input; a tool-less Doc Reader and a typed spec exist so raw docs do not flow into a code-writing model that also has tools. One call also cannot run the test-and-fix loop (up to three Developer–Tester tries) or the automatic gates.",
+  },
+  {
+    n: "C",
+    title: "An agentic build, tested in a sandbox",
+    what: "An Orchestrator runs specialised agents (Doc Reader, Architect, Developer, Tester, QA, DevOps, Monitor). Every tool call goes through a Tool Gateway that holds credentials. Generated code runs in a Vercel Sandbox that is GET-only and egress-allowlisted. Automatic, deterministic gates decide; human review is optional and configurable. Production sync is monitored, with rollback and a kill switch.",
+    pros: "This is the admin path the market does not package today: sandbox, automatic checks, optional human review, production, kill switch and audit. No credential ever enters a model. The output is a reviewable connector for users, usage and licences, not a warehouse pipeline or a recipe.",
+    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. The starting figures in the HLD are a hard stop at $5 per run, with a lean-profile target under $2 — both are estimates, not measured production costs.",
+    chosen: true,
+  },
+];
+
+export const BRAINSTORM_WHY =
+  "We chose agents, a sandbox, and automatic gates, with human review optional and configurable. The brief asks for a sandbox first, then production, because a customer who generates a connector is effectively a developer running code against a company account. A low-code form still assumes someone who can debug the build; a single LLM call cannot be the gate, and it cannot hide credentials or re-test a failing PR. The chosen path is what Nest implements, and it is walked through in 4.1 to 4.6 below.";
+
+export const DELIVERABLES_PAGE_TITLE = "Deliverables";
+export const DELIVERABLES_PAGE_SUBTITLE =
+  "The three things CloudEagle asked for: the Figma design, the safeguards, and a prototype with a model choice.";
 
 export const DELIVERABLES_INTRO =
-  "CloudEagle asked for three deliverables: a Figma design, safeguards, and a prototype with a model choice. This is where they live so far. Nothing here is a live demo login.";
+  "CloudEagle asked for three deliverables. This page points to each one. The solution deep dive — the options we considered and the end-to-end workflow — is in PRD section 4.";
 
 export type DeliverableLink = { href: string; label: string; external?: boolean };
 
 export type SolutionDeliverable = {
   n: string;
+  id: string;
   title: string;
   body: string;
   status?: string;
   links: DeliverableLink[];
+  showOverview?: boolean;
+  showRoster?: boolean;
 };
 
 export const SOLUTION_DELIVERABLES: SolutionDeliverable[] = [
   {
-    n: "1",
+    n: "4.1",
+    id: "figma-design",
     title: "Figma design",
-    body: "How the front end will look, and the user flows behind the application. The workflow diagrams on this page come from the FigJam board. The screen design lives in the Figma prototype file r3bWwQsnFIF5L3UF35MJbn.",
+    showOverview: true,
+    body: "How the front end will look, and the user flows behind the application. The screens live in the Figma design file. The workflow board, including the overview below, lives in FigJam. The step-by-step flows are written up in PRD section 4.",
     links: [
-      { href: "https://www.figma.com/design/r3bWwQsnFIF5L3UF35MJbn", label: "Open the Figma prototype file", external: true },
+      { href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true },
       { href: FIGJAM_BOARD_URL, label: "Open the workflow board in FigJam", external: true },
+      { href: "/prd#solution-deep-dive", label: "PRD: Solution deep dive" },
     ],
   },
   {
-    n: "2",
+    n: "4.2",
+    id: "safeguards",
     title: "Safeguards",
-    body: "Generated code runs in a Vercel Sandbox first, GET-only and read-only, with tokens held by the Tool Gateway. Automatic gates decide by default; human review is optional and configurable. A kill switch can stop a run and deny all sandboxes. Auth, error handling and logging for the generated connector are in the PRD; the longer safeguards and harnessing write-up is still coming there.",
+    body: "Generated code runs in a Vercel Sandbox first, then production. It is GET-only and read-only. The Tool Gateway holds credentials; no model ever sees a token. Automatic gates decide by default (schema valid, tests pass, no secrets, canary clean). Human review is optional and configurable: a person is pulled in when a gate fails, a risk threshold trips, or the customer turns review on. A run has a budget cap and call caps. A kill switch can stop a run and deny all sandboxes. The Monitor can roll a version back.",
     links: [
-      { href: "#gates-and-review", label: "4.4 Automatic gates and optional review" },
-      { href: "#failure-kill-switch", label: "4.6 Failure handling and kill switch" },
+      { href: "/prd#gates-and-review", label: "PRD 4.4 Automatic gates and optional review" },
+      { href: "/prd#failure-kill-switch", label: "PRD 4.6 Failure handling and kill switch" },
       { href: "/prd#auth-setup", label: "PRD: Auth setup" },
       { href: "/prd#error-handling", label: "PRD: Error handling" },
       { href: "/prd#logging", label: "PRD: Logging" },
-      { href: "/prd#safeguards-and-harnessing", label: "PRD: Safeguards and harnessing (coming next)" },
     ],
   },
   {
-    n: "3",
+    n: "4.3",
+    id: "prototype-and-model",
     title: "Prototype and model choice",
-    body: "The Nest prototype uses Calendly as the worked example. It is in preview / in progress. A demo login is not published here. Which model each agent uses, and why, will be written in the PRD’s AI model and choice section. The roster in 4.0 already lists each agent’s model family.",
+    showRoster: true,
     status: "Preview / in progress",
+    body: "The Nest prototype uses Calendly as the worked example. It is in preview / in progress. A demo login is not published here. Each agent’s model family is listed below, from the Nest roster. The longer write-up of which model we use and why is in the PRD.",
     links: [
+      { href: NEST_PREVIEW_URL, label: "Open the Nest preview", external: true },
       { href: "/prd#ai-model-and-choice", label: "PRD: AI model and choice (coming next)" },
-      { href: "#solution-overview", label: "Agents at a glance" },
     ],
   },
 ];
 
-export const PRD_SOLUTION_POINTER =
-  "The solution workflow — the overview, the agents, and steps 4.0 to 4.6 — and the assignment deliverables now live on their own page, after this PRD.";
+export const DELIVERABLES_FINAL_NOTE =
+  "The two artefacts to open last: the Figma design, and the Nest prototype.";
+
+export const DELIVERABLES_FINAL_LINKS: DeliverableLink[] = [
+  { href: FIGMA_DESIGN_URL, label: "Figma design", external: true },
+  { href: NEST_PREVIEW_URL, label: "Prototype", external: true },
+];

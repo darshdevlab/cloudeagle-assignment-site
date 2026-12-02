@@ -6,6 +6,21 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/solution-and-deliverables",
+      "destination": "/deliverables",
+      "statusCode": 308
+    },
+    {
+      "source": "/solution-and-deliverables.txt",
+      "destination": "/deliverables",
+      "statusCode": 308
+    },
+    {
+      "source": "/solution-and-deliverables.html",
+      "destination": "/deliverables",
+      "statusCode": 308
+    },
+    {
       "source": "/competitors",
       "destination": "/start",
       "statusCode": 308
