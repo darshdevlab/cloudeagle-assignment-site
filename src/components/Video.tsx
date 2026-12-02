@@ -3,7 +3,7 @@ const BASE = process.env.NEXT_PUBLIC_MEDIA_BASE ?? "/media/video";
 export default function Video({ slug, title, duration, partial }: { slug: string; title: string; duration: string; partial?: boolean }) {
   return (
     <figure className="overflow-hidden rounded-lg border border-rule bg-surface">
-      <video controls preload="none" playsInline poster={`${BASE}/${slug}.poster.jpg`} width={1280} height={800} className="block aspect-[16/10] w-full bg-ink" aria-label={`${title} walkthrough recording, ${duration}, no audio${partial ? ", partial recording" : ""}`}>
+      <video controls preload="metadata" playsInline poster={`${BASE}/${slug}.poster.jpg`} width={1280} height={800} className="block aspect-[16/10] w-full bg-ink" aria-label={`${title} walkthrough recording, ${duration}, no audio${partial ? ", partial recording" : ""}`}>
         <source src={`${BASE}/${slug}.webm`} type="video/webm" />
         <source src={`${BASE}/${slug}.mp4`} type="video/mp4" />
       </video>

@@ -129,11 +129,6 @@
       "source": "/competitors/:path*",
       "destination": "/start",
       "statusCode": 308
-    },
-    {
-      "source": "/media/:path*",
-      "destination": "/start",
-      "statusCode": 308
     }
   ]
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import ZoomShot from "./ZoomShot";
+import Gallery from "./Gallery";
+import Video from "./Video";
 import {
   COMPETITORS,
   FACTS_NOTE,
@@ -16,6 +18,8 @@ import {
   WALK_STEPS,
   type Competitor,
 } from "@/lib/competitor-analysis";
+import { JOURNEY_VIDEOS } from "@/lib/journey";
+import { coverShot, shotsFor } from "@/lib/shots";
 import { CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, caProductHref } from "@/lib/site-flags";
 
 const SECTION_SIZES = "(min-width: 1280px) 720px, (min-width: 1024px) 640px, (min-width: 768px) 600px, calc(100vw - 100px)";
@@ -102,6 +106,9 @@ export function Card({ c }: { c: Competitor }) {
     ["How integrations get built", c.built],
     ["Gap against CloudEagle's need", c.gap, true],
   ];
+  const shots = shotsFor(c.id);
+  const cover = shots.length ? (c.coverFile ? shots.find((s) => s.file === c.coverFile) ?? coverShot(c.id, shots) : coverShot(c.id, shots)) : null;
+  const video = JOURNEY_VIDEOS[c.id];
   return (
     <article id={c.id} className="ca-card scroll-mt-24" aria-label={`${c.name}: summary`}>
       <header className="ca-card-head">
@@ -115,7 +122,12 @@ export function Card({ c }: { c: Competitor }) {
         </p>
       </header>
       <figure className="ca-card-fig">
-        <ZoomShot k={c.imgKey} alt={c.imgAlt} caption={`${c.name}: ${c.imgCaption}`} sizes={CARD_SIZES} className="ca-card-shot" {...IMG[c.imgKey]} />
+        {c.imgKey && IMG[c.imgKey] ? (
+          <ZoomShot k={c.imgKey} alt={c.imgAlt} caption={`${c.name}: ${c.imgCaption}`} sizes={CARD_SIZES} className="ca-card-shot" {...IMG[c.imgKey]} />
+        ) : cover ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={cover.thumb} srcSet={`${cover.thumb} ${cover.tw}w, ${cover.src} ${cover.w}w`} sizes={CARD_SIZES} width={cover.tw} height={cover.th} alt={c.imgAlt} loading="lazy" decoding="async" className="ca-cover" />
+        ) : null}
         <figcaption>{c.imgCaption}</figcaption>
       </figure>
       <dl className="ca-facts">
@@ -126,6 +138,20 @@ export function Card({ c }: { c: Competitor }) {
           </div>
         ))}
       </dl>
+      {video && (
+        <section className="ca-evidence" aria-labelledby={`${c.id}-recording`}>
+          <h2 id={`${c.id}-recording`}>Walkthrough recording</h2>
+          <p className="ca-note">Screen recording from the free-tier trial on 1 December 2026. No audio. No payment details were entered.</p>
+          <Video slug={c.id} title={c.name} duration={video.duration} partial={video.partial} />
+        </section>
+      )}
+      {shots.length > 0 && (
+        <section className="ca-evidence" aria-labelledby={`${c.id}-journey`}>
+          <h2 id={`${c.id}-journey`}>User journey</h2>
+          <p className="ca-note">{shots.length} screens from the free-tier trial on 1 December 2026, in order. Select a frame to open it full size.</p>
+          <Gallery shots={shots} label={`${c.name} user journey`} initial={6} />
+        </section>
+      )}
     </article>
   );
 }
@@ -135,7 +161,9 @@ export function ProductTiles() {
   return (
     <>
       <ul className="ca-tiles ca-tiles-products">
-        {COMPETITORS.map((c) => (
+        {COMPETITORS.map((c) => {
+          const video = JOURNEY_VIDEOS[c.id];
+          return (
           <li key={c.id} className={c.id === "cloudeagle" ? "ca-tile-us" : undefined}>
             <Link href={caProductHref(c.id)} className="ca-tile">
               <span className="ca-card-cat">{c.category}</span>
@@ -145,10 +173,14 @@ export function ProductTiles() {
                 <span className="ca-stat-v">{c.stat.value}</span>
                 <span className="ca-stat-l">{c.stat.label}</span>
               </span>
+              {video && (
+                <span className="ca-tile-media">{shotsFor(c.id).length} screens · {video.duration} recording{video.partial ? " (partial)" : ""}</span>
+              )}
               <span className="ca-tile-go">Open <ArrowRight size={14} aria-hidden="true" /></span>
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p className="ca-note ca-foot">{FACTS_NOTE}</p>
     </>
@@ -159,7 +191,7 @@ export function ProductTiles() {
 export function SectionTiles() {
   const tiles = [
     { n: "2.1", href: CA_WALKTHROUGH_HREF, title: "Hands-on walkthrough", line: "What I actually did in each product on its free tier, step by step." },
-    { n: "2.2", href: CA_COMPETITORS_HREF, title: "Competitor by competitor", line: "Seven products, one view each: what it does, who it is for, how integrations get built, and the gap." },
+    { n: "2.2", href: CA_COMPETITORS_HREF, title: "Competitor by competitor", line: "Nine products, one view each: what it does, who it is for, how integrations get built, the gap, and — where I had a trial — the recording and full user journey." },
     { n: "2.3", href: CA_GAP_HREF, title: "Conclusion: the gap", line: "What none of them offers." },
   ];
   return (

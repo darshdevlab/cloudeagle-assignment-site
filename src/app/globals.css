@@ -1461,6 +1461,18 @@ aside .sidebar-col {
 }
 
 /* 2.3 gap */
+
+.ca-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.ca-evidence { margin: 0; padding: 1.35rem 1.35rem 1.6rem; border-top: 1px solid var(--border); }
+.ca-evidence h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.ca-evidence .ca-note { margin: 0 0 1rem; }
+.ca-tile-media { display: block; margin-top: 0.55rem; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .ca-statement { margin-bottom: 1.5rem; }
 .ca-statement .overview-takeaway-text { font-size: 1.3rem; line-height: 1.3; }
 .ca-matrix {
@@ -1471,7 +1483,7 @@ aside .sidebar-col {
   border-radius: 12px;
   background: var(--surface);
 }
-.ca-matrix table { width: 100%; min-width: 680px; overflow-wrap: normal; word-break: normal; hyphens: none; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.ca-matrix table { width: 100%; min-width: 860px; overflow-wrap: normal; word-break: normal; hyphens: none; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
 .ca-matrix caption {
   caption-side: top;
   padding: 0.85rem 1rem;

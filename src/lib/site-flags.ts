@@ -4,8 +4,10 @@
  * every other section route is hidden (not deleted) and redirects to /start.
  * / stays reachable so the opening screen and intro-to-Overview click still work.
  * Flip to true to restore every section, route and nav item.
- * When this is false, vercel.json must 308 the hidden routes, their
- * .txt/.html exports and /media to /start. When true, remove those redirects.
+ * When this is false, vercel.json must 308 the hidden routes and their
+ * .txt/.html exports to /start. /media stays public: the visible competitor
+ * pages embed the redacted walkthroughs and screenshot galleries from there.
+ * When SHOW_FULL_SITE is true, remove those hidden-route redirects.
  * scripts/check-hidden-redirects.mjs checks the two stay in sync.
  */
 export const SHOW_FULL_SITE = false;
@@ -26,7 +28,7 @@ export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
 export const CA_WALKTHROUGH_HREF = `${COMPETITOR_ANALYSIS_HREF}/walkthrough`;
 export const CA_COMPETITORS_HREF = `${COMPETITOR_ANALYSIS_HREF}/competitors`;
 export const CA_GAP_HREF = `${COMPETITOR_ANALYSIS_HREF}/gap`;
-export const CA_PRODUCT_SLUGS = ["airbyte", "fivetran", "dlthub", "ampersand", "zylo", "zluri", "cloudeagle"] as const;
+export const CA_PRODUCT_SLUGS = ["airbyte", "fivetran", "dlthub", "workato", "ampersand", "nango", "zylo", "zluri", "cloudeagle"] as const;
 export const caProductHref = (slug: string) => `${CA_COMPETITORS_HREF}/${slug}`;
 
 /** Routes that stay open while SHOW_FULL_SITE is false. Everything else redirects to /start. */

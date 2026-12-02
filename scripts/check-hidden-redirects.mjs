@@ -29,7 +29,6 @@ const required = [
   "/roadmap",
   "/competitors.txt",
   "/problem.txt",
-  "/media/:path*",
 ];
 
 if (showFull) {

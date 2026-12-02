@@ -70,7 +70,7 @@ export const SCORE_DIMS = [
 /** New second page: shown while SHOW_FULL_SITE is false. The full-site tree keeps its own /competitors section. */
 export const competitorAnalysisSection: NavSection = {
   n: "02", title: "Competitor analysis", short: "Competitor analysis", href: COMPETITOR_ANALYSIS_HREF, status: "ready",
-  blurb: "A hands-on walkthrough, a card for each product, and the gap none of them fills.",
+  blurb: "A hands-on walkthrough, a page for each product with its recording and screens, and the gap none of them fills.",
 };
 
 /** Sections shown in the sidebar. Hidden items are not deleted. */

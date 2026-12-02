@@ -2,7 +2,7 @@ import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HRE
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
-const PRODUCT_NAMES: Record<string, string> = { airbyte: "Airbyte", fivetran: "Fivetran", dlthub: "dltHub", ampersand: "Ampersand", zylo: "Zylo", zluri: "Zluri", cloudeagle: "CloudEagle today" };
+const PRODUCT_NAMES: Record<string, string> = { airbyte: "Airbyte", fivetran: "Fivetran", dlthub: "dltHub", workato: "Workato", ampersand: "Ampersand", nango: "Nango", zylo: "Zylo", zluri: "Zluri", cloudeagle: "CloudEagle today" };
 
 export type TreeNode = { id: string; n?: string; title: string; href: string; children?: TreeNode[] };
 
