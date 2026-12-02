@@ -34,16 +34,20 @@ export type SolutionFlow = {
 
 export type AgentGlance = {
   name: string;
+  slug: "orchestrator" | "doc-reader" | "architect" | "developer" | "tester" | "qa" | "devops" | "monitor";
   family: string;
   model: string;
   can: string;
   cannot: string;
+  alt: string;
 };
 
 /** One card per agent in 4.0. Families and limits from the Nest roster and HLD access matrix. */
 export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   {
     name: "Orchestrator",
+    slug: "orchestrator",
+    alt: "Orchestrator, a friendly blue robot holding a pointer",
     family: "OpenAI",
     model: "gpt-6.2-sol",
     can: "Plan the run, route work, watch the run budget and call caps, create or stop sandboxes through the Tool Gateway, and write the audit log.",
@@ -51,6 +55,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "Doc Reader",
+    slug: "doc-reader",
+    alt: "Doc Reader, a friendly blue robot with glasses, holding a document",
     family: "Anthropic",
     model: "Claude Haiku",
     can: "Read API docs fetched by the gateway and write a typed spec (auth, endpoints, pagination, rate limits).",
@@ -58,6 +64,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "Architect",
+    slug: "architect",
+    alt: "Architect, a friendly blue robot holding blueprints and rolled plans",
     family: "Anthropic",
     model: "Claude Opus",
     can: "Read the spec and the connector SDK, and write a design mapped to CloudEagle’s standard model (app, user, licence, last active, usage).",
@@ -65,6 +73,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "Developer",
+    slug: "developer",
+    alt: "Developer, a friendly blue robot with a laptop showing code",
     family: "Anthropic",
     model: "Claude Sonnet",
     can: "Write connector code on agent branches, open a PR, and use a fixture-only dev scratch sandbox.",
@@ -72,6 +82,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "Tester",
+    slug: "tester",
+    alt: "Tester, a friendly blue robot with a magnifying glass over a bug",
     family: "OpenAI",
     model: "gpt-6.1-terra",
     can: "Run the PR in a Vercel Sandbox with a read-only token injected by the gateway, on an egress allowlist, and write test logs.",
@@ -79,6 +91,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "QA",
+    slug: "qa",
+    alt: "QA, a friendly blue robot holding a shield with a check mark",
     family: "Google",
     model: "Gemini",
     can: "Review the diff (write calls, secret leaks, copied SDK logic) with a different model family from the Developer, and leave an advisory review.",
@@ -86,6 +100,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "DevOps",
+    slug: "devops",
+    alt: "DevOps, a friendly blue robot holding a rocket, with an infinity mark on its chest",
     family: "OpenAI",
     model: "gpt-6-luna",
     can: "Tag a version and flip the active production pointer when automatic gates pass (and human review, if the policy required it). Can roll the pointer back.",
@@ -93,6 +109,8 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
   },
   {
     name: "Monitor",
+    slug: "monitor",
+    alt: "Monitor, a friendly blue robot with a heartbeat on its face and a radar on its body",
     family: "DeepSeek",
     model: "DeepSeek V4.1",
     can: "Watch production syncs for errors, record counts and drift, raise a rollback, and open an issue with a diff and a failing test when the API has changed.",

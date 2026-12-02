@@ -121,6 +121,17 @@ export function AgentsGlance() {
       <ul className="prd-agents-grid">
         {AGENTS_AT_A_GLANCE.map((a) => (
           <li key={a.name} className="prd-agent">
+            <div className="prd-agent-fig">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/prd/agents/${a.slug}.webp`}
+                width={512}
+                height={512}
+                alt={a.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p className="prd-agent-name">{a.name}</p>
             <p className="prd-agent-family">
               <span className="prd-agent-fam">{a.family}</span>
