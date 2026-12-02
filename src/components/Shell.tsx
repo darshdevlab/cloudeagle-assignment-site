@@ -41,7 +41,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (!needsDrawer) setOpen(false); }, [pathname, needsDrawer]);
   useEffect(() => { if (needsDrawer) setOpen(true); }, [needsDrawer]);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = () => { if (mq.matches) setOpen(false); };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -79,10 +79,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }, [open, tourActive]);
 
   return (
-    <div id="site" tabIndex={-1} className="mx-auto max-w-[1760px] outline-none lg:flex">
+    <div id="site" tabIndex={-1} className="page-shell mx-auto max-w-[var(--site-max)] outline-none xl:flex">
       <HiddenRouteGuard />
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block lg:w-[var(--sidebar-w)] lg:shrink-0" aria-label="Site">
+      <aside className="hidden xl:block xl:w-[var(--sidebar-w)] xl:shrink-0" aria-label="Site">
         <div className="ce-scroll sticky top-0 h-dvh overflow-y-auto bg-surface">
           <Sidebar pathname={pathname} />
         </div>
@@ -93,7 +93,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
           <div className="flex h-[var(--topbar-h)] items-center px-3 sm:px-5 lg:px-10">
             <button ref={btnRef} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="drawer"
-              className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk lg:hidden">
+              className="-ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink hover:bg-sunk xl:hidden">
               <Menu size={20} aria-hidden /><span className="sr-only">Open contents</span>
             </button>
             <div className="min-w-0 flex-1" aria-hidden="true" />
@@ -114,7 +114,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           <button type="button" aria-hidden tabIndex={-1} className="absolute inset-0 bg-scrim" onClick={() => { setOpen(false); btnRef.current?.focus(); }} />
           <div ref={drawerRef} id="drawer" role="dialog" aria-modal="true" aria-label="Contents"
             className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] max-w-full min-w-0 flex-col overflow-x-hidden bg-surface shadow-2xl"

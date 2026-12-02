@@ -46,7 +46,7 @@ export default function ZoomShot({ k, alt, caption, w, h, fw, fh, sizes, classNa
         type="button"
         className={`ca-zoom${className ? ` ${className}` : ""}`}
         aria-haspopup="dialog"
-        style={{ maxWidth: Math.min(w, Math.round((w >= 1400 ? 420 : 480) * (w / h))) }}
+        style={{ maxWidth: `min(100%, ${w}px, calc(var(--shot-h) * ${w} / ${h}))` }}
         onClick={() => setOpen(true)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

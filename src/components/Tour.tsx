@@ -38,7 +38,7 @@ export function useTourOptional() {
   return useContext(TourContext);
 }
 
-const isMobile = () => typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches;
+const isMobile = () => typeof window !== "undefined" && window.matchMedia("(max-width: 1279px)").matches;
 const reduceMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function isVisible(el: Element) {
@@ -173,7 +173,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setSheet(isMobile());
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(max-width: 1279px)");
     const on = () => setSheet(mq.matches);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);

@@ -36,7 +36,7 @@ export default function Gallery({ shots, label, initial = 4 }: { shots: Shot[]; 
   const s = open !== null ? shots[open] : null;
   return (
     <div>
-      <ol className={`section-cards grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 ${all && visible.length > 4 ? "md:grid-cols-2" : ""}`}>
+      <ol className={`section-cards grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 ${visible.length > 4 ? "xl:grid-cols-3 2xl:grid-cols-3" : ""} ${visible.length > 6 ? "min-[1920px]:grid-cols-4" : ""}`}>
         {visible.map((shot, i) => (
           <li key={shot.src}>
             <figure>

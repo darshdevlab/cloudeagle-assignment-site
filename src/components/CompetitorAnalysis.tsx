@@ -22,7 +22,7 @@ import { JOURNEY_VIDEOS } from "@/lib/journey";
 import { coverShot, shotsFor } from "@/lib/shots";
 import { CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, caProductHref } from "@/lib/site-flags";
 
-const SECTION_SIZES = "(min-width: 1280px) 720px, (min-width: 1024px) 640px, (min-width: 768px) 600px, calc(100vw - 100px)";
+const SECTION_SIZES = "(min-width: 3840px) 1400px, (min-width: 2560px) 1100px, (min-width: 1920px) 900px, (min-width: 1280px) 800px, (min-width: 1024px) 900px, (min-width: 768px) 700px, calc(100vw - 40px)";
 const CARD_SIZES = SECTION_SIZES;
 
 
@@ -218,7 +218,7 @@ export function Gap() {
         <span className="overview-takeaway-text">{GAP_STATEMENT}</span>
       </p>
 
-      <div className="ca-matrix" role="region" aria-label="Who does what, scrollable table" tabIndex={0}>
+      <div className="ca-matrix" role="region" aria-label="Who does what">
         <table>
           <caption>Who does what, from my side-by-side summary of the teardowns.</caption>
           <thead>
@@ -238,6 +238,22 @@ export function Gap() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="ca-matrix-cards">
+        {MATRIX_ROWS.map((r) => (
+          <section key={r.label} className="ca-matrix-card" aria-label={r.label}>
+            <h3>{r.label}</h3>
+            <dl>
+              {MATRIX_COLS.map((c, i) => (
+                <div key={c}>
+                  <dt>{c}</dt>
+                  <dd className={r.cells[i].yes ? "ca-yes" : "ca-no"}>{r.cells[i].v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
       </div>
 
       <ol className="ca-findings" aria-label="Findings">

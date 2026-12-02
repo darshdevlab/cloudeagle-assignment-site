@@ -6,7 +6,7 @@ import Toc, { MobileToc } from "./Toc";
 
 export function PageFrame({ href, toc, children, header, showMobileToc = true, showPrevNext = true }: { href: string; toc?: TocEntry[]; children: React.ReactNode; header: React.ReactNode; showMobileToc?: boolean; showPrevNext?: boolean }) {
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1240px] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12">
+    <div className="page-frame mx-auto w-full min-w-0 max-w-[var(--page-max)] px-5 pb-20 pt-8 sm:px-8 lg:px-12 lg:pt-12 xl:px-14 2xl:px-16">
       {header}
       {showMobileToc && toc && toc.length > 0 && <MobileToc toc={toc} />}
       <div className={toc && toc.length ? "xl:grid xl:grid-cols-[minmax(0,1fr)_var(--toc-w)] xl:gap-14" : ""}>
@@ -19,7 +19,7 @@ export function PageFrame({ href, toc, children, header, showMobileToc = true, s
 
 export function PageHeader({ eyebrow, title, lede, meta, dataTour }: { eyebrow?: React.ReactNode; title: string; lede?: React.ReactNode; meta?: React.ReactNode; dataTour?: string }) {
   return (
-    <header className="max-w-[880px] pb-8">
+    <header className="max-w-[var(--content-max)] pb-8">
       <div {...(dataTour ? { "data-tour": dataTour } : {})}>
         <p className={`eyebrow ${eyebrow ? "" : "invisible select-none"}`} aria-hidden={!eyebrow || undefined}>
           {eyebrow ?? " "}
