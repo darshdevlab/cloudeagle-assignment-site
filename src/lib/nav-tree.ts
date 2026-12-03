@@ -1,8 +1,12 @@
 import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, DELIV_AGENTS_HREF, DELIV_AI_HREF, DELIV_FIGMA_HREF, DELIV_LIVE_DESIGN_HREF, DELIV_LIVE_USE_HREF, DELIV_PROMPTS_HREF, DELIV_PROTOTYPE_HREF, DELIV_SAFEGUARDS_HREF, DELIV_TEST_DESIGN_HREF, DELIV_TEST_USE_HREF, DELIV_WORKFLOWS_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
+import { PRD_SECTIONS } from "./prd";
+import { AGENT_PAGES, SAFEGUARD_PAGES, WORKFLOW_PAGES, type DeepMeta } from "./harness";
 import { visiblePoints } from "./overview";
 
 const PRODUCT_NAMES: Record<string, string> = { airbyte: "Airbyte", fivetran: "Fivetran", dlthub: "dltHub", workato: "Workato", ampersand: "Ampersand", nango: "Nango", zylo: "Zylo", zluri: "Zluri", cloudeagle: "CloudEagle today" };
+
+const deep = (pages: DeepMeta[], prefix: string): TreeNode[] => pages.map((m) => ({ id: `${prefix}-${m.id}`, n: m.n, title: m.title, href: m.href }));
 
 export type TreeNode = { id: string; n?: string; title: string; href: string; children?: TreeNode[] };
 
@@ -70,6 +74,7 @@ export function navTree(): TreeNode[] {
         { id: "prd-errors", title: "7. Error handling", href: `${PRD_HREF}#error-handling` },
         { id: "prd-pagination", title: "8. Pagination", href: `${PRD_HREF}#pagination` },
         { id: "prd-logging", title: "9. Logging", href: `${PRD_HREF}#logging` },
+        ...PRD_SECTIONS.filter((x) => x.n >= 10).map((x) => ({ id: `prd-${x.id}`, title: `${x.n}. ${x.title.split(",")[0].split(":")[0]}`, href: `${PRD_HREF}#${x.id}` })),
       ],
     },
     {
@@ -95,9 +100,9 @@ export function navTree(): TreeNode[] {
           title: "AI Integration",
           href: DELIV_AI_HREF,
           children: [
-            { id: "del-agents", n: "4.2.1", title: "Agents and their model selection and reasoning", href: DELIV_AGENTS_HREF },
-            { id: "del-safeguards", n: "4.2.2", title: "Harnessing and safeguards", href: DELIV_SAFEGUARDS_HREF },
-            { id: "del-prompts", n: "4.2.3", title: "Workflows, context, memory, instructions and prompts", href: DELIV_PROMPTS_HREF },
+            { id: "del-agents", n: "4.2.1", title: "Agents and their model selection and reasoning", href: DELIV_AGENTS_HREF, children: deep(AGENT_PAGES, "del-agent") },
+            { id: "del-safeguards", n: "4.2.2", title: "Harnessing and safeguards", href: DELIV_SAFEGUARDS_HREF, children: deep(SAFEGUARD_PAGES, "del-safe") },
+            { id: "del-prompts", n: "4.2.3", title: "Workflows, context, memory, instructions and prompts", href: DELIV_PROMPTS_HREF, children: deep(WORKFLOW_PAGES, "del-wf") },
           ],
         },
         {

@@ -11,9 +11,12 @@ import {
   FIGMA_OUTCOME,
   OVERVIEW_FLOW_ALT,
   PROTOTYPE,
+  PROTOTYPE_FIGMA_EMBED_URL,
+  PROTOTYPE_VIDEO_EMBED_URL,
   type DeliverableLink,
   type DeliverablePage,
 } from "@/lib/deliverables";
+import { AgentsIndexView, SafeguardsIndexView, WorkflowsIndexView } from "@/components/Harness";
 import { DELIVERABLES_HREF } from "@/lib/site-flags";
 
 function Links({ links }: { links?: DeliverableLink[] }) {
@@ -35,14 +38,24 @@ function Links({ links }: { links?: DeliverableLink[] }) {
   );
 }
 
+function MediaSlot({ id, title, note, url, frameTitle, ratio }: { id: string; title: string; note: string; url: string; frameTitle: string; ratio: string }) {
+  return (
+    <section id={id} className="hn-slot" aria-labelledby={`${id}-h`}>
+      <h2 id={`${id}-h`} className="hn-h">{title}</h2>
+      {url ? (
+        <div className="hn-slot-frame" style={{ aspectRatio: ratio }}>
+          <iframe src={url} title={frameTitle} loading="lazy" allowFullScreen />
+        </div>
+      ) : (
+        <div className="hn-slot-empty" style={{ aspectRatio: ratio }} role="note">
+          <p>{note}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function PageBody({ page }: { page: DeliverablePage }) {
-  if (page.empty) {
-    return (
-      <div className="prd-placeholder">
-        <p>To be added</p>
-      </div>
-    );
-  }
   return (
     <>
       {page.body ? <p className="prd-flow-intro">{page.body}</p> : null}
@@ -65,7 +78,47 @@ function PageBody({ page }: { page: DeliverablePage }) {
           </p>
         </>
       ) : null}
+      {page.steps?.length ? (
+        <ol className="hn-steps hn-steps-who">
+          {page.steps.map((st) => (
+            <li key={st.does}><strong>{st.who}.</strong> {st.does}</li>
+          ))}
+        </ol>
+      ) : null}
+      {page.screens?.length ? (
+        <ul className="hn-screens" aria-label="Screens from the Nest app">
+          {page.screens.map((sc) => (
+            <li key={sc.file}>
+              <a href={`/nest-screens/${sc.file}.webp`} target="_blank" rel="noreferrer" className="hn-screen">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/nest-screens/${sc.file}.webp`} width={1440} height={900} loading="lazy" decoding="async" alt={`Nest screen: ${sc.caption}`} />
+                <span>{sc.caption}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {page.showAgents ? <AgentsGlance /> : null}
+      {page.mediaSlots ? (
+        <>
+          <MediaSlot
+            id="video"
+            title="End-to-end walkthrough video"
+            note="A recorded walkthrough of Nest from sign-in to a merged pull request, in Test and in Live mode, will be embedded here."
+            url={PROTOTYPE_VIDEO_EMBED_URL}
+            frameTitle="Nest end-to-end walkthrough"
+            ratio="16 / 9"
+          />
+          <MediaSlot
+            id="figma-screens"
+            title="Figma screens"
+            note="The Figma screens for these journeys will be embedded here, next to the screenshots of the running app."
+            url={PROTOTYPE_FIGMA_EMBED_URL}
+            frameTitle="Nest Figma screens"
+            ratio="16 / 10"
+          />
+        </>
+      ) : null}
       <Links links={page.links} />
     </>
   );
@@ -81,7 +134,6 @@ export function DeliverableTiles({ pages, variant = "section" }: { pages: Delive
             <span className="ca-tile-n num">{t.n}</span>
             <span className="ca-tile-title">{t.title}</span>
             <span className="ca-tile-line">{t.tileLine}</span>
-            {t.empty ? <span className="prd-tag prd-tag-next">To be added</span> : null}
             <span className="ca-tile-go">Open <ArrowRight size={14} aria-hidden="true" /></span>
           </Link>
         </li>
@@ -150,13 +202,13 @@ export function AiIntegrationView() {
   return <DeliverableSection page={AI_INTEGRATION} />;
 }
 export function AgentsAndModelsView() {
-  return <DeliverableLeaf page={AI_INTEGRATION.children![0]} parent={AI_INTEGRATION} />;
+  return <AgentsIndexView />;
 }
 export function HarnessingView() {
-  return <DeliverableLeaf page={AI_INTEGRATION.children![1]} parent={AI_INTEGRATION} />;
+  return <SafeguardsIndexView />;
 }
 export function PromptsView() {
-  return <DeliverableLeaf page={AI_INTEGRATION.children![2]} parent={AI_INTEGRATION} />;
+  return <WorkflowsIndexView />;
 }
 export function PrototypeView() {
   return <DeliverableSection page={PROTOTYPE} />;

@@ -48,6 +48,11 @@ export const DELIV_PROTOTYPE_HREF = `${DELIVERABLES_HREF}/prototype`;
 export const DELIV_TEST_USE_HREF = `${DELIV_PROTOTYPE_HREF}/test-how-to-use`;
 export const DELIV_LIVE_USE_HREF = `${DELIV_PROTOTYPE_HREF}/live-how-to-use`;
 
+/** Agent ids, in roster order. Each has its own page under 4.2.1. */
+export const AGENT_IDS = ["orchestrator", "doc-reader", "architect", "developer", "tester", "qa", "devops", "monitor"] as const;
+export const DELIV_SAFEGUARD_SLUGS = ["harness", "access-and-tools", "guardrails", "sandbox-to-production"] as const;
+export const DELIV_WORKFLOW_SLUGS = ["workflows", "context-and-memory", "prompts"] as const;
+
 export const DELIVERABLES_ROUTES: readonly string[] = [
   DELIVERABLES_HREF,
   DELIV_FIGMA_HREF,
@@ -61,6 +66,9 @@ export const DELIVERABLES_ROUTES: readonly string[] = [
   DELIV_PROTOTYPE_HREF,
   DELIV_TEST_USE_HREF,
   DELIV_LIVE_USE_HREF,
+  ...AGENT_IDS.map((id) => `${DELIV_AGENTS_HREF}/${id}`),
+  ...DELIV_SAFEGUARD_SLUGS.map((slug) => `${DELIV_SAFEGUARDS_HREF}/${slug}`),
+  ...DELIV_WORKFLOW_SLUGS.map((slug) => `${DELIV_PROMPTS_HREF}/${slug}`),
 ];
 
 /** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */

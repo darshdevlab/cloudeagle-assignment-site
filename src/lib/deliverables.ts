@@ -12,6 +12,7 @@ import {
   DELIV_TEST_USE_HREF,
   DELIV_WORKFLOWS_HREF,
 } from "./site-flags";
+import { AGENT_PAGES, SAFEGUARD_PAGES, WORKFLOW_PAGES, type DeepMeta } from "./harness";
 import { FIGJAM_BOARD_URL, FIGMA_DESIGN_URL, OVERVIEW_ALT } from "./prd-solution";
 
 /** Public Nest app. */
@@ -22,10 +23,17 @@ export const NEST_DEMO_PR_URL = "https://github.com/nest-integrations-demo/integ
 
 export const DELIVERABLES_PAGE_TITLE = "Deliverables";
 export const DELIVERABLES_PAGE_SUBTITLE =
-  "The Figma outcome, the AI integration, and the Nest prototype. Where we do not yet have the write-up, the subsection is left empty.";
+  "The Figma outcome, the AI integration, and the working Nest prototype.";
 
 export const DELIVERABLES_INTRO =
-  "This page is the assignment Deliverables index. It uses only facts we already have: the Figma design and FigJam workflows, the PRD, the model choice and HLD guardrails work, the agent roster, and the Nest prototype. Empty subsections are marked To be added, not filled with guesses.";
+  "Everything CloudEagle asked for as a deliverable: the Figma design and workflows, the AI integration (agents and models, harnessing and safeguards, workflows, context, memory and prompts), and the working prototype with how to use it in Test and Live mode. The agent and guardrail pages are generated from the Nest code, so they say plainly which parts are enforced today and which are not.";
+
+/**
+ * Reserved slots on the prototype pages. Set a URL here and the slot renders the embed.
+ * Leave empty and the page shows a labelled, reserved space (no placeholder text elsewhere).
+ */
+export const PROTOTYPE_VIDEO_EMBED_URL = "";
+export const PROTOTYPE_FIGMA_EMBED_URL = "";
 
 export type DeliverableLink = { href: string; label: string; external?: boolean };
 
@@ -38,12 +46,16 @@ export type DeliverablePage = {
   section: string;
   subtitle?: string;
   tileLine: string;
-  empty?: boolean;
   body?: string;
   notes?: string[];
   links?: DeliverableLink[];
   showOverview?: boolean;
   showAgents?: boolean;
+  /** Show the reserved end-to-end video slot and the Figma screens slot. */
+  mediaSlots?: boolean;
+  /** Real screenshots of the Nest app, shown as a grid. */
+  screens?: { file: string; caption: string }[];
+  steps?: { who: string; does: string }[];
   children?: DeliverablePage[];
 };
 
@@ -94,7 +106,21 @@ export const FIGMA_OUTCOME: DeliverablePage = {
       subtitle: "The Test journey in the Figma design file.",
       tileLine: "The Test user journey and the Design System in the Figma file.",
       body:
-        "The Nest screens, including the Test user journey, are in the Figma design file, together with the Design System page (colour, spacing, radius, text styles, and core components such as buttons, badges and inputs). Open the file to review the Test journey. A separate, annotated walkthrough of that journey is to be added here.",
+        "The Test user journey is the path an admin follows in Test mode, where every model step is a scripted scenario on simulated Demo API data: sign in, open Integrations, read a finished run, start a new integration, approve at the gates, and read the agents and the audit trail. The screens below are from the running Nest app. The Figma design file holds the Nest screens and the Design System page (colour, spacing, radius, text styles, buttons, status badges and inputs).",
+      steps: [
+        { who: "Admin", does: "Signs in and lands on Integrations." },
+        { who: "Admin", does: "Opens the Demo API thread to read the spec, the design popup and the sandbox result." },
+        { who: "Admin", does: "Starts New integration and chooses a scenario and a review policy." },
+        { who: "Admin", does: "Approves or rejects at the gates and sees the run state change." },
+        { who: "Admin", does: "Reads the audit trail and spend, with simulated numbers labelled as simulated." },
+      ],
+      screens: [
+        { file: "01-login", caption: "Sign in" },
+        { file: "02-integrations", caption: "Integrations list" },
+        { file: "03-demo-api-thread", caption: "A finished run thread" },
+        { file: "04-doc-popup-hld", caption: "The design popup (HLD)" },
+        { file: "05-new-integration", caption: "New integration" },
+      ],
       links: [{ href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true }],
     },
     {
@@ -106,11 +132,38 @@ export const FIGMA_OUTCOME: DeliverablePage = {
       subtitle: "The Live journey in the Figma design file.",
       tileLine: "The Live user journey and confirmed screens captured into the Figma file.",
       body:
-        "The Live user journey is in the same Figma design file. Screens captured from the Nest app into that file include Login, Audit and spend, Agent Army, the agent popup, and Settings. Other captured frames in the file have not all been mapped with the same confidence, so they are not listed here. A separate, annotated Live journey is to be added here.",
+        "The Live user journey is what an admin follows in Live mode: save the keys, start an integration from a docs URL, watch the agents work, paste the vendor token when asked, and follow the run to a pull request and real records. The screens below are from the running Nest app. The Figma design file holds the same screens (Login, Audit and spend, Agent Army, the agent popup and Settings are confirmed captures).",
+      steps: [
+        { who: "Admin", does: "Saves the model key and the GitHub token in Settings." },
+        { who: "Admin", does: "Starts New integration with a docs URL and a review policy." },
+        { who: "Nest", does: "Runs the agents and the sandbox, repairing the code when a check fails." },
+        { who: "Admin", does: "Pastes a read-only vendor token into the credential card." },
+        { who: "Nest", does: "Reads the real API, opens the pull request and waits for the checks." },
+        { who: "Admin", does: "Approves if review is on, then reads Data, Monitoring and Audit and spend." },
+      ],
+      screens: [
+        { file: "13-agents-view", caption: "Agent Army, with model, fallbacks and call status" },
+        { file: "06-data", caption: "Data" },
+        { file: "07-monitoring", caption: "Monitoring" },
+        { file: "08-alerts", caption: "Alerts" },
+        { file: "09-infra", caption: "Infra" },
+        { file: "10-audit-spend", caption: "Audit and spend" },
+        { file: "12-settings", caption: "Settings: keys and tokens" },
+      ],
       links: [{ href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true }],
     },
   ],
 };
+
+const asPage = (m: DeepMeta, section: string): DeliverablePage => ({
+  n: m.n,
+  id: m.id,
+  href: m.href,
+  title: m.title,
+  section,
+  subtitle: m.subtitle,
+  tileLine: m.tileLine,
+});
 
 export const AI_INTEGRATION: DeliverablePage = {
   n: "4.2",
@@ -118,10 +171,16 @@ export const AI_INTEGRATION: DeliverablePage = {
   href: DELIV_AI_HREF,
   title: "AI Integration",
   section: "Deliverables",
-  subtitle: "The agent roster, model choice, and the safeguards around the harness.",
-  tileLine: "Agents, model selection and reasoning, and the harnessing and safeguards.",
+  subtitle: "The agents and their models, the harness and safeguards around them, and how a run works.",
+  tileLine: "Agents and models, harnessing and safeguards, workflows, context, memory and prompts.",
   body:
-    "Nest uses a set of agents behind a Tool Gateway, with automatic gates and optional human review. The roster, model families, and the safeguards are summarised in the pages below. The longer solution write-up is in the PRD. The model choice and HLD work is the source for the reasoning and the named gates.",
+    "Nest is a team of eight roles run by an Orchestrator, with a Vercel Sandbox, a firewall, strict schemas and optional human review around them. These pages are generated from the Nest code. For every agent they show the model and why, where it runs, what it can and cannot touch, its tools, its rules, how it keeps context, how it decides, and its full system prompt.",
+  notes: [
+    "Three questions CloudEagle asked are answered directly. Which model and why: 4.2.1. What safeguards are needed when customers act as developers, and sandbox first then production: 4.2.2. How the agents work together, what they remember and what they are told: 4.2.3.",
+  ],
+  links: [
+    { href: "https://nest.darshdave.com/army", label: "Open the Agents screen in Nest", external: true },
+  ],
   children: [
     {
       n: "4.2.1",
@@ -129,18 +188,9 @@ export const AI_INTEGRATION: DeliverablePage = {
       href: DELIV_AGENTS_HREF,
       title: "Agents and their model selection and reasoning",
       section: "AI Integration",
-      subtitle: "The eight agents, their model families, and why they were chosen.",
-      tileLine: "The Nest roster, split model families, and labelled run-cost estimates.",
-      body:
-        "There are eight agents: Orchestrator, Doc Reader, Architect, Developer, Tester, QA, DevOps and Monitor. Each one is on a named model family in the roster below, taken from the Nest roster used in the PRD.",
-      notes: [
-        "We put Developer, Tester and QA on three different model families (Anthropic, OpenAI and Google) so one model's blind spot is not repeated at every check. Models propose; deterministic code decides: schema checks, tests, GET-only, no secrets, and a canary. The Orchestrator plans the run, routes work, and watches the run budget and call caps. The Tool Gateway holds credentials, so no model sees a customer token.",
-        "A run has a budget cap and call caps. The starting figures in the HLD are a hard stop at $5 per run, with a lean-profile target under $2. Both are estimates, not measured production costs.",
-      ],
-      showAgents: true,
-      links: [
-        { href: "/prd#solution-brainstorming", label: "PRD: Solution brainstorming and agents" },
-      ],
+      subtitle: "The eight agents, their models and fallbacks, and why each was chosen.",
+      tileLine: "The roster, models, fallbacks, and one page per agent.",
+      children: AGENT_PAGES.map((m) => asPage(m, "Agents")),
     },
     {
       n: "4.2.2",
@@ -148,21 +198,9 @@ export const AI_INTEGRATION: DeliverablePage = {
       href: DELIV_SAFEGUARDS_HREF,
       title: "Harnessing and safeguards",
       section: "AI Integration",
-      subtitle: "Sandbox first, then production, with automatic gates and optional review.",
-      tileLine: "Sandbox, Tool Gateway, automatic gates, optional review, and the kill switch.",
-      body:
-        "Generated code runs in a Vercel Sandbox first, then production. The sandbox is GET-only and read-only, with an egress allowlist. The Tool Gateway holds credentials, allowlists hosts, and writes the audit log. Automatic gates decide by default (schema valid, tests pass, no secrets, canary clean). Human review is optional and configurable: a person is pulled in when a gate fails, a risk threshold trips, or the customer turns review on.",
-      notes: [
-        "The model choice and HLD work also names promotion gates. G2 is promote to production: in that document it is a human approval of the code diff before the production pointer flips. G3 is a separate human approval if a connector would need write scope, and it is never combined with G2. Spend is handled as a per-run budget cap (the $5 hard stop above is an estimate), not as the name of G2.",
-        "A kill switch can stop a run and deny all sandboxes. The Monitor can roll a version back.",
-      ],
-      links: [
-        { href: "/prd#gates-and-review", label: "PRD 4.4 Gates and optional review" },
-        { href: "/prd#failure-kill-switch", label: "PRD 4.6 Failure and kill switch" },
-        { href: "/prd#auth-setup", label: "PRD: Auth setup" },
-        { href: "/prd#error-handling", label: "PRD: Error handling" },
-        { href: "/prd#logging", label: "PRD: Logging" },
-      ],
+      subtitle: "How the agents are harnessed, what each can touch, every guardrail, and sandbox first then production.",
+      tileLine: "The harness, access and tools, the guardrail catalogue, and sandbox to production.",
+      children: SAFEGUARD_PAGES.map((m) => asPage(m, "Harnessing and safeguards")),
     },
     {
       n: "4.2.3",
@@ -170,10 +208,9 @@ export const AI_INTEGRATION: DeliverablePage = {
       href: DELIV_PROMPTS_HREF,
       title: "Workflows, context, memory, instructions and prompts",
       section: "AI Integration",
-      subtitle: "The write-up for this subsection is not ready yet.",
-      tileLine: "To be added.",
-      empty: true,
-      body: "To be added",
+      subtitle: "Run states and handoffs, what each call receives and keeps, and the exact prompts.",
+      tileLine: "Workflows and decisions, context and memory, and every system prompt in full.",
+      children: WORKFLOW_PAGES.map((m) => asPage(m, "Workflows, context, memory and prompts")),
     },
   ],
 };
@@ -186,8 +223,9 @@ export const PROTOTYPE: DeliverablePage = {
   section: "Deliverables",
   subtitle: "How to use Nest in Test mode and in Live mode.",
   tileLine: "The Nest app, Test mode with Demo API data, and Live mode.",
+  mediaSlots: true,
   body:
-    "The prototype is Nest, at nest.darshdave.com. Calendly is the worked example. Test mode uses simulated Demo API data, and there is a real merged pull request for that Demo API. Live mode is available in the app. Real model testing on Live is in progress, so this page does not claim that a Live model run works.",
+    "The prototype is Nest, at nest.darshdave.com. Test mode uses simulated Demo API data and no real model or vendor call, and there is a real merged pull request for that Demo API. Live mode runs the real pipeline: it reads docs, calls models through OpenRouter, tests in a Vercel Sandbox, reads the real vendor API and opens a pull request on GitHub. Calendly is the worked example in the design.",
   links: [
     { href: NEST_APP_URL, label: "Open Nest", external: true },
     { href: NEST_DEMO_PR_URL, label: "Merged Demo API pull request", external: true },
@@ -199,10 +237,24 @@ export const PROTOTYPE: DeliverablePage = {
       href: DELIV_TEST_USE_HREF,
       title: "Test: how to use",
       section: "Prototype",
-      subtitle: "Sign in, switch to Test mode, and use the simulated Demo API data.",
-      tileLine: "How to open Test mode and the merged Demo API pull request.",
+      subtitle: "Sign in, switch to Test mode, and run the simulated Demo API scenarios.",
+      tileLine: "How to open Test mode, what is simulated, and the merged Demo API pull request.",
+      mediaSlots: true,
       body:
-        'Open Nest at nest.darshdave.com and sign in. Reviewer login: to be added. Switch to Test mode. In Test mode the app uses simulated Demo API data. A real merged pull request, "Read Demo API items" (pull request 1 on nest-integrations-demo/integrations), is at the link below. Public sign-up is not offered; use the reviewer account once it is published here.',
+        'Nest has no public sign-up, so account details for reviewers are provided with the assignment submission, not published on this site. Sign in at nest.darshdave.com, choose Test in the mode switch at the bottom of the sidebar, and open Integrations. In Test mode every model step is a scripted scenario and every number is labelled simulated. A real pull request, "Read Demo API items" (pull request 1 on nest-integrations-demo/integrations), was merged for the Demo API and is linked below.',
+      steps: [
+        { who: "You", does: "Sign in and keep the mode switch on Test." },
+        { who: "You", does: "Open Integrations and choose the Demo API thread to see a finished run: the spec, the design popup, the sandbox result and the pull request." },
+        { who: "You", does: "Start New integration to run a scripted scenario: a clean run, a run with a repair loop, a QA rejection or a human rejection." },
+        { who: "You", does: "Approve or reject at the gates, and watch the run states change." },
+        { who: "You", does: "Open Agent Army for the model, prompt, tools and guardrails of each agent, and Audit and spend for the trail. Spend in Test mode is marked simulated." },
+      ],
+      screens: [
+        { file: "01-login", caption: "Sign in" },
+        { file: "02-integrations", caption: "Integrations" },
+        { file: "03-demo-api-thread", caption: "The Demo API run thread" },
+        { file: "05-new-integration", caption: "New integration" },
+      ],
       links: [
         { href: NEST_APP_URL, label: "Open Nest", external: true },
         { href: NEST_DEMO_PR_URL, label: "Merged Demo API pull request", external: true },
@@ -214,10 +266,28 @@ export const PROTOTYPE: DeliverablePage = {
       href: DELIV_LIVE_USE_HREF,
       title: "Live: how to use",
       section: "Prototype",
-      subtitle: "How to enter Live mode. A working Live model run is not verified here.",
-      tileLine: "How to enter Live mode. A Live model run is not claimed.",
+      subtitle: "Add the keys, start an integration from a docs URL, and follow it to a pull request.",
+      tileLine: "The Live steps: keys, docs URL, vendor token, sandbox, pull request.",
+      mediaSlots: true,
       body:
-        "Open Nest at nest.darshdave.com and sign in. Reviewer login: to be added. Switch to Live mode. This subsection is only how to enter Live mode. Real model testing on Live is in progress right now, so a working Live model run is not verified here and is not claimed.",
+        "Sign in as above and switch the mode to Live. A Live run needs three things the admin provides, and Nest shows a clear waiting state for each one that is missing. This page describes the steps the code runs. It does not claim a particular completed run: whether a run starts on a given deployment depends on a model key being saved.",
+      steps: [
+        { who: "You", does: "In Settings, save the OpenRouter key for the model calls. Without it a run shows Add a key and no model is called." },
+        { who: "You", does: "In Settings, save a GitHub token for the integrations repository so Nest can open the pull request. Without it the run waits for GitHub access." },
+        { who: "You", does: "Start New integration: name it, paste a docs URL (or text or a file) and choose automatic checks or human review." },
+        { who: "Nest", does: "Doc Reader writes the spec, Architect writes the design, Developer writes the connector. A static review and a sandbox contract test run, with repairs if needed." },
+        { who: "You", does: "Paste a read-only vendor token into the credential card when the run asks for it. Only the last four characters are shown afterwards." },
+        { who: "Nest", does: "A second sandbox stage reads the real API with GET only, then Nest opens a pull request and waits for the repository checks." },
+        { who: "You", does: "Approve if review is on. With automatic checks and all checks green, Nest merges." },
+        { who: "You", does: "Open Data and Monitoring for the real records, and Audit and spend for the trail and the real cost of each call." },
+      ],
+      screens: [
+        { file: "13-agents-view", caption: "Agent Army, with model, fallbacks and call status" },
+        { file: "06-data", caption: "Data" },
+        { file: "07-monitoring", caption: "Monitoring" },
+        { file: "10-audit-spend", caption: "Audit and spend" },
+        { file: "12-settings", caption: "Settings: keys and tokens" },
+      ],
       links: [{ href: NEST_APP_URL, label: "Open Nest", external: true }],
     },
   ],
@@ -225,13 +295,13 @@ export const PROTOTYPE: DeliverablePage = {
 
 export const DELIVERABLES_SECTIONS: DeliverablePage[] = [FIGMA_OUTCOME, AI_INTEGRATION, PROTOTYPE];
 
+const flatten = (pages: DeliverablePage[]): { href: string; title: string }[] =>
+  pages.flatMap((p) => [{ href: p.href, title: p.title }, ...flatten(p.children ?? [])]);
+
 /** Linear order for prev/next, matching Competitor analysis. */
 export const DELIVERABLES_SEQUENCE: { href: string; title: string }[] = [
   { href: DELIVERABLES_HREF, title: "Deliverables" },
-  ...DELIVERABLES_SECTIONS.flatMap((s) => [
-    { href: s.href, title: s.title },
-    ...(s.children ?? []).map((c) => ({ href: c.href, title: c.title })),
-  ]),
+  ...flatten(DELIVERABLES_SECTIONS),
 ];
 
 export const OVERVIEW_FLOW_ALT = OVERVIEW_ALT;

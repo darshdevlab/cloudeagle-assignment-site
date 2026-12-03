@@ -2,6 +2,7 @@ import { PageFrame } from "@/components/Page";
 import { ViewHeader, ViewPager } from "@/components/CompetitorAnalysis";
 import { PrdCompetitors, PrdContents, PrdProblem, PrdSummary } from "@/components/Prd";
 import PrdGenerated from "@/components/PrdGenerated";
+import PrdMore from "@/components/PrdMore";
 import PrdSolution from "@/components/PrdSolution";
 import { PRD_SECTIONS, PRD_SUBS, PRD_SUBTITLE, PRD_TITLE } from "@/lib/prd";
 import { PRD_HREF } from "@/lib/site-flags";
@@ -26,6 +27,7 @@ export default function PrdPage() {
       <PrdProblem />
       <PrdSolution />
       <PrdGenerated />
+      <PrdMore />
       <ViewPager href={PRD_HREF} />
     </PageFrame>
   );

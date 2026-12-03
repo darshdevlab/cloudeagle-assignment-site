@@ -10,7 +10,7 @@ import { CA_GAP_HREF, COMPETITOR_ANALYSIS_HREF, caProductHref } from "@/lib/site
 const ICONS: Record<Glance["icon"], typeof Code> = { code: Code, scale: Layers, users: Users, shield: ShieldCheck, demo: FlaskConical, target: Target };
 const ICON_STROKE = 1.75;
 
-function SectionHead({ n, id, title, lede }: { n: number; id: string; title: string; lede?: string }) {
+export function SectionHead({ n, id, title, lede }: { n: number; id: string; title: string; lede?: string }) {
   return (
     <header className="prd-head">
       <p className="ca-kicker"><span className="num">Section {n}</span></p>
@@ -40,7 +40,7 @@ export function PrdContents() {
     <nav id="contents" aria-labelledby="contents-h" className="prd-contents scroll-mt-24">
       <div className="prd-contents-top">
         <h2 id="contents-h" className="overview-kicker">Contents: 24 sections</h2>
-        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> 1 to 9 <span className="prd-tag prd-tag-next">Coming next</span> 10 onwards</p>
+        <p className="prd-contents-key"><span className="prd-tag prd-tag-ready">Written</span> all 24 sections</p>
       </div>
       <ol className="prd-contents-list">
         {PRD_SECTIONS.map((s) => {

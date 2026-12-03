@@ -1,3 +1,4 @@
+import { PROFILES } from "./harness";
 /**
  * PRD section 4 (Solution). Copy follows the FigJam mermaid in
  * /workspace/cloudeagle/figjam/subflows (4.1 to 4.6) and the 4.0 overview brief.
@@ -42,8 +43,8 @@ export type AgentGlance = {
   alt: string;
 };
 
-/** One card per agent in 4.0. Families and limits from the Nest roster and HLD access matrix. */
-export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
+/** One card per agent in 4.0. Name, picture and alt text are set here. Model, family, can and cannot come from the Nest code (agent-profiles.json). */
+const AGENT_CARDS: AgentGlance[] = [
   {
     name: "Orchestrator",
     slug: "orchestrator",
@@ -117,6 +118,26 @@ export const AGENTS_AT_A_GLANCE: AgentGlance[] = [
     cannot: "Change code or flip the production pointer itself.",
   },
 ];
+
+const FAMILY: Record<string, string> = {
+  openai: "OpenAI",
+  anthropic: "Anthropic",
+  qwen: "Qwen",
+  google: "Google",
+  deepseek: "DeepSeek",
+};
+
+export const AGENTS_AT_A_GLANCE: AgentGlance[] = AGENT_CARDS.map((a) => {
+  const p = PROFILES.find((x) => x.id === a.slug)!;
+  const [vendor, model] = p.model.split("/");
+  return {
+    ...a,
+    family: FAMILY[vendor] ?? vendor,
+    model: p.liveRole === "code" ? `${model}, not called on Live` : model,
+    can: p.canDo.slice(0, 2).join(" "),
+    cannot: p.cannotDo.slice(0, 2).join(" "),
+  };
+});
 
 export const SOLUTION_FLOWS: SolutionFlow[] = [
   {
@@ -465,7 +486,7 @@ export const BRAINSTORM_OPTIONS: BrainstormOption[] = [
     title: "An agentic build, tested in a sandbox",
     what: "An Orchestrator runs specialised agents (Doc Reader, Architect, Developer, Tester, QA, DevOps, Monitor). Every tool call goes through a Tool Gateway that holds credentials. Generated code runs in a Vercel Sandbox that is GET-only and egress-allowlisted. Automatic, deterministic gates decide; human review is optional and configurable. Production sync is monitored, with rollback and a kill switch.",
     pros: "This is the admin path the market does not package today: sandbox, automatic checks, optional human review, production, kill switch and audit. No credential ever enters a model. The output is a reviewable connector for users, usage and licences, not a warehouse pipeline or a recipe.",
-    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. The starting figures in the HLD are a hard stop at $5 per run, with a lean-profile target under $2. Both are estimates, not measured production costs.",
+    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. In the code, a Live run stops at $1.50 of real spend, and the Gateway pipeline has a $5 hard stop with a $2.50 review line. These are caps, not measured production costs.",
     chosen: true,
   },
 ];
@@ -528,7 +549,7 @@ export const SOLUTION_DELIVERABLES: SolutionDeliverable[] = [
     body: "The Nest prototype uses Calendly as the worked example. It is in preview / in progress. A demo login is not published here. Each agent’s model family is listed below, from the Nest roster. The longer write-up of which model we use and why is in the PRD.",
     links: [
       { href: NEST_PREVIEW_URL, label: "Open the Nest preview", external: true },
-      { href: "/prd#ai-model-and-choice", label: "PRD: AI model and choice (coming next)" },
+      { href: "/prd#ai-model-and-choice", label: "PRD: AI model and choice" },
     ],
   },
 ];
