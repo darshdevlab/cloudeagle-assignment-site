@@ -1,4 +1,4 @@
-import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
+import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, DELIV_AGENTS_HREF, DELIV_AI_HREF, DELIV_FIGMA_HREF, DELIV_LIVE_DESIGN_HREF, DELIV_LIVE_USE_HREF, DELIV_PROMPTS_HREF, DELIV_PROTOTYPE_HREF, DELIV_SAFEGUARDS_HREF, DELIV_TEST_DESIGN_HREF, DELIV_TEST_USE_HREF, DELIV_WORKFLOWS_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
@@ -78,18 +78,38 @@ export function navTree(): TreeNode[] {
       title: "Deliverables",
       href: DELIVERABLES_HREF,
       children: [
-        { id: "del-index", title: "4. Index", href: `${DELIVERABLES_HREF}#index` },
-        { id: "del-figma", title: "4.1 Figma Outcome", href: `${DELIVERABLES_HREF}#figma-outcome` },
-        { id: "del-workflows", title: "4.1.1 Workflows", href: `${DELIVERABLES_HREF}#workflows` },
-        { id: "del-test-design", title: "4.1.2 Test design and user journey", href: `${DELIVERABLES_HREF}#test-design` },
-        { id: "del-live-design", title: "4.1.3 Live design and user journey", href: `${DELIVERABLES_HREF}#live-design` },
-        { id: "del-ai", title: "4.2 AI Integration", href: `${DELIVERABLES_HREF}#ai-integration` },
-        { id: "del-agents", title: "4.2.1 Agents and their model selection and reasoning", href: `${DELIVERABLES_HREF}#agents-and-models` },
-        { id: "del-safeguards", title: "4.2.2 Harnessing and safeguards", href: `${DELIVERABLES_HREF}#harnessing-and-safeguards` },
-        { id: "del-prompts", title: "4.2.3 Workflows, context, memory, instructions and prompts", href: `${DELIVERABLES_HREF}#workflows-context-memory` },
-        { id: "del-prototype", title: "4.3 Prototype", href: `${DELIVERABLES_HREF}#prototype` },
-        { id: "del-test-use", title: "4.3.1 Test: how to use", href: `${DELIVERABLES_HREF}#test-how-to-use` },
-        { id: "del-live-use", title: "4.3.2 Live: how to use", href: `${DELIVERABLES_HREF}#live-how-to-use` },
+        {
+          id: "del-figma",
+          n: "4.1",
+          title: "Figma Outcome",
+          href: DELIV_FIGMA_HREF,
+          children: [
+            { id: "del-workflows", n: "4.1.1", title: "Workflows", href: DELIV_WORKFLOWS_HREF },
+            { id: "del-test-design", n: "4.1.2", title: "Test design and user journey", href: DELIV_TEST_DESIGN_HREF },
+            { id: "del-live-design", n: "4.1.3", title: "Live design and user journey", href: DELIV_LIVE_DESIGN_HREF },
+          ],
+        },
+        {
+          id: "del-ai",
+          n: "4.2",
+          title: "AI Integration",
+          href: DELIV_AI_HREF,
+          children: [
+            { id: "del-agents", n: "4.2.1", title: "Agents and their model selection and reasoning", href: DELIV_AGENTS_HREF },
+            { id: "del-safeguards", n: "4.2.2", title: "Harnessing and safeguards", href: DELIV_SAFEGUARDS_HREF },
+            { id: "del-prompts", n: "4.2.3", title: "Workflows, context, memory, instructions and prompts", href: DELIV_PROMPTS_HREF },
+          ],
+        },
+        {
+          id: "del-prototype",
+          n: "4.3",
+          title: "Prototype",
+          href: DELIV_PROTOTYPE_HREF,
+          children: [
+            { id: "del-test-use", n: "4.3.1", title: "Test: how to use", href: DELIV_TEST_USE_HREF },
+            { id: "del-live-use", n: "4.3.2", title: "Live: how to use", href: DELIV_LIVE_USE_HREF },
+          ],
+        },
       ],
     },
   ];

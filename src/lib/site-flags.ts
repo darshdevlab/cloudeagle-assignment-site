@@ -35,6 +35,34 @@ export const SOLUTION_HREF = "/solution-and-deliverables";
 /** Legacy Deliverables URLs that should land on /deliverables, not /start or /prd. */
 export const REDIRECT_TO_DELIVERABLES: readonly string[] = [SOLUTION_HREF];
 
+/** Deliverables views. Each subsection is its own page, same pattern as Competitor analysis. */
+export const DELIV_FIGMA_HREF = `${DELIVERABLES_HREF}/figma-outcome`;
+export const DELIV_WORKFLOWS_HREF = `${DELIV_FIGMA_HREF}/workflows`;
+export const DELIV_TEST_DESIGN_HREF = `${DELIV_FIGMA_HREF}/test-design`;
+export const DELIV_LIVE_DESIGN_HREF = `${DELIV_FIGMA_HREF}/live-design`;
+export const DELIV_AI_HREF = `${DELIVERABLES_HREF}/ai-integration`;
+export const DELIV_AGENTS_HREF = `${DELIV_AI_HREF}/agents-and-models`;
+export const DELIV_SAFEGUARDS_HREF = `${DELIV_AI_HREF}/harnessing-and-safeguards`;
+export const DELIV_PROMPTS_HREF = `${DELIV_AI_HREF}/workflows-context-memory`;
+export const DELIV_PROTOTYPE_HREF = `${DELIVERABLES_HREF}/prototype`;
+export const DELIV_TEST_USE_HREF = `${DELIV_PROTOTYPE_HREF}/test-how-to-use`;
+export const DELIV_LIVE_USE_HREF = `${DELIV_PROTOTYPE_HREF}/live-how-to-use`;
+
+export const DELIVERABLES_ROUTES: readonly string[] = [
+  DELIVERABLES_HREF,
+  DELIV_FIGMA_HREF,
+  DELIV_WORKFLOWS_HREF,
+  DELIV_TEST_DESIGN_HREF,
+  DELIV_LIVE_DESIGN_HREF,
+  DELIV_AI_HREF,
+  DELIV_AGENTS_HREF,
+  DELIV_SAFEGUARDS_HREF,
+  DELIV_PROMPTS_HREF,
+  DELIV_PROTOTYPE_HREF,
+  DELIV_TEST_USE_HREF,
+  DELIV_LIVE_USE_HREF,
+];
+
 /** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */
 export const CA_WALKTHROUGH_HREF = `${COMPETITOR_ANALYSIS_HREF}/walkthrough`;
 export const CA_COMPETITORS_HREF = `${COMPETITOR_ANALYSIS_HREF}/competitors`;
@@ -51,7 +79,7 @@ export const VISIBLE_ROUTES: readonly string[] = [
   CA_COMPETITORS_HREF,
   CA_GAP_HREF,
   PRD_HREF,
-  DELIVERABLES_HREF,
+  ...DELIVERABLES_ROUTES,
   ...CA_PRODUCT_SLUGS.map(caProductHref),
 ];
 

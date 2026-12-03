@@ -1791,6 +1791,7 @@ aside .sidebar-col {
 .ca-tile-stat .ca-stat-v { font-size: 1.6rem; }
 .ca-tile-go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 0.6rem; font-size: 14px; font-weight: 600; color: var(--link); }
 .ca-header { max-width: var(--content-max); margin-bottom: 1.75rem; }
+.ca-index-kicker { margin: 0 0 0.85rem; }
 
 /* "Us" tile in the 2.2 grid: full width, on the callout surface with a marigold border. */
 .ca-tiles-products > .ca-tile-us { grid-column: 1 / -1; }
