@@ -20,7 +20,7 @@ import {
 } from "@/lib/competitor-analysis";
 import { JOURNEY_VIDEOS } from "@/lib/journey";
 import { coverShot, shotsFor } from "@/lib/shots";
-import { CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, PRD_HREF, caProductHref } from "@/lib/site-flags";
+import { CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, PRD_HREF, caProductHref } from "@/lib/site-flags";
 
 const SECTION_SIZES = "(min-width: 3840px) 1400px, (min-width: 2560px) 1100px, (min-width: 1920px) 900px, (min-width: 1280px) 800px, (min-width: 1024px) 900px, (min-width: 768px) 700px, calc(100vw - 40px)";
 const CARD_SIZES = SECTION_SIZES;
@@ -34,6 +34,7 @@ const SEQUENCE: { href: string; title: string }[] = [
   ...COMPETITORS.map((c) => ({ href: caProductHref(c.id), title: c.name })),
   { href: CA_GAP_HREF, title: "Conclusion: the gap" },
   { href: PRD_HREF, title: "PRD" },
+  { href: DELIVERABLES_HREF, title: "Deliverables" },
 ];
 
 export function ViewPager({ href }: { href: string }) {

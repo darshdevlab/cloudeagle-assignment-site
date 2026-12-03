@@ -27,13 +27,13 @@ export const COMPETITOR_ANALYSIS_HREF = "/competitor-analysis";
 /** Third page of the trimmed site: the PRD. */
 export const PRD_HREF = "/prd";
 
-/** Unlinked Deliverables page. vercel.json and the page both 308/redirect to /prd. Not /solution, which stays hidden and 308-redirected to /start. */
+/** Fourth page of the trimmed site: Deliverables. */
 export const DELIVERABLES_HREF = "/deliverables";
-/** Previous path for the old fourth page; also redirects to /prd. */
+/** Previous path for the fourth page. vercel.json and the page redirect it to /deliverables. */
 export const SOLUTION_HREF = "/solution-and-deliverables";
 
-/** Old Deliverables URLs. Keep them out of the nav, and send visitors to the PRD. */
-export const REDIRECT_TO_PRD: readonly string[] = [DELIVERABLES_HREF, SOLUTION_HREF];
+/** Legacy Deliverables URLs that should land on /deliverables, not /start or /prd. */
+export const REDIRECT_TO_DELIVERABLES: readonly string[] = [SOLUTION_HREF];
 
 /** Views of the Competitor analysis section. Each is its own page; none sits under /competitors. */
 export const CA_WALKTHROUGH_HREF = `${COMPETITOR_ANALYSIS_HREF}/walkthrough`;
@@ -51,12 +51,13 @@ export const VISIBLE_ROUTES: readonly string[] = [
   CA_COMPETITORS_HREF,
   CA_GAP_HREF,
   PRD_HREF,
+  DELIVERABLES_HREF,
   ...CA_PRODUCT_SLUGS.map(caProductHref),
 ];
 
 export function isHiddenRoute(pathname: string): boolean {
   if (SHOW_FULL_SITE) return false;
   const path = pathname.split("#")[0] || "/";
-  if (REDIRECT_TO_PRD.includes(path)) return false;
+  if (REDIRECT_TO_DELIVERABLES.includes(path)) return false;
   return !VISIBLE_ROUTES.includes(path);
 }

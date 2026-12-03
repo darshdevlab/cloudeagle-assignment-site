@@ -1,4 +1,4 @@
-import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
+import { CA_PRODUCT_SLUGS, SHOW_EXTRA_POINTS, SHOW_FULL_SITE, CA_COMPETITORS_HREF, CA_GAP_HREF, CA_WALKTHROUGH_HREF, COMPETITOR_ANALYSIS_HREF, DELIVERABLES_HREF, OVERVIEW_HREF, PRD_HREF, caProductHref } from "./site-flags";
 import { sections } from "./nav";
 import { visiblePoints } from "./overview";
 
@@ -70,6 +70,26 @@ export function navTree(): TreeNode[] {
         { id: "prd-errors", title: "7. Error handling", href: `${PRD_HREF}#error-handling` },
         { id: "prd-pagination", title: "8. Pagination", href: `${PRD_HREF}#pagination` },
         { id: "prd-logging", title: "9. Logging", href: `${PRD_HREF}#logging` },
+      ],
+    },
+    {
+      id: "deliverables",
+      n: "04",
+      title: "Deliverables",
+      href: DELIVERABLES_HREF,
+      children: [
+        { id: "del-index", title: "4. Index", href: `${DELIVERABLES_HREF}#index` },
+        { id: "del-figma", title: "4.1 Figma Outcome", href: `${DELIVERABLES_HREF}#figma-outcome` },
+        { id: "del-workflows", title: "4.1.1 Workflows", href: `${DELIVERABLES_HREF}#workflows` },
+        { id: "del-test-design", title: "4.1.2 Test design and user journey", href: `${DELIVERABLES_HREF}#test-design` },
+        { id: "del-live-design", title: "4.1.3 Live design and user journey", href: `${DELIVERABLES_HREF}#live-design` },
+        { id: "del-ai", title: "4.2 AI Integration", href: `${DELIVERABLES_HREF}#ai-integration` },
+        { id: "del-agents", title: "4.2.1 Agents and their model selection and reasoning", href: `${DELIVERABLES_HREF}#agents-and-models` },
+        { id: "del-safeguards", title: "4.2.2 Harnessing and safeguards", href: `${DELIVERABLES_HREF}#harnessing-and-safeguards` },
+        { id: "del-prompts", title: "4.2.3 Workflows, context, memory, instructions and prompts", href: `${DELIVERABLES_HREF}#workflows-context-memory` },
+        { id: "del-prototype", title: "4.3 Prototype", href: `${DELIVERABLES_HREF}#prototype` },
+        { id: "del-test-use", title: "4.3.1 Test: how to use", href: `${DELIVERABLES_HREF}#test-how-to-use` },
+        { id: "del-live-use", title: "4.3.2 Live: how to use", href: `${DELIVERABLES_HREF}#live-how-to-use` },
       ],
     },
   ];
