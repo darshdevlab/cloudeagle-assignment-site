@@ -15,6 +15,8 @@ import {
   OVERVIEW_FLOW_ALT,
   PROTOTYPE,
   PROTOTYPE_VIDEO_EMBED_URL,
+  PROTOTYPE_VIDEO_SRC,
+  PROTOTYPE_VIDEO_POSTER,
   type DeliverableLink,
   type DeliverablePage,
 } from "@/lib/deliverables";
@@ -40,11 +42,22 @@ function Links({ links }: { links?: DeliverableLink[] }) {
   );
 }
 
-function MediaSlot({ id, title, note, url, frameTitle, ratio, links }: { id: string; title: string; note: string; url: string; frameTitle: string; ratio: string; links?: DeliverableLink[] }) {
+function MediaSlot({ id, title, note, url, frameTitle, ratio, links, videoSrc, poster, caption }: { id: string; title: string; note: string; url: string; frameTitle: string; ratio: string; links?: DeliverableLink[]; videoSrc?: string; poster?: string; caption?: string }) {
   return (
     <section id={id} className="hn-slot" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="hn-h">{title}</h2>
-      {url ? (
+      {videoSrc ? (
+        <>
+          <div className="hn-slot-frame hn-slot-video" style={{ aspectRatio: ratio }}>
+            <video controls preload="metadata" playsInline poster={poster} aria-label={frameTitle}>
+              <source src={videoSrc} type="video/mp4" />
+              Your browser cannot play this video. <a href={videoSrc}>Download the MP4</a>.
+            </video>
+          </div>
+          {caption ? <p className="ca-note">{caption}</p> : null}
+          <p className="hn-slot-links"><a href={videoSrc} target="_blank" rel="noreferrer" className="prd-btn">Open the video file<ExternalLink size={15} strokeWidth={2} aria-hidden="true" /></a></p>
+        </>
+      ) : url ? (
         <div className="hn-slot-frame" style={{ aspectRatio: ratio }}>
           <iframe
             src={url}
@@ -134,8 +147,11 @@ function PageBody({ page }: { page: DeliverablePage }) {
           <MediaSlot
             id="video"
             title="End-to-end walkthrough video"
-            note="A recorded walkthrough of Nest from sign-in to a merged pull request, in Test and in Live mode, will be embedded here once the cut is approved."
+            note="The recorded walkthrough is not available."
             url={PROTOTYPE_VIDEO_EMBED_URL}
+            videoSrc={PROTOTYPE_VIDEO_SRC}
+            poster={PROTOTYPE_VIDEO_POSTER}
+            caption="Screen recording of the real Nest app, about 10 minutes, in one continuous take with captions. It shows sign-in, a walk through Test mode (simulated Demo API data, no real model or vendor call), then a Live run that connects Calendly with a real token, builds the integration, opens a pull request, waits for CI, and merges after approval. Long waits are sped up and marked on screen. Sensitive details are blurred."
             frameTitle="Nest end-to-end walkthrough"
             ratio="16 / 9"
           />

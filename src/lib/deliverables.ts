@@ -42,6 +42,9 @@ export const DELIVERABLES_INTRO =
  * uses the live prototype embed.
  */
 export const PROTOTYPE_VIDEO_EMBED_URL = "";
+/** Self-hosted walkthrough (static asset, plays without any sign-in). About 9 min 45 s, 1920x1080. */
+export const PROTOTYPE_VIDEO_SRC = "/media/walkthrough/nest-walkthrough.mp4";
+export const PROTOTYPE_VIDEO_POSTER = "/media/walkthrough/nest-walkthrough.poster.jpg";
 export const PROTOTYPE_FIGMA_EMBED_URL = FIGMA_EMBED_URL;
 
 export type DeliverableLink = { href: string; label: string; external?: boolean };
