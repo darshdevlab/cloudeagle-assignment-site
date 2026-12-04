@@ -36,7 +36,7 @@ export const sections: NavSection[] = [
     children: [ { title: "Personas", href: "/problem#personas" }, { title: "Journey map", href: "/problem#journey" }, { title: "Pain points", href: "/problem#pain-points" } ] },
   { n: "05", title: "Solution brainstorming", short: "Solution", href: "/solution", status: "pending", blurb: "Flows and options for the AI integration builder.",
     children: [ { title: "Options considered", href: "/solution#options" }, { title: "The seven-screen flow", href: "/solution#flow" } ] },
-  { n: "06", title: "Safeguards and trust", short: "Safeguards", href: "/safeguards", status: "pending", blurb: "Sandbox first, human gates, secrets, audit and kill switch." },
+  { n: "06", title: "Safeguards and trust", short: "Safeguards", href: "/safeguards", status: "pending", blurb: "Sandbox first, human gates, secrets, audit and an API-only kill switch." },
   { n: "07", title: "AI model choice and architecture", short: "Model + architecture", href: "/architecture", status: "pending", blurb: "Which model does what, and how the pipeline fits together." },
   { n: "08", title: "Design system and build", short: "Design system", href: "/design-system", status: "pending", blurb: "Screens, components and the prototype build." },
   { n: "09", title: "Simulation", short: "Simulation", href: "/simulation", status: "pending", blurb: "Placeholder. The format of this section is still open." },

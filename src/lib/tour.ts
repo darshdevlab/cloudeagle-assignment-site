@@ -28,7 +28,7 @@ export const FULL_TOUR_STEPS: TourStep[] = [
     route: "/start",
     selector: "[data-tour=\"start-answer\"]",
     title: "The answer in one page",
-    body: "Paste any app’s API docs, with Calendly as the prototype. AI maps users and usage, a human reviews the mapping and the code, it runs in a sandbox, then it is promoted to production and monitored for doc drift, with a kill switch.",
+    body: "Paste any app’s API docs, with Calendly as the prototype. AI maps users and usage, a human reviews the mapping and the code, it runs in a sandbox, then it is promoted to production and monitored for doc drift, with an API-only kill switch.",
   },
   {
     id: "competitor-index",

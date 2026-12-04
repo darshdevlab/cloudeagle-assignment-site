@@ -8,10 +8,12 @@ import {
   DELIVERABLES_INTRO,
   DELIVERABLES_SECTIONS,
   FIGJAM_BOARD_URL,
+  FIGMA_DESIGN_URL,
+  FIGMA_EMBED_URL,
   FIGMA_OUTCOME,
+  FIGMA_PROTO_URL,
   OVERVIEW_FLOW_ALT,
   PROTOTYPE,
-  PROTOTYPE_FIGMA_EMBED_URL,
   PROTOTYPE_VIDEO_EMBED_URL,
   type DeliverableLink,
   type DeliverablePage,
@@ -38,20 +40,47 @@ function Links({ links }: { links?: DeliverableLink[] }) {
   );
 }
 
-function MediaSlot({ id, title, note, url, frameTitle, ratio }: { id: string; title: string; note: string; url: string; frameTitle: string; ratio: string }) {
+function MediaSlot({ id, title, note, url, frameTitle, ratio, links }: { id: string; title: string; note: string; url: string; frameTitle: string; ratio: string; links?: DeliverableLink[] }) {
   return (
     <section id={id} className="hn-slot" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="hn-h">{title}</h2>
       {url ? (
         <div className="hn-slot-frame" style={{ aspectRatio: ratio }}>
-          <iframe src={url} title={frameTitle} loading="lazy" allowFullScreen />
+          <iframe
+            src={url}
+            title={frameTitle}
+            loading="lazy"
+            allowFullScreen
+            allow="fullscreen"
+            referrerPolicy="origin-when-cross-origin"
+          />
         </div>
       ) : (
         <div className="hn-slot-empty" style={{ aspectRatio: ratio }} role="note">
           <p>{note}</p>
         </div>
       )}
+      <Links links={links} />
     </section>
+  );
+}
+
+const FIGMA_OPEN_LINKS: DeliverableLink[] = [
+  { href: FIGMA_PROTO_URL, label: "Open the desktop prototype", external: true },
+  { href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true },
+];
+
+function FigmaPrototype({ title = "Figma prototype" }: { title?: string }) {
+  return (
+    <MediaSlot
+      id="figma-prototype"
+      title={title}
+      note=""
+      url={FIGMA_EMBED_URL}
+      frameTitle="Nest Figma prototype, starting at login"
+      ratio="16 / 10"
+      links={FIGMA_OPEN_LINKS}
+    />
   );
 }
 
@@ -99,24 +128,18 @@ function PageBody({ page }: { page: DeliverablePage }) {
         </ul>
       ) : null}
       {page.showAgents ? <AgentsGlance /> : null}
+      {page.figmaEmbed ? <FigmaPrototype /> : null}
       {page.mediaSlots ? (
         <>
           <MediaSlot
             id="video"
             title="End-to-end walkthrough video"
-            note="A recorded walkthrough of Nest from sign-in to a merged pull request, in Test and in Live mode, will be embedded here."
+            note="A recorded walkthrough of Nest from sign-in to a merged pull request, in Test and in Live mode, will be embedded here once the cut is approved."
             url={PROTOTYPE_VIDEO_EMBED_URL}
             frameTitle="Nest end-to-end walkthrough"
             ratio="16 / 9"
           />
-          <MediaSlot
-            id="figma-screens"
-            title="Figma screens"
-            note="The Figma screens for these journeys will be embedded here, next to the screenshots of the running app."
-            url={PROTOTYPE_FIGMA_EMBED_URL}
-            frameTitle="Nest Figma screens"
-            ratio="16 / 10"
-          />
+          <FigmaPrototype title="Figma prototype" />
         </>
       ) : null}
       <Links links={page.links} />

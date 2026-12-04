@@ -21,6 +21,14 @@ export const NEST_APP_URL = "https://nest.darshdave.com";
 /** Merged Demo API pull request, used from Test mode. */
 export const NEST_DEMO_PR_URL = "https://github.com/nest-integrations-demo/integrations/pull/1";
 
+/** Clickable Nest prototype in Figma, starting at the login frame. */
+export const FIGMA_PROTO_URL =
+  "https://www.figma.com/proto/r3bWwQsnFIF5L3UF35MJbn?node-id=149-2&starting-point-node-id=149%3A2";
+
+/** In-page embed of the desktop prototype. */
+export const FIGMA_EMBED_URL =
+  `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGMA_PROTO_URL)}`;
+
 export const DELIVERABLES_PAGE_TITLE = "Deliverables";
 export const DELIVERABLES_PAGE_SUBTITLE =
   "The Figma outcome, the AI integration, and the working Nest prototype.";
@@ -30,10 +38,11 @@ export const DELIVERABLES_INTRO =
 
 /**
  * Reserved slots on the prototype pages. Set a URL here and the slot renders the embed.
- * Leave empty and the page shows a labelled, reserved space (no placeholder text elsewhere).
+ * Leave the video URL empty until Darsh approves the walkthrough cut. The Figma slot
+ * uses the live prototype embed.
  */
 export const PROTOTYPE_VIDEO_EMBED_URL = "";
-export const PROTOTYPE_FIGMA_EMBED_URL = "";
+export const PROTOTYPE_FIGMA_EMBED_URL = FIGMA_EMBED_URL;
 
 export type DeliverableLink = { href: string; label: string; external?: boolean };
 
@@ -53,6 +62,8 @@ export type DeliverablePage = {
   showAgents?: boolean;
   /** Show the reserved end-to-end video slot and the Figma screens slot. */
   mediaSlots?: boolean;
+  /** Show the in-page Figma prototype embed and its open links. */
+  figmaEmbed?: boolean;
   /** Real screenshots of the Nest app, shown as a grid. */
   screens?: { file: string; caption: string }[];
   steps?: { who: string; does: string }[];
@@ -67,10 +78,10 @@ export const FIGMA_OUTCOME: DeliverablePage = {
   section: "Deliverables",
   subtitle: "Screen designs, the design system, and the Test and Live user journeys.",
   tileLine: "The Figma design file, the Design System, and the FigJam workflows.",
+  figmaEmbed: true,
   body:
-    "The screen designs, the design system, and the user journeys live in the Figma design file. The workflow diagrams live in the FigJam board and are also shown in PRD section 4, because those diagrams explain the solution. They are not a substitute for the screen designs CloudEagle asked for.",
+    "The screen designs, the design system, and the user journeys live in the Figma design file. The clickable prototype below starts at login and follows the same Test and Live paths as Nest. The workflow diagrams live in the FigJam board and are also shown in PRD section 4, because those diagrams explain the solution. They are not a substitute for the screen designs CloudEagle asked for.",
   links: [
-    { href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true },
     { href: FIGJAM_BOARD_URL, label: "Open the workflow board in FigJam", external: true },
     { href: "/prd#solution-deep-dive", label: "PRD: Solution deep dive" },
   ],
@@ -121,7 +132,10 @@ export const FIGMA_OUTCOME: DeliverablePage = {
         { file: "04-doc-popup-hld", caption: "The design popup (HLD)" },
         { file: "05-new-integration", caption: "New integration" },
       ],
-      links: [{ href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true }],
+      links: [
+        { href: FIGMA_PROTO_URL, label: "Open the desktop prototype", external: true },
+        { href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true },
+      ],
     },
     {
       n: "4.1.3",
@@ -150,7 +164,10 @@ export const FIGMA_OUTCOME: DeliverablePage = {
         { file: "10-audit-spend", caption: "Audit and spend" },
         { file: "12-settings", caption: "Settings: keys and tokens" },
       ],
-      links: [{ href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true }],
+      links: [
+        { href: FIGMA_PROTO_URL, label: "Open the desktop prototype", external: true },
+        { href: FIGMA_DESIGN_URL, label: "Open the Figma design", external: true },
+      ],
     },
   ],
 };

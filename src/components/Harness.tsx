@@ -132,7 +132,7 @@ export function AgentsIndexView() {
           ])}
         />
         <p className="hn-note">
-          Developer escalates to <code>openai/gpt-6.1-terra</code> from the second repair attempt. Each agent also has a longer roster fallback list (including free models), shown on its own page. Plan budgets are estimates that add up to ${total.toFixed(2)} for the full pipeline. A Live run only spends on the three model agents (Doc Reader, Architect and Developer), whose plan budgets add up to ${liveSum.toFixed(2)} against a Live cap of $1.50, plus the Orchestrator&apos;s chat wording.
+          Developer escalates to <code>openai/gpt-6.1-terra</code> from the second repair attempt. Each agent also has a longer roster fallback list (including free models), shown on its own page. Plan budgets are estimates that add up to ${total.toFixed(2)} for the full pipeline. A Live run only spends on the three model agents (Doc Reader, Architect and Developer), whose plan budgets add up to ${liveSum.toFixed(2)} against a Live cap of the lower of the Settings cap (default $2.50) and the safety ceiling (default $5), plus the Orchestrator&apos;s chat wording.
         </p>
       </Block>
 
@@ -161,7 +161,7 @@ export function AgentsIndexView() {
         <List items={[
           "Different model families for the writer and the reviewers. The roster puts Developer on Qwen, Tester on OpenAI and QA on Google so one model's blind spot is not repeated at every check. On Live, Tester and QA are code, so the cross-family review applies on the Gateway pipeline path only. That is stated on each agent page.",
           "Every model call goes through OpenRouter with a fallback chain, so one provider outage does not stop a run. If every model in a chain fails, the run stops with the error and what it cost, and asks a person.",
-          "Cost is capped in code, not by hope. A Live run stops at $1.50 of real spend. The Gateway pipeline has a $5 hard stop and a $2.50 review line. Repairs are capped at 3 in the contract stage and 5 in the live-read stage.",
+          "Cost is capped in code, not by hope. A Live run stops at the lower of the Settings spend cap (default $2.50) and the safety ceiling (default $5). The Gateway pipeline has a $5 hard stop and a $2.50 review line. Repairs are capped at 3 in the contract stage and 5 in the live-read stage.",
           "Temperature is 0.1 and every call sends a title header to OpenRouter. Models are stateless: nothing carries over from one call to the next except what the code puts into the next prompt.",
           "The estimate in the early design work was about $3.60 per Calendly run on quality models and about $1.45 on a lean mix. The model mix has changed since. The repo's current estimate is about $1.96 per full run (about $1.30 with prompt caching). Real spend is recorded per call in the run record, and the Agents screen in Nest shows it.",
         ]} />
@@ -317,7 +317,7 @@ export function SafeguardsIndexView() {
           </li>
           <li>
             <h3>Nothing ships on a model&apos;s say-so</h3>
-            <p>A pull request must pass the repository checks and, when the customer chose review, a person approves it. A spend cap, a call cap and a kill switch can stop a run at any point.</p>
+            <p>A pull request must pass the repository checks and, when the customer chose review, a person approves it. A spend cap, a call cap and an API-only kill switch can stop a run at any point.</p>
           </li>
         </ul>
       </Block>
@@ -359,7 +359,7 @@ export function HarnessView() {
           <li><strong>No tools for the models.</strong> {MODEL_TOOL_STATEMENT}</li>
           <li><strong>Deterministic checks on the output.</strong> A static review of the generated files (no write calls, no secrets, a retry, pagination and a readable error), strict TypeScript, unit tests, and a live read that must return at least one real user.</li>
           <li><strong>A sandbox with a firewall.</strong> Generated code runs in a throwaway Vercel Sandbox. The first stage has no vendor network at all. The second allows one host, GET and HEAD only, with the token added by the firewall.</li>
-          <li><strong>Limits and a stop.</strong> A spend cap, repair caps, a request time window with a saved run record, a kill switch, and an audit trail of every step and every dollar.</li>
+          <li><strong>Limits and a stop.</strong> A spend cap, repair caps, a request time window with a saved run record, an API-only kill switch, and an audit trail of every step and every dollar.</li>
         </ol>
       </Block>
       <Block id="influence" title="What a model can and cannot influence">
@@ -489,7 +489,7 @@ export function SandboxToProdView() {
     ["7. Pull request", "Nothing.", "The integration goes into one repository under integrations/<name>/ as a pull request, and the repository's checks run.", "Failing checks stop the run for a person. Nest does not merge on red or while checks are running."],
     ["8. Merge", "If review is on, admin approves. If automatic, none.", "With all checks green and an automatic policy, Nest merges. Otherwise it asks.", "A rejected review stops the run. Nothing is merged."],
     ["9. Production", "Admin sees the real records in the dashboard.", "The integration is marked Live using the records from the real read, and the version is recorded.", "Automatic rollback exists on the Gateway pipeline path only. On the Live path a person reverts the pull request."],
-    ["Always", "Admin can stop any run.", "Spend cap ($1.50 on Live), kill switch, audit trail of every step and dollar.", "A cap or the kill switch ends the run in a stopped state with the reason."],
+    ["Always", "An operator can stop any run through the API kill switch. There is no button for it in Settings.", "Spend cap (the lower of the Settings cap and the safety ceiling on Live), API-only kill switch, audit trail of every step and dollar.", "A cap or the kill switch ends the run in a stopped state with the reason."],
   ];
   return (
     <>

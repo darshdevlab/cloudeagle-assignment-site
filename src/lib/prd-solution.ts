@@ -411,7 +411,7 @@ export const SOLUTION_FLOWS: SolutionFlow[] = [
     title: "Failure handling and kill switch",
     file: "4-6.png",
     intro:
-      "Every agent tool or model call is checked first. A kill switch stops the run and denies all sandboxes. Budget and call caps pause the run and alert the admin. Model 429, 5xx and timeouts retry with backoff, then fall over to the next model. Invalid output is rejected and re-asked once. Every path writes to the audit log.",
+      "Every agent tool or model call is checked first. A kill switch, set through the API (POST /api/system/halt) with no button in Settings, stops the run and denies all sandboxes. Budget and call caps pause the run and alert the admin. Model 429, 5xx and timeouts retry with backoff, then fall over to the next model. Invalid output is rejected and re-asked once. Every path writes to the audit log.",
     alt: "Flow for any agent tool or model call: kill switch, budget and call caps, the model call, retry and fallback on 429, 5xx or timeout, a one-time repair of invalid output, and an audit log write.",
     steps: [
       {
@@ -486,7 +486,7 @@ export const BRAINSTORM_OPTIONS: BrainstormOption[] = [
     title: "An agentic build, tested in a sandbox",
     what: "An Orchestrator runs specialised agents (Doc Reader, Architect, Developer, Tester, QA, DevOps, Monitor). Every tool call goes through a Tool Gateway that holds credentials. Generated code runs in a Vercel Sandbox that is GET-only and egress-allowlisted. Automatic, deterministic gates decide; human review is optional and configurable. Production sync is monitored, with rollback and a kill switch.",
     pros: "This is the admin path the market does not package today: sandbox, automatic checks, optional human review, production, kill switch and audit. No credential ever enters a model. The output is a reviewable connector for users, usage and licences, not a warehouse pipeline or a recipe.",
-    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. In the code, a Live run stops at $1.50 of real spend, and the Gateway pipeline has a $5 hard stop with a $2.50 review line. These are caps, not measured production costs.",
+    cons: "It is more moving parts than a single generate call. A run has a budget cap and call caps. In the code, a Live run stops at the lower of the Settings spend cap (default $2.50) and the safety ceiling (default $5), and the Gateway pipeline has a $5 hard stop with a $2.50 review line. These are caps, not measured production costs.",
     chosen: true,
   },
 ];
@@ -531,7 +531,7 @@ export const SOLUTION_DELIVERABLES: SolutionDeliverable[] = [
     n: "4.2",
     id: "safeguards",
     title: "Safeguards",
-    body: "Generated code runs in a Vercel Sandbox first, then production. It is GET-only and read-only. The Tool Gateway holds credentials; no model ever sees a token. Automatic gates decide by default (schema valid, tests pass, no secrets, canary clean). Human review is optional and configurable: a person is pulled in when a gate fails, a risk threshold trips, or the customer turns review on. A run has a budget cap and call caps. A kill switch can stop a run and deny all sandboxes. The Monitor can roll a version back.",
+    body: "Generated code runs in a Vercel Sandbox first, then production. It is GET-only and read-only. The Tool Gateway holds credentials; no model ever sees a token. Automatic gates decide by default (schema valid, tests pass, no secrets, canary clean). Human review is optional and configurable: a person is pulled in when a gate fails, a risk threshold trips, or the customer turns review on. A run has a budget cap and call caps. A kill switch, set through the API (POST /api/system/halt) with no button in Settings, can stop a run and deny all sandboxes. The Monitor can roll a version back.",
     links: [
       { href: "/prd#gates-and-review", label: "PRD 4.4 Automatic gates and optional review" },
       { href: "/prd#failure-kill-switch", label: "PRD 4.6 Failure handling and kill switch" },
